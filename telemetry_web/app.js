@@ -241,7 +241,7 @@ function renderSitesTable(sitesList) {
   const summary = document.getElementById('sites-summary-text');
 
   if (!sitesList.length) {
-    tbody.innerHTML = '<tr><td colspan="8" class="empty-cell">Chưa có dữ liệu site nào.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="9" class="empty-cell">Chưa có dữ liệu site nào.</td></tr>';
     summary.textContent = '0 site · Tổng số dư: 0 đ';
     return;
   }
@@ -258,12 +258,18 @@ function renderSitesTable(sitesList) {
       ? '<span class="chip chip-good">Đã đăng nhập</span>'
       : '<span class="chip chip-dim">Hết phiên</span>';
 
+    const phoneHtml = s.phone
+      ? `<strong class="mono-code" style="color:var(--text);">${s.phone}</strong>` +
+        (s.isVerifyPhone ? ' <span class="chip chip-good tiny" style="font-size:0.68rem;padding:1px 5px;">✔ Đã xác thực</span>' : '')
+      : '<span class="dim">—</span>';
+
     return `
       <tr>
         <td><strong>${brandName}</strong></td>
         <td class="mono-code">${s.domain || '—'}</td>
         <td><strong>${s.username || '—'}</strong></td>
         <td>${s.fullname || '—'}</td>
+        <td>${phoneHtml}</td>
         <td class="num text-accent"><strong>${formatMoney(s.balance)}</strong></td>
         <td><span class="chip chip-warn">${s.vip || 'VIP 0'}</span></td>
         <td>${statusChip}</td>

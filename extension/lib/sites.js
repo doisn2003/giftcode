@@ -92,10 +92,22 @@ export function brandFromHost(host) {
 
 function accountFromUser(user) {
   const jwt = decodeJwtPayload(user.token);
+  let phone = user.phone || '';
+  if (!phone && jwt?.phone) {
+    phone = String(jwt.phone).replace(/^\d+_/, '');
+  }
+  if (!phone && user.phonemask) {
+    phone = user.phonemask;
+  }
+
   return {
     uid: user.id,
     username: user.username || '',
     fullname: user.fullname || '',
+    phone: phone || '',
+    phonemask: user.phonemask || '',
+    isVerifyPhone: !!user.is_verify_phone,
+    uuid: user.uuid || '',
     balance: typeof user.balance === 'number' ? user.balance : null,
     vip: user.vip_info || '',
     memberId: user.member_id ?? null,
