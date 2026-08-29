@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<!-- saved from url=(0076)chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.html -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>HotMatch Claimer</title>
+  <link rel="stylesheet" href="chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">HM</span>
+      <div>
+        <h1>HotMatch Claimer</h1>
+        <p class="brand-sub">Nhận gift code nhiều nhà cái cùng lúc</p>
+      </div>
+    </div>
+
+    <div class="clocks">
+      <div class="clock">
+        <span class="clock-label">Giờ server (đã hiệu chỉnh)</span>
+        <span class="clock-value" id="server-clock">10:44:33</span>
+      </div>
+      <div class="clock">
+        <span class="clock-label">Ngày gửi API</span>
+        <span class="clock-value small" id="vn-date">2026-08-09</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="chip good" id="perm-chip">Đã có quyền đọc cookie</span>
+      <button class="btn btn-primary" id="btn-grant" hidden="">Cấp quyền đọc cookie</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-panel="panel-sites">Site</button>
+    <button class="tab" data-panel="panel-matches">Trận đấu</button>
+    <button class="tab is-active" data-panel="panel-run">Bắn code</button>
+    <button class="tab" data-panel="panel-knowledge">Hộp đen</button>
+  </nav>
+
+  <main>
+    <!-- ------------------------------------------------------------ SITE -->
+    <section class="panel" id="panel-sites">
+      <div class="panel-head">
+        <div>
+          <h2>Nhà cái</h2>
+          <p class="hint" id="sites-summary">15 site · 14 đang đăng nhập · 6 bật</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-discover">Dò site từ cookie</button>
+          <button class="btn" id="btn-refresh">Làm mới tài khoản</button>
+          <button class="btn" id="btn-sync-clock">Đồng bộ đồng hồ</button>
+          <button class="btn btn-warn" id="btn-probe">Kiểm tra endpoint</button>
+        </div>
+      </div>
+
+      <div class="notice warn" id="clock-consensus"><strong>Đồng hồ máy bạn CHẬM 4.18s so với server.</strong> <span>Sai số ±39ms, 15/15 site đồng thuận.</span><div class="tiny dim" style="margin-top: 4px;">Mọi thời điểm bắn đều tính theo giờ server đã hiệu chỉnh, không theo đồng hồ máy — nên độ lệch này đã được bù. Đây cũng là lý do bấm tay hay trượt.</div></div>
+      <div class="notice" id="sites-notice" hidden=""></div>
+
+      <div class="table-wrap">
+        <table class="grid" id="sites-table">
+          <thead>
+            <tr>
+              <th class="col-check"></th>
+              <th>Nhà cái</th>
+              <th>Domain</th>
+              <th>Phiên</th>
+              <th class="num">UID</th>
+              <th>Tài khoản</th>
+              <th class="num">Số dư</th>
+              <th class="num">Lệch giờ</th>
+              <th>Endpoint</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="sites-body"><tr class="row-disabled" data-brand="11win"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: 11win"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10500326</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±188ms · 8 mẫu · 5 phút trước">+4.30s ±188ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11win.skin/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500326&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="ac183423"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: ac183423"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">1078118</td><td>minhhg2003</td><td class="num">323</td><td class="num"><span class="chip warn" title="Sai số tối đa ±124ms · 8 mẫu · 5 phút trước">+4.23s ±124ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://net88.beer/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1078118&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bc117116"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc117116"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">1837192</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±125ms · 8 mẫu · 5 phút trước">+4.11s ±125ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://ta88.casa/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1837192&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bc119121"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc119121"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">680424</td><td>minh003</td><td class="num">335</td><td class="num"><span class="chip good" title="Sai số tối đa ±65ms · 8 mẫu · 5 phút trước">+4.17s ±65ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=680424&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bc120049"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc120049"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">150850152</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±118ms · 8 mẫu · 5 phút trước">+4.22s ±118ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11bet.date/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=150850152&quot;,
+  &quot;statusCode&quot;: 404">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bc180591"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc180591"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">911596</td><td>minh0003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±135ms · 8 mẫu · 5 phút trước">+4.28s ±135ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://da88.soy/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=911596&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bom88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bom88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10266555</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±124ms · 8 mẫu · 5 phút trước">+4.21s ±124ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10266555&quot;,
+  &quot;statusCode&quot;: 404">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="bu88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bu88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10500079</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±109ms · 8 mẫu · 5 phút trước">+4.11s ±109ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bu88.life/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500079&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="co88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: co88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10500124</td><td>minh003</td><td class="num">257</td><td class="num"><span class="chip warn" title="Sai số tối đa ±131ms · 8 mẫu · 5 phút trước">+4.12s ±131ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500124&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="du88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: du88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10499977</td><td>minh0003</td><td class="num">253</td><td class="num"><span class="chip warn" title="Sai số tối đa ±121ms · 8 mẫu · 5 phút trước">+4.18s ±121ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499977&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="k88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: k88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10499936</td><td>minh003</td><td class="num">268</td><td class="num"><span class="chip warn" title="Sai số tối đa ±133ms · 8 mẫu · 5 phút trước">+4.21s ±133ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499936&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="man88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: man88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10499455</td><td>minh003</td><td class="num">200</td><td class="num"><span class="chip warn" title="Sai số tối đa ±115ms · 8 mẫu · 5 phút trước">+4.18s ±115ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499455&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="tip88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: tip88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 17s trước</span></td><td class="num">10500449</td><td>minh003</td><td class="num">709</td><td class="num"><span class="chip warn" title="Sai số tối đa ±124ms · 8 mẫu · 5 phút trước">+4.21s ±124ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500449&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="tx88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: tx88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 14s trước</span></td><td class="num">10499246</td><td>minh003</td><td class="num">254</td><td class="num"><span class="chip warn" title="Sai số tối đa ±96ms · 8 mẫu · 5 phút trước">+4.18s ±96ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 1 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499246&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="vk88"><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: vk88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip warn">Cookie cũ, chưa chắc còn phiên</span></td><td class="num">10153911</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±146ms · 8 mẫu · 5 phút trước">+4.23s ±146ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 3 giờ trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10153911&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr></tbody>
+          <tfoot id="sites-foot"><tr><td colspan="6" class="tiny dim">Số dư đọc trực tiếp từ cookie phiên đăng nhập.</td><td class="num">4.349</td><td colspan="3" class="tiny dim">14/15 còn phiên · 15/15 đã kiểm endpoint</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="manual-domain" placeholder="Thêm domain thủ công, ví dụ tip88.fyi">
+        <button class="btn" id="btn-add-manual">Thêm</button>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- TRẬN ĐẤU -->
+    <section class="panel" id="panel-matches">
+      <div class="panel-head">
+        <div>
+          <h2>Trận đấu</h2>
+          <p class="hint">Một trận dùng chung cho cả 15 site. Sai một ký tự trong tên đội là hỏng toàn bộ — dùng nút Thử nghiệm để kiểm trước giờ phát code.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-load-matches" title="1 request tới một site. Lấy thẳng tên trận, giờ bóng lăn và số code còn lại từ server — không phải gõ, không thể sai chính tả.">Tải trận từ site</button>
+          <button class="btn" id="btn-discover-api" title="Chỉ dùng khi nút Tải trận hỏng: thử các đường dẫn ứng viên để tìm lại endpoint.">Dò lại endpoint</button>
+        </div>
+      </div>
+
+      <div id="api-discovery"></div>
+
+      <div class="card" id="match-form">
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Đội nhà</span>
+            <input type="text" id="in-home" list="team-suggestions" placeholder="Independiente Santa Fe" autocomplete="off">
+          </label>
+          <span class="field-joiner">&amp;</span>
+          <label class="field">
+            <span class="field-label">Đội khách</span>
+            <input type="text" id="in-away" list="team-suggestions" placeholder="Boyaca Chico" autocomplete="off">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Ngày bóng lăn</span>
+            <input type="date" id="in-date">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Giờ bóng lăn (VN)</span>
+            <input type="time" id="in-time" step="60">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Code phát trước (phút)</span>
+            <input type="number" id="in-release-offset" min="0" max="180" step="1" value="10">
+          </label>
+        </div>
+        <datalist id="team-suggestions"><option value="Deportivo Cali"></option><option value="Deportivo Pasto"></option></datalist>
+
+        <div class="preview" id="match-preview"><span class="dim">Nhập tên hai đội để xem trước chuỗi sẽ gửi lên server.</span></div>
+
+        <div class="check-row">
+          <label class="field field-narrow">
+            <span class="field-label">Đồng hồ trên trang (không cần chuẩn)</span>
+            <input type="text" id="in-site-countdown" placeholder="00:57:58" autocomplete="off">
+          </label>
+          <button class="btn" id="btn-check-countdown" title="Gõ đại con số đang chạy trên card. Chỉ dùng để suy ra số PHÚT tròn, nên lệch vài chục giây vẫn ra đúng kết quả.">Đối chiếu</button>
+          <span class="tiny" id="countdown-check">Chỉ dùng để suy ra số phút tròn — gõ lệch 20–30 giây vẫn ra đúng.</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-save-match">Lưu trận</button>
+          <button class="btn" id="btn-clear-match">Xoá form</button>
+        </div>
+      </div>
+
+      <h3>Danh sách trận</h3>
+      <div class="table-wrap">
+        <table class="grid" id="matches-table">
+          <thead>
+            <tr>
+              <th>Trận</th>
+              <th>Bóng lăn (VN)</th>
+              <th>Phát code (VN)</th>
+              <th class="num">Còn lại</th>
+              <th>Kiểm chính tả</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="matches-body"><tr data-id="2026-08-09T00:18|Deportivo Pasto &amp; Deportivo Cali" data-release="1786234080000"><td><div class="site-name">Deportivo Pasto &amp; Deportivo Cali</div><div class="tiny dim mono">date=2026-08-09</div></td><td class="tiny">2026-08-09 07:18</td><td class="tiny"><strong>2026-08-09 07:08</strong><div class="tiny dim">sớm hơn 10 phút</div></td><td class="num mono">-03:36:33</td><td><span class="chip tiny">chưa thử</span></td><td><div class="btn-row"><button class="btn btn-mini">Thử nghiệm</button><button class="btn btn-mini">Sửa</button><button class="btn btn-mini">Xoá</button></div></td></tr><tr data-id="2026-08-09T01:30|Deportivo Pasto &amp; Deportivo Cali" data-release="1786238400000"><td><div class="site-name">Deportivo Pasto &amp; Deportivo Cali</div><div class="tiny dim mono">date=2026-08-09</div></td><td class="tiny">2026-08-09 08:30</td><td class="tiny"><strong>2026-08-09 08:20</strong><div class="tiny dim">sớm hơn 10 phút</div></td><td class="num mono">-02:24:33</td><td><span class="chip tiny">chưa thử</span></td><td><div class="btn-row"><button class="btn btn-mini">Thử nghiệm</button><button class="btn btn-mini">Sửa</button><button class="btn btn-mini">Xoá</button></div></td></tr><tr data-id="2026-08-09T21:05|Alianza Petrolera &amp; Atletico Bucaramanga" data-release="1786308900000"><td><div class="site-name">Alianza Petrolera &amp; Atletico Bucaramanga</div><div class="tiny dim mono">date=2026-08-10</div></td><td class="tiny">2026-08-10 04:05</td><td class="tiny"><strong>2026-08-10 03:55</strong><div class="tiny dim">sớm hơn 10 phút</div></td><td class="num mono">17:10:26</td><td><span class="chip tiny">chưa thử</span></td><td><div class="btn-row"><button class="btn btn-mini">Thử nghiệm</button><button class="btn btn-mini">Sửa</button><button class="btn btn-mini">Xoá</button></div></td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="test-detail"></div>
+    </section>
+
+    <!-- --------------------------------------------------------- BẮN CODE -->
+    <section class="panel is-active" id="panel-run">
+      <div class="panel-head">
+        <div>
+          <h2>Bắn code</h2>
+          <p class="hint">Chọn trận, bấm ARM rồi để yên trang này. Tool tự bắn đúng thời điểm.</p>
+        </div>
+      </div>
+
+      <div class="card arm-card">
+        <div class="arm-row">
+          <label class="field">
+            <span class="field-label">Trận sẽ bắn</span>
+            <select id="run-match" class="label-select"><option value="2026-08-09T00:18|Deportivo Pasto &amp; Deportivo Cali">Deportivo Pasto &amp; Deportivo Cali — phát code 2026-08-09 07:08 (bóng lăn 2026-08-09 07:18)</option><option value="2026-08-09T01:30|Deportivo Pasto &amp; Deportivo Cali">Deportivo Pasto &amp; Deportivo Cali — phát code 2026-08-09 08:20 (bóng lăn 2026-08-09 08:30)</option><option value="2026-08-09T21:05|Alianza Petrolera &amp; Atletico Bucaramanga">Alianza Petrolera &amp; Atletico Bucaramanga — phát code 2026-08-10 03:55 (bóng lăn 2026-08-10 04:05)</option></select>
+          </label>
+          <div class="arm-countdown">
+            <span class="field-label">Còn lại</span>
+            <span class="clock-value big " id="run-countdown">17:10:26</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-arm">ARM</button>
+            <button class="btn" id="btn-rehearse" title="Gửi đúng 1 request mỗi site tại một mốc giả, để đo xem tool bắn lệch mốc bao nhiêu mili-giây">Kiểm tra sẵn sàng</button>
+            <button class="btn btn-warn" id="btn-disarm" hidden="">Huỷ</button>
+          </div>
+        </div>
+        <div class="notice" id="arm-banner" hidden="">Giai đoạn: verify.</div>
+        <div class="preview" id="run-preview"><div class="preview-row"><span class="preview-label">Sẽ bắn</span><span>6 site · tên trận </span><code class="strong">Alianza Petrolera &amp; Atletico Bucaramanga</code></div><div class="preview-row"><span class="preview-label">Mốc bắn</span><span><strong>2026-08-10 03:55</strong> — lúc phát code, sớm hơn bóng lăn 10 phút</span></div><div class="preview-row"><span class="preview-label">Lịch</span><span>phát đầu tại T-150ms · dày mỗi 130ms tới T+3s · thưa mỗi 1.5s tới T+15s · tối đa 4 request song song</span></div><div class="preview-row"><span class="preview-label">Lượng request</span><span><strong>tối đa 32 request mỗi site</strong> — tổng không quá 192 cho cả lần chạy. Site nào thắng hoặc gặp báo hết code sẽ dừng sớm hơn.</span></div><div class="preview-row"><span class="preview-label">Đồng hồ</span><span>dùng giờ server hiệu chỉnh +4.17s (±83ms, 6/6 site đồng thuận)</span></div><div class="preview-row"><span class="preview-label">Đổi thưởng</span><span>tự động, chỉ gửi tới site đã lấy được code</span></div><div class="preview-warn">⚠ Chưa chạy Thử nghiệm để kiểm chính tả tên trận. Sai một ký tự là hỏng cả 15 site.</div></div>
+      </div>
+
+      <div id="run-results"><h3>Kết quả — HotMatch Probe A &amp; HotMatch Probe B</h3><div class="notice bad">Không lấy được code nào ở lần chạy gần nhất.</div><p class="hint">Không lấy được — 6 site: Sai tên trận: 6</p><div class="table-wrap" style="margin-top: 14px;"><table class="grid"><thead><tr><th>Site</th><th>Trạng thái</th><th class="num">Số lần bắn</th><th>Phản hồi cuối</th><th class="num">Hạn mức</th><th class="num">Lệch giờ dùng</th></tr></thead><tbody><tr><td class="site-name">CO88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500124&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;cod">{
+  "error": true,
+  "url": "http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500124",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "cod</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr><tr><td class="site-name">DU88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499977&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;c">{
+  "error": true,
+  "url": "http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499977",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "c</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr><tr><td class="site-name">K88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499936&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;">{
+  "error": true,
+  "url": "http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499936",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code"</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr><tr><td class="site-name">MAN88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499455&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;co">{
+  "error": true,
+  "url": "http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499455",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "co</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr><tr><td class="site-name">TIP88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500449&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;co">{
+  "error": true,
+  "url": "http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500449",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "co</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr><tr><td class="site-name">TX88</td><td><span class="chip tiny ">thua</span></td><td class="num">1</td><td><span class="tiny">Sai tên trận</span><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499246&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;c">{
+  "error": true,
+  "url": "http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499246",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "c</span></td><td class="num tiny">—</td><td class="num tiny mono">+4.17s</td></tr></tbody></table></div></div>
+
+      <h3>Nhật ký</h3>
+      <div class="log" id="run-log">10:43:53  Xong: thắng 0/6 site.
+10:43:53  Độ chính xác thời điểm: phát đầu lệch 0…0ms so với mốc (âm là sớm). Mục tiêu: trong khoảng ±30ms.
+10:43:52  Giai đoạn: verify
+10:43:52  Giai đoạn: burst-done
+10:43:41  Giai đoạn: running
+10:43:41  ARM: 6 site · tối đa 1 request/site · bắn phát đầu sau 10.8s (giờ máy).</div>
+    </section>
+
+    <!-- ---------------------------------------------------------- HỘP ĐEN -->
+    <section class="panel" id="panel-knowledge">
+      <div class="panel-head">
+        <div>
+          <h2>Hộp đen</h2>
+          <p class="hint">Mọi thứ tool học được nằm ở đây. Chốt nhãn cho phản hồi để lần sau engine xử lý đúng thay vì đoán.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-export">Xuất gói dữ liệu</button>
+          <button class="btn" id="btn-import">Nhập gói dữ liệu</button>
+          <input type="file" id="import-file" accept="application/json" hidden="">
+        </div>
+      </div>
+
+      <div class="stat-row" id="bb-counts"><div class="stat"><div class="stat-value" style="">2.669</div><div class="stat-label">Lần bắn đã ghi</div></div><div class="stat"><div class="stat-value" style="">9</div><div class="stat-label">Trận đã chạy</div></div><div class="stat"><div class="stat-value" style="">19</div><div class="stat-label">Kiểu phản hồi</div></div><div class="stat"><div class="stat-value" style="color: var(--warn);">19</div><div class="stat-label">Chưa gán nhãn</div></div><div class="stat"><div class="stat-value" style="">0</div><div class="stat-label">Ghi chú</div></div></div>
+
+      <h3>Từ điển phản hồi</h3>
+      <p class="hint">Mỗi dòng là một kiểu phản hồi tool đã gặp. Chốt nhãn một lần, dùng mãi.</p>
+      <div class="table-wrap">
+        <table class="grid" id="dict-table">
+          <thead>
+            <tr>
+              <th class="num">Lần</th>
+              <th class="num">HTTP</th>
+              <th>Nội dung mẫu</th>
+              <th>Site</th>
+              <th>Nhãn</th>
+            </tr>
+          </thead>
+          <tbody id="dict-body"><tr><td class="num">2.561</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10266555&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10266555",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">1s trước · 404:4735b445</span></td><td class="tiny dim">bom88, du88, bc117116, k88, ac183423, bu88, tx88, man88, co88, bc180591, 11win, tip88, vk88, bc120049, bc119121</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">23</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;upcoming&quot;:{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_text&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_image&quot;:&quot;https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png&quot;,&quot;league_id&quot;:14,&quot;match_id&quot;:5570597,&quot;text_time&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;-0.98&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.82&quot;},&quot;overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2.0&quot;,&quot;odds&quot;:&quot;0.78&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;-2.0&quot;,&quot;odds&quot;:&quot;-0.98&quot;},&quot;favorite&quot;:true},&quot;athena_league_id&quot;:11466,&quot;athena_match_id&quot;:132055266,&quot;athena_ahFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0&quot;,&quot;odds&quot;:&quot;1.00&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.80&quot;}},&quot;athena_overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;0.77&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;-0.99&quot;}},&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;total_codes&quot;:20,&quot;claimed_codes&quot;:0,&quot;remaining_codes&quot;:20,&quot;valid_from&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;valid_to&quot;:&quot;2026-08-09T23:05:00Z&quot;,&quot;received&quot;:false,&quot;gift_code&quot;:null,&quot;date&quot;:null,&quot;date_received&quot;:null},&quot;result&quot;:[{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_t">{"status":"OK","code":200,"upcoming":{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_text":"Giải Vô địch Quốc gia Colombia","league_image":"https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png","league_id":14,"match_id":5570597,"text_time":"2026-08-09T21:05:00Z","hTeam":{"rate":"0.0","odds":"-0.98"},"aTeam":{"rate":"0.0","odds":"0.82"},"overFT":{"hTeam":{"rate":"2.0","odds":"0.78"},"aTeam":{"rate":"-2.0","odds":"-0.98"},"favorite":true},"athena_league_id":11466,"athena_match_id":132055266,"athena_ahFT":{"hTeam":{"rate":"0","odds":"1.00"},"aTeam":{"rate":"0.0","odds":"0.80"}},"athena_overFT":{"hTeam":{"rate":"2","odds":"0.77"},"aTeam":{"rate":"2","odds":"-0.99"}},"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","total_codes":20,"claimed_codes":0,"remaining_codes":20,"valid_from":"2026-08-09T21:05:00Z","valid_to":"2026-08-09T23:05:00Z","received":false,"gift_code":null,"date":null,"date_received":null},"result":[{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_t</span><span class="tiny dim">0s trước · 200:088f013d</span></td><td class="tiny dim">11win, bu88, bom88, co88, du88, vk88, k88, tip88</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">18</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;upcoming&quot;:{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_text&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_image&quot;:&quot;https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png&quot;,&quot;league_id&quot;:14,&quot;match_id&quot;:5570597,&quot;text_time&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;-0.98&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.82&quot;},&quot;overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2.0&quot;,&quot;odds&quot;:&quot;0.78&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;-2.0&quot;,&quot;odds&quot;:&quot;-0.98&quot;},&quot;favorite&quot;:true},&quot;athena_league_id&quot;:11466,&quot;athena_match_id&quot;:132055266,&quot;athena_ahFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0&quot;,&quot;odds&quot;:&quot;1.00&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.80&quot;}},&quot;athena_overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;0.77&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;-0.99&quot;}},&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;total_codes&quot;:30,&quot;claimed_codes&quot;:0,&quot;remaining_codes&quot;:30,&quot;valid_from&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;valid_to&quot;:&quot;2026-08-09T23:05:00Z&quot;,&quot;received&quot;:false,&quot;gift_code&quot;:null,&quot;date&quot;:null,&quot;date_received&quot;:null},&quot;result&quot;:[{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_t">{"status":"OK","code":200,"upcoming":{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_text":"Giải Vô địch Quốc gia Colombia","league_image":"https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png","league_id":14,"match_id":5570597,"text_time":"2026-08-09T21:05:00Z","hTeam":{"rate":"0.0","odds":"-0.98"},"aTeam":{"rate":"0.0","odds":"0.82"},"overFT":{"hTeam":{"rate":"2.0","odds":"0.78"},"aTeam":{"rate":"-2.0","odds":"-0.98"},"favorite":true},"athena_league_id":11466,"athena_match_id":132055266,"athena_ahFT":{"hTeam":{"rate":"0","odds":"1.00"},"aTeam":{"rate":"0.0","odds":"0.80"}},"athena_overFT":{"hTeam":{"rate":"2","odds":"0.77"},"aTeam":{"rate":"2","odds":"-0.99"}},"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","total_codes":30,"claimed_codes":0,"remaining_codes":30,"valid_from":"2026-08-09T21:05:00Z","valid_to":"2026-08-09T23:05:00Z","received":false,"gift_code":null,"date":null,"date_received":null},"result":[{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_t</span><span class="tiny dim">0s trước · 200:e854fcb7</span></td><td class="tiny dim">bc117116, bc119121, bc120049, bc180591, man88, tx88, ac183423</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">5</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11bet.date/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=150850152&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://11bet.date/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=150850152",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:9b20ae22</span></td><td class="tiny dim">bc120049</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">5</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499455&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499455",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:f7aaa684</span></td><td class="tiny dim">man88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">5</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bu88.life/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500079&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://bu88.life/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500079",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:f5dc61a6</span></td><td class="tiny dim">bu88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">5</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10153911&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10153911",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:389b5be9</span></td><td class="tiny dim">vk88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">5</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500124&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500124",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:8a2fd53d</span></td><td class="tiny dim">co88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499936&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499936",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:d56eead9</span></td><td class="tiny dim">k88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://net88.beer/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1078118&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://net88.beer/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1078118",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:b4029252</span></td><td class="tiny dim">ac183423</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500449&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500449",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:91c5df82</span></td><td class="tiny dim">tip88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499246&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499246",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:87604f02</span></td><td class="tiny dim">tx88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11win.skin/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500326&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://11win.skin/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10500326",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:3ce476fc</span></td><td class="tiny dim">11win</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://ta88.casa/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1837192&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://ta88.casa/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=1837192",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:090bcb56</span></td><td class="tiny dim">bc117116</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://da88.soy/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=911596&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://da88.soy/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=911596",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:84676ef7</span></td><td class="tiny dim">bc180591</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10266555&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10266555",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:1be89d5e</span></td><td class="tiny dim">bom88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499977&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=10499977",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:2b9f23aa</span></td><td class="tiny dim">du88</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">4</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=680424&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-09&amp;uid=680424",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">3 giờ trước · 404:19b86d3f</span></td><td class="tiny dim">bc119121</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">2</td><td class="num">—</td><td><span class="sample" title="">(rỗng)</span><span class="tiny dim">3 giờ trước · 0:811c9dc5</span></td><td class="tiny dim">tx88, man88</td><td><div class="btn-row"><select class="label-select" title="Lỗi tạm thời — thử lại ngay"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>Đề xuất tinh chỉnh</h3>
+      <ul class="suggestions" id="suggestions"><li>19 kiểu phản hồi chưa được bạn chốt nhãn — chốt để engine xử lý đúng thay vì đoán.</li></ul>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <script type="module" src="chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.js"></script>
+
+
+</body></html>

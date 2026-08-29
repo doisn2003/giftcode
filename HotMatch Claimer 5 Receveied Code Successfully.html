@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<!-- saved from url=(0076)chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.html -->
+<html lang="vi"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <title>HotMatch Claimer</title>
+  <link rel="stylesheet" href="chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">HM</span>
+      <div>
+        <h1>HotMatch Claimer</h1>
+        <p class="brand-sub">Nhận gift code nhiều nhà cái cùng lúc</p>
+      </div>
+    </div>
+
+    <div class="clocks">
+      <div class="clock">
+        <span class="clock-label">Giờ server (đã hiệu chỉnh)</span>
+        <span class="clock-value" id="server-clock">04:08:03</span>
+      </div>
+      <div class="clock">
+        <span class="clock-label">Ngày gửi API</span>
+        <span class="clock-value small" id="vn-date">2026-08-10</span>
+      </div>
+    </div>
+
+    <div class="topbar-actions">
+      <span class="chip good" id="perm-chip">Đã có quyền đọc cookie</span>
+      <button class="btn btn-primary" id="btn-grant" hidden="">Cấp quyền đọc cookie</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="tab" data-panel="panel-sites">Site</button>
+    <button class="tab" data-panel="panel-matches">Trận đấu</button>
+    <button class="tab is-active" data-panel="panel-run">Bắn code</button>
+    <button class="tab" data-panel="panel-knowledge">Hộp đen</button>
+  </nav>
+
+  <main>
+    <!-- ------------------------------------------------------------ SITE -->
+    <section class="panel" id="panel-sites">
+      <div class="panel-head">
+        <div>
+          <h2>Nhà cái</h2>
+          <p class="hint" id="sites-summary">16 site · 15 đang đăng nhập · 15 bật</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-discover">Dò site từ cookie</button>
+          <button class="btn" id="btn-refresh">Làm mới tài khoản</button>
+          <button class="btn" id="btn-sync-clock">Đồng bộ đồng hồ</button>
+          <button class="btn btn-warn" id="btn-probe">Kiểm tra endpoint</button>
+        </div>
+      </div>
+
+      <div class="notice warn" id="clock-consensus"><strong>Đồng hồ máy bạn CHẬM 1.56s so với server.</strong> <span>Sai số ±18ms, 16/16 site đồng thuận.</span><div class="tiny dim" style="margin-top: 4px;">Mọi thời điểm bắn đều tính theo giờ server đã hiệu chỉnh, không theo đồng hồ máy — nên độ lệch này đã được bù. Đây cũng là lý do bấm tay hay trượt.</div></div>
+      <div class="notice" id="sites-notice" hidden=""></div>
+
+      <div class="table-wrap">
+        <table class="grid" id="sites-table">
+          <thead>
+            <tr>
+              <th class="num col-stt" id="th-stt" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả">STT</th>
+              <th class="col-check"></th>
+              <th>Nhà cái</th>
+              <th>Domain</th>
+              <th>Phiên</th>
+              <th class="num">UID</th>
+              <th>Tài khoản</th>
+              <th class="num">Số dư</th>
+              <th class="num">Lệch giờ</th>
+              <th>Endpoint</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="sites-body"><tr class="" data-brand="tx88"><td class="num col-stt">1</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: tx88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 17s trước</span></td><td class="num">10499246</td><td>minh003</td><td class="num">245</td><td class="num"><span class="chip warn" title="Sai số tối đa ±117ms · 8 mẫu · 18 phút trước">+1.66s ±117ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tx88.games/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10499246&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bc117116"><td class="num col-stt">2</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc117116"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">1837192</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip good" title="Sai số tối đa ±47ms · 8 mẫu · 18 phút trước">+1.55s ±47ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://ta88.casa/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=1837192&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bc119121"><td class="num col-stt">3</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc119121"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">680424</td><td>minh003</td><td class="num">154</td><td class="num"><span class="chip warn" title="Sai số tối đa ±122ms · 8 mẫu · 18 phút trước">+1.63s ±122ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=680424&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bc180591"><td class="num col-stt">4</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc180591"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">911596</td><td>minh0003</td><td class="num">240</td><td class="num"><span class="chip warn" title="Sai số tối đa ±138ms · 8 mẫu · 18 phút trước">+1.58s ±138ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://da88.soy/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=911596&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="man88"><td class="num col-stt">5</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: man88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10499455</td><td>minh003</td><td class="num">240</td><td class="num"><span class="chip warn" title="Sai số tối đa ±177ms · 8 mẫu · 18 phút trước">+1.42s ±177ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10499455&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bc120049"><td class="num col-stt">6</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bc120049"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">150850152</td><td>minh003</td><td class="num">290</td><td class="num"><span class="chip warn" title="Sai số tối đa ±124ms · 8 mẫu · 18 phút trước">+1.51s ±124ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11bet.date/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=150850152&quot;,
+  &quot;statusCode&quot;: 404">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="vk88"><td class="num col-stt">7</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: vk88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10153911</td><td>minh003</td><td class="num">153</td><td class="num"><span class="chip warn" title="Sai số tối đa ±122ms · 8 mẫu · 18 phút trước">+1.46s ±122ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10153911&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="du88"><td class="num col-stt">8</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: du88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10499977</td><td>minh0003</td><td class="num">150</td><td class="num"><span class="chip warn" title="Sai số tối đa ±125ms · 8 mẫu · 18 phút trước">+1.53s ±125ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://du88.click/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10499977&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="k88"><td class="num col-stt">9</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: k88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10499936</td><td>minh003</td><td class="num">150</td><td class="num"><span class="chip warn" title="Sai số tối đa ±123ms · 8 mẫu · 18 phút trước">+1.57s ±123ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://k88.vc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10499936&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bu88"><td class="num col-stt">10</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bu88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10500079</td><td>minh003</td><td class="num">340</td><td class="num"><span class="chip warn" title="Sai số tối đa ±151ms · 8 mẫu · 18 phút trước">+1.70s ±151ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bu88.life/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10500079&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="bom88"><td class="num col-stt">11</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: bom88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10266555</td><td>minh003</td><td class="num">151</td><td class="num"><span class="chip warn" title="Sai số tối đa ±127ms · 8 mẫu · 18 phút trước">+1.57s ±127ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://bom88.archi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10266555&quot;,
+  &quot;statusCode&quot;: 404">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="11win"><td class="num col-stt">12</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: 11win"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10500326</td><td>minh003</td><td class="num">149</td><td class="num"><span class="chip warn" title="Sai số tối đa ±147ms · 8 mẫu · 18 phút trước">+1.44s ±147ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://11win.skin/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10500326&quot;,
+  &quot;statusCode&quot;: 404,">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="co88"><td class="num col-stt">13</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: co88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10500124</td><td>minh003</td><td class="num">149</td><td class="num"><span class="chip warn" title="Sai số tối đa ±192ms · 8 mẫu · 18 phút trước">+1.65s ±192ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10500124&quot;,
+  &quot;statusCode&quot;: 404,
+ ">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="tip88"><td class="num col-stt">14</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: tip88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">10500449</td><td>minh003</td><td class="num">250</td><td class="num"><span class="chip warn" title="Sai số tối đa ±84ms · 8 mẫu · 18 phút trước">+1.61s ±84ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=10500449&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="" data-brand="ac183423"><td class="num col-stt">15</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: ac183423"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip good">Đăng nhập · token 48s trước</span></td><td class="num">1078118</td><td>minhhg2003</td><td class="num">150</td><td class="num"><span class="chip warn" title="Sai số tối đa ±152ms · 8 mẫu · 18 phút trước">+1.66s ±152ms</span></td><td><span class="chip good tiny" title="HTTP 404 · application/json · 18 phút trước
+Nhãn: Sai tên trận
+Mẫu: {
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://net88.beer/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=1078118&quot;,
+  &quot;statusCode&quot;: 404,
+">API 404</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr><tr class="row-disabled" data-brand="one88"><td class="num col-stt">16</td><td class="col-check"><input type="checkbox" title="Tham gia bắn code"></td><td><input class="site-domain site-label" title="Tên hiển thị. Khoá nội bộ: one88"></td><td><input class="site-domain" title="Sửa khi site đổi đuôi tên miền"></td><td><span class="chip warn">Cookie cũ, chưa chắc còn phiên</span></td><td class="num">2781404</td><td>minh003</td><td class="num">0</td><td class="num"><span class="chip warn" title="Sai số tối đa ±152ms · 8 mẫu · 3 giờ trước">+1.45s ±152ms</span></td><td><span class="dim tiny">chưa kiểm</span></td><td><div class="btn-row"><button class="btn btn-mini">Mở trang</button><button class="btn btn-mini">Đo giờ</button></div></td></tr></tbody>
+          <tfoot id="sites-foot"><tr><td colspan="7" class="tiny dim">Số dư đọc trực tiếp từ cookie phiên đăng nhập.</td><td class="num">3.061</td><td colspan="3" class="tiny dim">15/16 còn phiên · 15/16 đã kiểm endpoint</td></tr></tfoot>
+        </table>
+      </div>
+
+      <div class="add-row">
+        <input type="text" id="manual-domain" placeholder="Thêm domain thủ công, ví dụ tip88.fyi">
+        <button class="btn" id="btn-add-manual">Thêm</button>
+      </div>
+    </section>
+
+    <!-- --------------------------------------------------------- TRẬN ĐẤU -->
+    <section class="panel" id="panel-matches">
+      <div class="panel-head">
+        <div>
+          <h2>Trận đấu</h2>
+          <p class="hint">Một trận dùng chung cho cả 15 site. Sai một ký tự trong tên đội là hỏng toàn bộ — dùng nút Thử nghiệm để kiểm trước giờ phát code.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-load-matches" title="1 request tới một site. Lấy thẳng tên trận, giờ bóng lăn và số code còn lại từ server — không phải gõ, không thể sai chính tả.">Tải trận từ site</button>
+          <button class="btn" id="btn-discover-api" title="Chỉ dùng khi nút Tải trận hỏng: thử các đường dẫn ứng viên để tìm lại endpoint.">Dò lại endpoint</button>
+        </div>
+      </div>
+
+      <div id="api-discovery"><h3>Trận lấy từ server</h3><div class="notice"><strong>3 trận từ TX88</strong><div class="tiny dim" style="margin-top: 4px;">Tên trận là nguyên văn của server, nên không còn khả năng sai chính tả. Giờ phát code = bóng lăn trừ 10 phút.</div></div><div class="table-wrap"><table class="grid"><thead><tr><th>Trận</th><th>Bóng lăn (VN)</th><th>Phát code (VN)</th><th class="num">Còn lại</th><th class="num">Code</th><th>Đã nhận</th><th></th></tr></thead><tbody><tr><td><code class="strong">Alianza Petrolera &amp; Atletico Bucaramanga</code><span class="chip good tiny" style="margin-left: 6px;">kế tiếp</span><div class="tiny dim">Giải Vô địch Quốc gia Colombia</div></td><td class="tiny">2026-08-10 04:05</td><td class="tiny"><strong>2026-08-10 03:55</strong></td><td class="num mono">-00:07:36</td><td class="num tiny">0/30</td><td><span class="chip warn tiny" title="HOTMATCHBVHD">rồi: HOTMATCHBVHD</span></td><td><button class="btn btn-mini">Thêm</button></td></tr><tr><td><code class="strong">Jaguares De Cordoba &amp; Once Caldas</code><div class="tiny dim">Giải Vô địch Quốc gia Colombia</div></td><td class="tiny">2026-08-10 06:10</td><td class="tiny"><strong>2026-08-10 06:00</strong></td><td class="num mono">01:57:23</td><td class="num tiny">30/30</td><td><span class="chip tiny">chưa</span></td><td><button class="btn btn-mini">Thêm</button></td></tr><tr><td><code class="strong">America De Cali &amp; Atletico Nacional</code><div class="tiny dim">Giải Vô địch Quốc gia Colombia</div></td><td class="tiny">2026-08-10 08:15</td><td class="tiny"><strong>2026-08-10 08:05</strong></td><td class="num mono">04:02:23</td><td class="num tiny">30/30</td><td><span class="chip tiny">chưa</span></td><td><button class="btn btn-mini">Thêm</button></td></tr></tbody></table></div><div class="btn-row" style="margin-top: 10px;"><button class="btn btn-primary">Thêm tất cả 3 trận vào danh sách</button></div></div>
+
+      <div class="card" id="match-form">
+        <div class="form-grid">
+          <label class="field">
+            <span class="field-label">Đội nhà</span>
+            <input type="text" id="in-home" list="team-suggestions" placeholder="Independiente Santa Fe" autocomplete="off">
+          </label>
+          <span class="field-joiner">&amp;</span>
+          <label class="field">
+            <span class="field-label">Đội khách</span>
+            <input type="text" id="in-away" list="team-suggestions" placeholder="Boyaca Chico" autocomplete="off">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Ngày bóng lăn</span>
+            <input type="date" id="in-date">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Giờ bóng lăn (VN)</span>
+            <input type="time" id="in-time" step="60">
+          </label>
+          <label class="field field-narrow">
+            <span class="field-label">Code phát trước (phút)</span>
+            <input type="number" id="in-release-offset" min="0" max="180" step="1" value="10">
+          </label>
+        </div>
+        <datalist id="team-suggestions"><option value="Deportivo Cali"></option><option value="Deportivo Pasto"></option></datalist>
+
+        <div class="preview" id="match-preview"><span class="dim">Nhập tên hai đội để xem trước chuỗi sẽ gửi lên server.</span></div>
+
+        <div class="check-row">
+          <label class="field field-narrow">
+            <span class="field-label">Đồng hồ trên trang (không cần chuẩn)</span>
+            <input type="text" id="in-site-countdown" placeholder="00:57:58" autocomplete="off">
+          </label>
+          <button class="btn" id="btn-check-countdown" title="Gõ đại con số đang chạy trên card. Chỉ dùng để suy ra số PHÚT tròn, nên lệch vài chục giây vẫn ra đúng kết quả.">Đối chiếu</button>
+          <span class="tiny" id="countdown-check">Chỉ dùng để suy ra số phút tròn — gõ lệch 20–30 giây vẫn ra đúng.</span>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-save-match">Lưu trận</button>
+          <button class="btn" id="btn-clear-match">Xoá form</button>
+        </div>
+      </div>
+
+      <h3>Danh sách trận</h3>
+      <div class="table-wrap">
+        <table class="grid" id="matches-table">
+          <thead>
+            <tr>
+              <th>Trận</th>
+              <th>Bóng lăn (VN)</th>
+              <th>Phát code (VN)</th>
+              <th class="num">Còn lại</th>
+              <th>Kiểm chính tả</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="matches-body"><tr data-id="2026-08-09T21:05|Alianza Petrolera &amp; Atletico Bucaramanga" data-release="1786308900000"><td><div class="site-name">Alianza Petrolera &amp; Atletico Bucaramanga</div><div class="tiny dim mono">date=2026-08-10</div></td><td class="tiny">2026-08-10 04:05</td><td class="tiny"><strong>2026-08-10 03:55</strong><div class="tiny dim">sớm hơn 10 phút</div></td><td class="num mono">-00:13:03</td><td><span class="chip good" title="15/15 site nhận diện được tên trận · 20 phút trước">tên đúng (15/15)</span></td><td><div class="btn-row"><button class="btn btn-mini">Thử nghiệm</button><button class="btn btn-mini">Chi tiết</button><button class="btn btn-mini">Sửa</button><button class="btn btn-mini">Xoá</button></div></td></tr></tbody>
+        </table>
+      </div>
+
+      <div id="test-detail"></div>
+    </section>
+
+    <!-- --------------------------------------------------------- BẮN CODE -->
+    <section class="panel is-active" id="panel-run">
+      <div class="panel-head">
+        <div>
+          <h2>Bắn code</h2>
+          <p class="hint">Chọn trận, bấm ARM rồi để yên trang này. Tool tự bắn đúng thời điểm.</p>
+        </div>
+      </div>
+
+      <div class="card arm-card">
+        <div class="arm-row">
+          <label class="field">
+            <span class="field-label">Trận sẽ bắn</span>
+            <select id="run-match" class="label-select"><option value="2026-08-09T21:05|Alianza Petrolera &amp; Atletico Bucaramanga">Alianza Petrolera &amp; Atletico Bucaramanga — phát code 2026-08-10 03:55 (bóng lăn 2026-08-10 04:05)</option></select>
+          </label>
+          <div class="arm-countdown">
+            <span class="field-label">Còn lại</span>
+            <span class="clock-value big dim" id="run-countdown">-00:13:03</span>
+          </div>
+          <div class="btn-row">
+            <button class="btn btn-primary" id="btn-arm">ARM</button>
+            <button class="btn" id="btn-rehearse" title="Gửi đúng 1 request mỗi site với TÊN TRẬN THẬT, tại một mốc giả sau 12 giây. Kiểm cùng lúc: độ chính xác thời điểm, tên trận có được server nhận không, và phiên đăng nhập. Chỉ chạy được khi còn cách giờ phát code trên 1 phút.">Kiểm tra sẵn sàng</button>
+            <button class="btn btn-warn" id="btn-disarm" hidden="">Huỷ</button>
+          </div>
+        </div>
+        <div class="notice" id="arm-banner" hidden="">Giai đoạn: redeem.</div>
+        <div class="preview" id="run-preview"><div class="preview-row"><span class="preview-label">Sẽ bắn</span><span>15 site · tên trận </span><code class="strong">Alianza Petrolera &amp; Atletico Bucaramanga</code></div><div class="preview-row"><span class="preview-label">Mốc bắn</span><span><strong>2026-08-10 03:55</strong> — lúc phát code, sớm hơn bóng lăn 10 phút</span></div><div class="preview-row"><span class="preview-label">Lịch</span><span>phát đầu tại T-150ms · dày mỗi 130ms tới T+3s · thưa mỗi 1.5s tới T+15s · tối đa 4 request song song</span></div><div class="preview-row"><span class="preview-label">Lượng request</span><span><strong>tối đa 32 request mỗi site</strong> — tổng không quá 480 cho cả lần chạy. Site nào thắng hoặc gặp báo hết code sẽ dừng sớm hơn.</span></div><div class="preview-row"><span class="preview-label">Đồng hồ</span><span>dùng giờ server hiệu chỉnh +1.56s (±18ms, 15/15 site đồng thuận)</span></div><div class="preview-row"><span class="preview-label">Đổi thưởng</span><span>tự động, chỉ gửi tới site đã lấy được code</span></div><div class="preview-warn">⚠ Thời điểm phát code đã qua — engine sẽ bắn ngay lập tức thay vì chờ.</div></div>
+
+        <div class="run-sites-head">
+          <span class="field-label" id="run-sites-label">Site sẽ bắn — 15/16</span>
+          <button class="btn btn-mini" id="btn-refresh-sites" title="Đọc lại cookie của mọi site. Danh sách này tự đồng bộ khi bạn tick/bỏ tick ở tab Site.">Làm mới</button>
+        </div>
+        <div id="run-sites" class="run-sites"><span class="run-site on" title="tx88.games · uid 10499246">TX88</span><span class="run-site on" title="ta88.casa · uid 1837192">TA88</span><span class="run-site on" title="uk88.nyc · uid 680424">UK88</span><span class="run-site on" title="da88.soy · uid 911596">DA88</span><span class="run-site on" title="man88.cfd · uid 10499455">MAN88</span><span class="run-site on" title="11bet.date · uid 150850152">11BET</span><span class="run-site on" title="vk88.srl · uid 10153911">VK88</span><span class="run-site on" title="du88.click · uid 10499977">DU88</span><span class="run-site on" title="k88.vc · uid 10499936">K88</span><span class="run-site on" title="bu88.life · uid 10500079">BU88</span><span class="run-site on" title="bom88.archi · uid 10266555">BOM88</span><span class="run-site on" title="11win.skin · uid 10500326">11WIN</span><span class="run-site on" title="co88.cab · uid 10500124">CO88</span><span class="run-site on" title="tip88.fyi · uid 10500449">TIP88</span><span class="run-site on" title="net88.beer · uid 1078118">NET88</span><span class="run-site off" title="one88.fyi — đã tắt">ONE88<span class="why">· đã tắt</span></span></div>
+      </div>
+
+      <div id="run-results"><h3>Kết quả — Alianza Petrolera &amp; Atletico Bucaramanga</h3><div class="notice"><strong>Đã lấy được code — 15/15 site</strong></div><div class="table-wrap"><table class="grid"><thead><tr><th>Site</th><th>Code</th><th class="num">Còn lại</th><th>Đổi thưởng</th><th></th></tr></thead><tbody><tr><td class="site-name">TX88</td><td><code class="strong">HOTMATCHBVHD</code></td><td class="num mono " data-wonat="1786308902320">00:17:00</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">TA88</td><td><code class="strong">HOTMATCHKKHF</code></td><td class="num mono " data-wonat="1786308902319">00:17:00</td><td><span class="chip bad tiny" title="422 · {&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 422</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">UK88</td><td><code class="strong">HOTMATCHEZQB</code></td><td class="num mono " data-wonat="1786308903953">00:17:01</td><td><span class="chip bad tiny" title="422 · {&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 422</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">DA88</td><td><code class="strong">HOTMATCHKUA2</code></td><td class="num mono " data-wonat="1786308900747">00:16:58</td><td><span class="chip bad tiny" title="422 · {&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 422</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">MAN88</td><td><code class="strong">HOTMATCHL4QX</code></td><td class="num mono " data-wonat="1786308902321">00:17:00</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">11BET</td><td><code class="strong">HOTMATCHP9DU</code></td><td class="num mono " data-wonat="1786308902366">00:17:00</td><td><span class="chip bad tiny" title="422 · {&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 422</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">VK88</td><td><code class="strong">HOTMATCHKZLP</code></td><td class="num mono " data-wonat="1786308901256">00:16:59</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">DU88</td><td><code class="strong">HOTMATCHL228</code></td><td class="num mono " data-wonat="1786308900802">00:16:58</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">K88</td><td><code class="strong">HOTMATCHD5RQ</code></td><td class="num mono " data-wonat="1786308901470">00:16:59</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">BU88</td><td><code class="strong">HOTMATCHCFH8</code></td><td class="num mono " data-wonat="1786308900804">00:16:58</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">BOM88</td><td><code class="strong">HOTMATCHO0SH</code></td><td class="num mono " data-wonat="1786308902359">00:17:00</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">11WIN</td><td><code class="strong">HOTMATCHKDR2</code></td><td class="num mono " data-wonat="1786308905495">00:17:03</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">CO88</td><td><code class="strong">HOTMATCHJSIE</code></td><td class="num mono " data-wonat="1786308902361">00:17:00</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">TIP88</td><td><code class="strong">HOTMATCHHT2I</code></td><td class="num mono " data-wonat="1786308900788">00:16:58</td><td><span class="chip bad tiny" title="423 · {&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 423</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr><tr><td class="site-name">NET88</td><td><code class="strong">HOTMATCHOXKV</code></td><td class="num mono " data-wonat="1786308902320">00:17:00</td><td><span class="chip bad tiny" title="422 · {&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">lỗi 422</span></td><td><div class="btn-row"><button class="btn btn-mini">Copy</button><button class="btn btn-mini">Đổi thưởng</button></div></td></tr></tbody></table></div><div class="btn-row" style="margin-top: 10px;"><button class="btn btn-primary">Đổi thưởng tất cả</button><button class="btn">Copy hết code</button></div><div class="table-wrap" style="margin-top: 14px;"><table class="grid"><thead><tr><th>Site</th><th>Trạng thái</th><th class="num">Số lần bắn</th><th>Phản hồi cuối</th><th class="num">Hạn mức</th><th class="num">Lệch giờ dùng</th></tr></thead><tbody><tr><td class="site-name">TX88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376174&quot;,&quot;data&quot;:{&quot;user_id&quot;:10499246,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHBVHD&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.300Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376174","data":{"user_id":10499246,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHBVHD","date":"2026-08-10","date_received":"2026-08-09T20:55:00.300Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">TA88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC117116&quot;,&quot;data&quot;:{&quot;user_id&quot;:1837192,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHKKHF&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.794Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC117116","data":{"user_id":1837192,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHKKHF","date":"2026-08-10","date_received":"2026-08-09T20:55:00.794Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">UK88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;Receive gift code successfully&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC119121&quot;,&quot;data&quot;:{&quot;gift_code&quot;:&quot;HOTMATCHEZQB&quot;,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;remain_code&quot;:29}}">{"status":"OK","code":200,"message":"Receive gift code successfully","received":true,"branch":"BC119121","data":{"gift_code":"HOTMATCHEZQB","match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","remain_code":29}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">DA88</td><td><span class="chip tiny good">thắng</span></td><td class="num">5</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC180591&quot;,&quot;data&quot;:{&quot;user_id&quot;:911596,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHKUA2&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.157Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC180591","data":{"user_id":911596,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHKUA2","date":"2026-08-10","date_received":"2026-08-09T20:55:00.157Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">MAN88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376186&quot;,&quot;data&quot;:{&quot;user_id&quot;:10499455,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHL4QX&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.310Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376186","data":{"user_id":10499455,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHL4QX","date":"2026-08-10","date_received":"2026-08-09T20:55:00.310Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">11BET</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC120049&quot;,&quot;data&quot;:{&quot;user_id&quot;:150850152,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHP9DU&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.762Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC120049","data":{"user_id":150850152,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHP9DU","date":"2026-08-10","date_received":"2026-08-09T20:55:00.762Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">VK88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;Receive gift code successfully&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376170&quot;,&quot;data&quot;:{&quot;gift_code&quot;:&quot;HOTMATCHKZLP&quot;,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;remain_code&quot;:19}}">{"status":"OK","code":200,"message":"Receive gift code successfully","received":true,"branch":"BC376170","data":{"gift_code":"HOTMATCHKZLP","match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","remain_code":19}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">DU88</td><td><span class="chip tiny good">thắng</span></td><td class="num">5</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376171&quot;,&quot;data&quot;:{&quot;user_id&quot;:10499977,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHL228&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.165Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376171","data":{"user_id":10499977,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHL228","date":"2026-08-10","date_received":"2026-08-09T20:55:00.165Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">K88</td><td><span class="chip tiny good">thắng</span></td><td class="num">6</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376176&quot;,&quot;data&quot;:{&quot;user_id&quot;:10499936,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHD5RQ&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.139Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376176","data":{"user_id":10499936,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHD5RQ","date":"2026-08-10","date_received":"2026-08-09T20:55:00.139Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">BU88</td><td><span class="chip tiny good">thắng</span></td><td class="num">5</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC180592&quot;,&quot;data&quot;:{&quot;user_id&quot;:10500079,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHCFH8&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.154Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC180592","data":{"user_id":10500079,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHCFH8","date":"2026-08-10","date_received":"2026-08-09T20:55:00.154Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">BOM88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376172&quot;,&quot;data&quot;:{&quot;user_id&quot;:10266555,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHO0SH&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.784Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376172","data":{"user_id":10266555,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHO0SH","date":"2026-08-10","date_received":"2026-08-09T20:55:00.784Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">11WIN</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;Receive gift code successfully&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC373351&quot;,&quot;data&quot;:{&quot;gift_code&quot;:&quot;HOTMATCHKDR2&quot;,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;remain_code&quot;:19}}">{"status":"OK","code":200,"message":"Receive gift code successfully","received":true,"branch":"BC373351","data":{"gift_code":"HOTMATCHKDR2","match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","remain_code":19}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">CO88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376169&quot;,&quot;data&quot;:{&quot;user_id&quot;:10500124,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHJSIE&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.803Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376169","data":{"user_id":10500124,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHJSIE","date":"2026-08-10","date_received":"2026-08-09T20:55:00.803Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">TIP88</td><td><span class="chip tiny good">thắng</span></td><td class="num">5</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376173&quot;,&quot;data&quot;:{&quot;user_id&quot;:10500449,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHHT2I&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.147Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376173","data":{"user_id":10500449,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHHT2I","date":"2026-08-10","date_received":"2026-08-09T20:55:00.147Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr><tr><td class="site-name">NET88</td><td><span class="chip tiny good">thắng</span></td><td class="num">7</td><td><span class="tiny">Lấy được code</span><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;AC183423&quot;,&quot;data&quot;:{&quot;user_id&quot;:1078118,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHOXKV&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.743Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"AC183423","data":{"user_id":1078118,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHOXKV","date":"2026-08-10","date_received":"2026-08-09T20:55:00.743Z"}}</span></td><td class="num tiny">—</td><td class="num tiny mono">+1.56s</td></tr></tbody></table></div></div>
+
+      <h3>Nhật ký</h3>
+      <div class="log" id="run-log">03:55:43  ✕ đổi thưởng ac183423: HTTP 422
+03:55:42  ✕ đổi thưởng tip88: HTTP 423
+03:55:41  ✕ đổi thưởng co88: HTTP 423
+03:55:39  ✕ đổi thưởng 11win: HTTP 423
+03:55:38  ✕ đổi thưởng bom88: HTTP 423
+03:55:38  ✕ đổi thưởng bu88: HTTP 423
+03:55:37  ✕ đổi thưởng k88: HTTP 423
+03:55:36  ✕ đổi thưởng du88: HTTP 423
+03:55:35  ✕ đổi thưởng vk88: HTTP 423
+03:55:34  ✕ đổi thưởng bc120049: HTTP 422
+03:55:34  ✕ đổi thưởng man88: HTTP 423
+03:55:33  ✕ đổi thưởng bc180591: HTTP 422
+03:55:32  ✕ đổi thưởng bc119121: HTTP 422
+03:55:31  ✕ đổi thưởng bc117116: HTTP 422
+03:55:31  ✕ đổi thưởng tx88: HTTP 423
+03:55:16  Xong: thắng 15/15 site.
+03:55:16  Độ chính xác thời điểm: phát đầu lệch 0…220ms so với mốc (âm là sớm). Mục tiêu: trong khoảng ±30ms.
+03:55:16  ✕ đổi thưởng NET88: HTTP 422
+03:55:15  ✕ đổi thưởng TIP88: HTTP 423
+03:55:14  ✕ đổi thưởng CO88: HTTP 423
+03:55:13  ✕ đổi thưởng 11WIN: HTTP 423
+03:55:13  ✕ đổi thưởng BOM88: HTTP 423
+03:55:12  ✕ đổi thưởng BU88: HTTP 423
+03:55:11  ✕ đổi thưởng K88: HTTP 423
+03:55:10  ✕ đổi thưởng DU88: HTTP 423
+03:55:10  ✕ đổi thưởng VK88: HTTP 423
+03:55:09  ✕ đổi thưởng 11BET: HTTP 422
+03:55:08  ✕ đổi thưởng MAN88: HTTP 423
+03:55:07  ✕ đổi thưởng DA88: HTTP 422
+03:55:06  ✕ đổi thưởng UK88: HTTP 422
+03:55:05  ✕ đổi thưởng TA88: HTTP 422
+03:55:05  ✔ 11WIN: HOTMATCHKDR2 (sau 7 lần bắn)
+03:55:05  ✕ đổi thưởng TX88: HTTP 423
+03:55:05  Giai đoạn: redeem
+03:55:05  Giai đoạn: burst-done
+03:55:03  ✔ UK88: HOTMATCHEZQB (sau 7 lần bắn)
+03:55:03  ✔ 11WIN: HOTMATCHPI81 (sau 6 lần bắn)
+03:55:03  ✔ 11WIN: HOTMATCHKDR2 (sau 5 lần bắn)
+03:55:02  ✔ UK88: HOTMATCHOM1O (sau 6 lần bắn)
+03:55:02  ✔ 11BET: HOTMATCHP9DU (sau 7 lần bắn)
+03:55:02  ✔ CO88: HOTMATCHJSIE (sau 7 lần bắn)
+03:55:02  ✔ UK88: HOTMATCHEZQB (sau 5 lần bắn)
+03:55:02  ✔ BOM88: HOTMATCHO0SH (sau 7 lần bắn)
+03:55:02  ✔ 11WIN: HOTMATCHPI81 (sau 3 lần bắn)
+03:55:02  ✔ MAN88: HOTMATCHL4QX (sau 7 lần bắn)
+03:55:02  ✔ TX88: HOTMATCHBVHD (sau 7 lần bắn)
+03:55:02  ✔ NET88: HOTMATCHOXKV (sau 7 lần bắn)
+03:55:02  ✔ 11BET: HOTMATCHP9DU (sau 6 lần bắn)
+03:55:02  ✔ TA88: HOTMATCHKKHF (sau 7 lần bắn)
+03:55:02  ✔ CO88: HOTMATCHJSIE (sau 6 lần bắn)
+03:55:02  ✔ CO88: HOTMATCHJSIE (sau 5 lần bắn)
+03:55:01  ✔ 11BET: HOTMATCHP9DU (sau 5 lần bắn)
+03:55:01  ✔ BOM88: HOTMATCHO0SH (sau 6 lần bắn)
+03:55:01  ✔ TA88: HOTMATCHKKHF (sau 6 lần bắn)
+03:55:01  ✔ 11BET: HOTMATCHP9DU (sau 4 lần bắn)
+03:55:01  ✔ 11BET: HOTMATCHP9DU (sau 4 lần bắn)
+03:55:01  ✔ BOM88: HOTMATCHO0SH (sau 5 lần bắn)
+03:55:01  ✔ TX88: HOTMATCHBVHD (sau 6 lần bắn)
+03:55:01  ✔ K88: HOTMATCHD5RQ (sau 6 lần bắn)
+03:55:01  ✔ MAN88: HOTMATCHL4QX (sau 6 lần bắn)
+03:55:01  ✔ NET88: HOTMATCHOXKV (sau 6 lần bắn)
+03:55:01  ✔ CO88: HOTMATCHJSIE (sau 4 lần bắn)
+03:55:01  ✔ VK88: HOTMATCHKZLP (sau 7 lần bắn)
+03:55:01  ✔ K88: HOTMATCHY561 (sau 5 lần bắn)
+03:55:01  ✔ TX88: HOTMATCHBVHD (sau 5 lần bắn)
+03:55:01  ✔ MAN88: HOTMATCHL4QX (sau 5 lần bắn)
+03:55:00  ✔ BU88: HOTMATCHCFH8 (sau 5 lần bắn)
+03:55:00  ✔ UK88: HOTMATCHOM1O (sau 3 lần bắn)
+03:55:00  ✔ TA88: HOTMATCHKKHF (sau 5 lần bắn)
+03:55:00  ✔ DU88: HOTMATCHL228 (sau 5 lần bắn)
+03:55:00  ✔ BOM88: HOTMATCHO0SH (sau 4 lần bắn)
+03:55:00  ✔ VK88: HOTMATCHKZLP (sau 6 lần bắn)
+03:55:00  ✔ NET88: HOTMATCHOXKV (sau 5 lần bắn)
+03:55:00  ✔ TX88: HOTMATCHBVHD (sau 4 lần bắn)
+03:55:00  ✔ K88: HOTMATCHD5RQ (sau 4 lần bắn)
+03:55:00  ✔ TIP88: HOTMATCHHT2I (sau 5 lần bắn)
+03:55:00  ✔ BOM88: HOTMATCHO0SH (sau 3 lần bắn)
+03:55:00  ✔ BU88: HOTMATCHCFH8 (sau 4 lần bắn)
+03:55:00  ✔ TA88: HOTMATCHKKHF (sau 4 lần bắn)
+03:55:00  ✔ DU88: HOTMATCHL228 (sau 4 lần bắn)
+03:55:00  ✔ TA88: HOTMATCHKKHF (sau 4 lần bắn)
+03:55:00  ✔ UK88: HOTMATCHOM1O (sau 2 lần bắn)
+03:55:00  ✔ DA88: HOTMATCHKUA2 (sau 5 lần bắn)
+03:55:00  ✔ VK88: HOTMATCHKZLP (sau 5 lần bắn)
+03:55:00  ✔ VK88: HOTMATCHKZLP (sau 5 lần bắn)
+03:55:00  ✔ DU88: HOTMATCHL228 (sau 3 lần bắn)
+03:55:00  ✔ DA88: HOTMATCHKUA2 (sau 4 lần bắn)
+03:55:00  ✔ BU88: HOTMATCHCFH8 (sau 3 lần bắn)
+03:55:00  ✔ K88: HOTMATCHD5RQ (sau 3 lần bắn)
+03:55:00  ✔ 11WIN: BC373351 (sau 2 lần bắn)
+03:55:00  ✔ MAN88: HOTMATCHL4QX (sau 4 lần bắn)
+03:55:00  ✔ VK88: HOTMATCHKZLP (sau 3 lần bắn)
+03:55:00  ✔ TX88: HOTMATCHBVHD (sau 3 lần bắn)
+03:55:00  ✔ NET88: HOTMATCHOXKV (sau 4 lần bắn)
+03:55:00  ✔ TIP88: HOTMATCHHT2I (sau 4 lần bắn)
+03:55:00  ✔ K88: HOTMATCHD5RQ (sau 2 lần bắn)
+03:54:59  ✔ BOM88: HOTMATCHO0SH (sau 2 lần bắn)
+03:54:59  ✔ 11BET: HOTMATCHP9DU (sau 2 lần bắn)
+03:54:59  ✔ DU88: HOTMATCHL228 (sau 2 lần bắn)
+03:54:59  ✔ BU88: HOTMATCHCFH8 (sau 2 lần bắn)
+03:54:59  ✔ DA88: HOTMATCHKUA2 (sau 3 lần bắn)
+03:54:59  ✔ TIP88: HOTMATCHHT2I (sau 3 lần bắn)
+03:54:59  ✔ MAN88: HOTMATCHL4QX (sau 3 lần bắn)
+03:54:59  ✔ NET88: HOTMATCHOXKV (sau 3 lần bắn)
+03:54:59  ✔ NET88: HOTMATCHOXKV (sau 2 lần bắn)
+03:54:59  ✔ CO88: HOTMATCHJSIE (sau 2 lần bắn)
+03:54:59  ✔ DA88: HOTMATCHKUA2 (sau 2 lần bắn)
+03:54:59  ✔ TX88: HOTMATCHBVHD (sau 2 lần bắn)
+03:54:59  ✔ VK88: HOTMATCHKZLP (sau 2 lần bắn)
+03:54:59  ✔ TIP88: HOTMATCHHT2I (sau 2 lần bắn)
+03:54:59  ✔ TA88: HOTMATCHKKHF (sau 2 lần bắn)
+03:54:59  ✔ MAN88: HOTMATCHL4QX (sau 2 lần bắn)
+03:54:59  ✔ K88: HOTMATCHD5RQ (sau 1 lần bắn)
+03:54:58  ✔ BU88: HOTMATCHCFH8 (sau 1 lần bắn)
+03:54:58  ✔ DU88: HOTMATCHL228 (sau 1 lần bắn)
+03:54:58  ✔ DA88: HOTMATCHKUA2 (sau 1 lần bắn)
+03:54:58  ✔ TIP88: HOTMATCHHT2I (sau 1 lần bắn)
+03:52:02  Giai đoạn: running
+03:52:02  ARM: 15 site · tối đa 32 request/site · bắn phát đầu sau 175.6s (giờ máy).</div>
+    </section>
+
+    <!-- ---------------------------------------------------------- HỘP ĐEN -->
+    <section class="panel" id="panel-knowledge">
+      <div class="panel-head">
+        <div>
+          <h2>Hộp đen</h2>
+          <p class="hint">Mọi thứ tool học được nằm ở đây. Chốt nhãn cho phản hồi để lần sau engine xử lý đúng thay vì đoán.</p>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="btn-export">Xuất gói dữ liệu</button>
+          <button class="btn" id="btn-import">Nhập gói dữ liệu</button>
+          <button class="btn btn-warn" id="btn-clear-attempts" title="Xoá log từng lần bắn — phần phình nhanh nhất. Giữ nguyên từ điển nhãn, lịch sử trận và ghi chú.">Xoá log bắn</button>
+          <button class="btn btn-warn" id="btn-clear-all" title="Xoá toàn bộ hộp đen: log, từ điển nhãn, lịch sử trận, ghi chú. Cấu hình site và danh sách trận vẫn giữ.">Xoá toàn bộ hộp đen</button>
+          <input type="file" id="import-file" accept="application/json" hidden="">
+        </div>
+      </div>
+
+      <div class="stat-row" id="bb-counts"><div class="stat"><div class="stat-value" style="">187</div><div class="stat-label">Lần bắn đã ghi</div></div><div class="stat"><div class="stat-value" style="">3</div><div class="stat-label">Trận đã chạy</div></div><div class="stat"><div class="stat-value" style="">12</div><div class="stat-label">Kiểu phản hồi</div></div><div class="stat"><div class="stat-value" style="color: var(--warn);">6</div><div class="stat-label">Chưa gán nhãn</div></div><div class="stat"><div class="stat-value" style="">0</div><div class="stat-label">Ghi chú</div></div></div>
+
+      <h3>Từ điển phản hồi</h3>
+      <p class="hint">Mỗi dòng là một kiểu phản hồi tool đã gặp. Chốt nhãn một lần, dùng mãi.</p>
+      <div class="table-wrap">
+        <table class="grid" id="dict-table">
+          <thead>
+            <tr>
+              <th class="num">Lần</th>
+              <th class="num">HTTP</th>
+              <th>Nội dung mẫu</th>
+              <th>Site</th>
+              <th>Nhãn</th>
+            </tr>
+          </thead>
+          <tbody id="dict-body"><tr><td class="num">64</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376173&quot;,&quot;data&quot;:{&quot;user_id&quot;:10500449,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;gift_code&quot;:&quot;HOTMATCHHT2I&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.147Z&quot;}}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC376173","data":{"user_id":10500449,"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","gift_code":"HOTMATCHHT2I","date":"2026-08-10","date_received":"2026-08-09T20:55:00.147Z"}}</span><span class="tiny dim">10 phút trước · 200:68b5fc41</span></td><td class="tiny dim">tip88, bc180591, du88, bu88, k88, man88, bc117116, vk88, tx88, co88, ac183423, bc120049, bom88, bc119121, 11win</td><td><div class="btn-row"><select class="label-select" title="Lấy được code"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">40</td><td class="num">400</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&amp;date=2026-08-10&amp;uid=10499455&quot;,
+  &quot;statusCode&quot;: 400,
+  &quot;statusMessage&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Bad Request&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 400,
+    &quot;message&quot;: &quot;Outside time window&quot;,
+    &quot;error_code&quot;: &quot;TIME_OUT_CODE&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://man88.cfd/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&amp;date=2026-08-10&amp;uid=10499455",
+  "statusCode": 400,
+  "statusMessage": "Bad Request",
+  "message": "Bad Request",
+  "data": {
+    "status": "ERROR",
+    "code": 400,
+    "message": "Outside time window",
+    "error_code": "TIME_OUT_CODE"
+  }
+}</span><span class="tiny dim">10 phút trước · 400:2d6359f2</span></td><td class="tiny dim">man88, tx88, bc117116, bc120049, k88, bom88, ac183423, 11win, bu88, vk88, bc119121, bc180591, co88, du88, tip88</td><td><div class="btn-row"><select class="label-select" title="Chưa tới giờ phát"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">20</td><td class="num">423</td><td><span class="sample" title="{&quot;code&quot;:423,&quot;message&quot;:&quot;4. Vui lòng tải lại trang!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">{"code":423,"message":"4. Vui lòng tải lại trang!","status":"ERROR"}</span><span class="tiny dim">9 phút trước · 423:586be8c3</span></td><td class="tiny dim">tx88, man88, vk88, du88, k88, bu88, bom88, 11win, co88, tip88</td><td><div class="btn-row"><select class="label-select" title="Lỗi tạm thời — thử lại ngay"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">15</td><td class="num">404</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=680424&quot;,
+  &quot;statusCode&quot;: 404,
+  &quot;statusMessage&quot;: &quot;Not Found&quot;,
+  &quot;message&quot;: &quot;Not Found&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 404,
+    &quot;message&quot;: &quot;Invalid match name&quot;,
+    &quot;error_code&quot;: &quot;ERROR_SYSTEM&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://uk88.nyc/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&amp;date=2026-08-10&amp;uid=680424",
+  "statusCode": 404,
+  "statusMessage": "Not Found",
+  "message": "Not Found",
+  "data": {
+    "status": "ERROR",
+    "code": 404,
+    "message": "Invalid match name",
+    "error_code": "ERROR_SYSTEM"
+  }
+}</span><span class="tiny dim">18 phút trước · 404:4735b445</span></td><td class="tiny dim">bc119121, bc117116, bc180591, tx88, bc120049, vk88, du88, man88, k88, bom88, bu88, 11win, co88, tip88, ac183423</td><td><div class="btn-row"><select class="label-select" title="Sai tên trận"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">10</td><td class="num">422</td><td><span class="sample" title="{&quot;code&quot;:422,&quot;message&quot;:&quot;giftCode: Bắt buộc nhập trường này!&quot;,&quot;status&quot;:&quot;ERROR&quot;}">{"code":422,"message":"giftCode: Bắt buộc nhập trường này!","status":"ERROR"}</span><span class="tiny dim">9 phút trước · 422:b08b0821</span></td><td class="tiny dim">bc117116, bc119121, bc180591, bc120049, ac183423</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">10</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;Receive gift code successfully&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC376173&quot;,&quot;data&quot;:{&quot;gift_code&quot;:&quot;HOTMATCHHT2I&quot;,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;remain_code&quot;:19}}">{"status":"OK","code":200,"message":"Receive gift code successfully","received":true,"branch":"BC376173","data":{"gift_code":"HOTMATCHHT2I","match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","remain_code":19}}</span><span class="tiny dim">10 phút trước · 200:9e0a92db</span></td><td class="tiny dim">tip88, k88, bu88, du88, vk88, bom88, co88, 11win</td><td><div class="btn-row"><select class="label-select" title="Lấy được code"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">8</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;Receive gift code successfully&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;AC183423&quot;,&quot;data&quot;:{&quot;gift_code&quot;:&quot;HOTMATCHOXKV&quot;,&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;remain_code&quot;:29}}">{"status":"OK","code":200,"message":"Receive gift code successfully","received":true,"branch":"AC183423","data":{"gift_code":"HOTMATCHOXKV","match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","remain_code":29}}</span><span class="tiny dim">10 phút trước · 200:01feba20</span></td><td class="tiny dim">ac183423, bc180591, man88, tx88, bc117116, bc120049, bc119121</td><td><div class="btn-row"><select class="label-select" title="Lấy được code"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><span class="chip good tiny">bạn đã chốt</span></div></td></tr><tr><td class="num">8</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;upcoming&quot;:{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_text&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_image&quot;:&quot;https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png&quot;,&quot;league_id&quot;:14,&quot;match_id&quot;:5570597,&quot;text_time&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.95&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.91&quot;},&quot;overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2.0&quot;,&quot;odds&quot;:&quot;-0.93&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;-2.0&quot;,&quot;odds&quot;:&quot;0.77&quot;},&quot;favorite&quot;:true},&quot;athena_league_id&quot;:11466,&quot;athena_match_id&quot;:132055266,&quot;athena_ahFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0&quot;,&quot;odds&quot;:&quot;0.98&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.86&quot;}},&quot;athena_overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;-0.94&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;0.76&quot;}},&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;total_codes&quot;:20,&quot;claimed_codes&quot;:0,&quot;remaining_codes&quot;:20,&quot;valid_from&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;valid_to&quot;:&quot;2026-08-09T23:05:00Z&quot;,&quot;received&quot;:false,&quot;gift_code&quot;:null,&quot;date&quot;:null,&quot;date_received&quot;:null},&quot;result&quot;:[{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_te">{"status":"OK","code":200,"upcoming":{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_text":"Giải Vô địch Quốc gia Colombia","league_image":"https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png","league_id":14,"match_id":5570597,"text_time":"2026-08-09T21:05:00Z","hTeam":{"rate":"0.0","odds":"0.95"},"aTeam":{"rate":"0.0","odds":"0.91"},"overFT":{"hTeam":{"rate":"2.0","odds":"-0.93"},"aTeam":{"rate":"-2.0","odds":"0.77"},"favorite":true},"athena_league_id":11466,"athena_match_id":132055266,"athena_ahFT":{"hTeam":{"rate":"0","odds":"0.98"},"aTeam":{"rate":"0.0","odds":"0.86"}},"athena_overFT":{"hTeam":{"rate":"2","odds":"-0.94"},"aTeam":{"rate":"2","odds":"0.76"}},"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","total_codes":20,"claimed_codes":0,"remaining_codes":20,"valid_from":"2026-08-09T21:05:00Z","valid_to":"2026-08-09T23:05:00Z","received":false,"gift_code":null,"date":null,"date_received":null},"result":[{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_te</span><span class="tiny dim">10 phút trước · 200:ba8223e4</span></td><td class="tiny dim">k88, bu88, tip88, 11win, co88, bom88, du88, vk88</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">7</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;upcoming&quot;:{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_text&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_image&quot;:&quot;https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png&quot;,&quot;league_id&quot;:14,&quot;match_id&quot;:5570597,&quot;text_time&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.95&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.91&quot;},&quot;overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2.0&quot;,&quot;odds&quot;:&quot;-0.93&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;-2.0&quot;,&quot;odds&quot;:&quot;0.77&quot;},&quot;favorite&quot;:true},&quot;athena_league_id&quot;:11466,&quot;athena_match_id&quot;:132055266,&quot;athena_ahFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0&quot;,&quot;odds&quot;:&quot;0.98&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.86&quot;}},&quot;athena_overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;-0.94&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;0.76&quot;}},&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;total_codes&quot;:30,&quot;claimed_codes&quot;:0,&quot;remaining_codes&quot;:30,&quot;valid_from&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;valid_to&quot;:&quot;2026-08-09T23:05:00Z&quot;,&quot;received&quot;:false,&quot;gift_code&quot;:null,&quot;date&quot;:null,&quot;date_received&quot;:null},&quot;result&quot;:[{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_te">{"status":"OK","code":200,"upcoming":{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_text":"Giải Vô địch Quốc gia Colombia","league_image":"https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png","league_id":14,"match_id":5570597,"text_time":"2026-08-09T21:05:00Z","hTeam":{"rate":"0.0","odds":"0.95"},"aTeam":{"rate":"0.0","odds":"0.91"},"overFT":{"hTeam":{"rate":"2.0","odds":"-0.93"},"aTeam":{"rate":"-2.0","odds":"0.77"},"favorite":true},"athena_league_id":11466,"athena_match_id":132055266,"athena_ahFT":{"hTeam":{"rate":"0","odds":"0.98"},"aTeam":{"rate":"0.0","odds":"0.86"}},"athena_overFT":{"hTeam":{"rate":"2","odds":"-0.94"},"aTeam":{"rate":"2","odds":"0.76"}},"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","total_codes":30,"claimed_codes":0,"remaining_codes":30,"valid_from":"2026-08-09T21:05:00Z","valid_to":"2026-08-09T23:05:00Z","received":false,"gift_code":null,"date":null,"date_received":null},"result":[{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_te</span><span class="tiny dim">10 phút trước · 200:3628465e</span></td><td class="tiny dim">tx88, man88, bc117116, bc120049, ac183423, bc119121, bc180591</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">3</td><td class="num">400</td><td><span class="sample" title="{
+  &quot;error&quot;: true,
+  &quot;url&quot;: &quot;http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&amp;date=2026-08-10&amp;uid=10500124&quot;,
+  &quot;statusCode&quot;: 400,
+  &quot;statusMessage&quot;: &quot;Bad Request&quot;,
+  &quot;message&quot;: &quot;Bad Request&quot;,
+  &quot;data&quot;: {
+    &quot;status&quot;: &quot;ERROR&quot;,
+    &quot;code&quot;: 400,
+    &quot;message&quot;: &quot;You have already received a giftcode today&quot;,
+    &quot;error_code&quot;: &quot;RECEIVED_TODAY&quot;
+  }
+}">{
+  "error": true,
+  "url": "http://co88.cab/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&amp;date=2026-08-10&amp;uid=10500124",
+  "statusCode": 400,
+  "statusMessage": "Bad Request",
+  "message": "Bad Request",
+  "data": {
+    "status": "ERROR",
+    "code": 400,
+    "message": "You have already received a giftcode today",
+    "error_code": "RECEIVED_TODAY"
+  }
+}</span><span class="tiny dim">10 phút trước · 400:dcf507fc</span></td><td class="tiny dim">co88, bc119121, 11win</td><td><div class="btn-row"><select class="label-select" title="Chưa gán nhãn"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">1</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;upcoming&quot;:{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_name_text&quot;:&quot;Giải Vô địch Quốc gia Colombia&quot;,&quot;league_image&quot;:&quot;https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png&quot;,&quot;league_id&quot;:14,&quot;match_id&quot;:5570597,&quot;text_time&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.93&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.93&quot;},&quot;overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2.0&quot;,&quot;odds&quot;:&quot;-0.93&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;-2.0&quot;,&quot;odds&quot;:&quot;0.77&quot;},&quot;favorite&quot;:true},&quot;athena_league_id&quot;:11466,&quot;athena_match_id&quot;:132055266,&quot;athena_ahFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;0&quot;,&quot;odds&quot;:&quot;0.98&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;0.0&quot;,&quot;odds&quot;:&quot;0.86&quot;}},&quot;athena_overFT&quot;:{&quot;hTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;-0.94&quot;},&quot;aTeam&quot;:{&quot;rate&quot;:&quot;2&quot;,&quot;odds&quot;:&quot;0.76&quot;}},&quot;match_name&quot;:&quot;Alianza Petrolera &amp; Atletico Bucaramanga&quot;,&quot;total_codes&quot;:30,&quot;claimed_codes&quot;:30,&quot;remaining_codes&quot;:0,&quot;valid_from&quot;:&quot;2026-08-09T21:05:00Z&quot;,&quot;valid_to&quot;:&quot;2026-08-09T23:05:00Z&quot;,&quot;received&quot;:true,&quot;gift_code&quot;:&quot;HOTMATCHBVHD&quot;,&quot;date&quot;:&quot;2026-08-10&quot;,&quot;date_received&quot;:&quot;2026-08-09T20:55:00.300Z&quot;},&quot;result&quot;:[{&quot;teams&quot;:[{&quot;name&quot;:&quot;Alianza Petrolera&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;},{&quot;name&quot;:&quot;Atletico Bucaramanga&quot;,&quot;flag_thumbnail&quot;:&quot;https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0=&quot;}],&quot;league_name&quot;:&quot;Giải Vô ">{"status":"OK","code":200,"upcoming":{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô địch Quốc gia Colombia","league_name_text":"Giải Vô địch Quốc gia Colombia","league_image":"https://flashcore.net/leagues/giải-vô-địch-quốc-gia-colombia.png","league_id":14,"match_id":5570597,"text_time":"2026-08-09T21:05:00Z","hTeam":{"rate":"0.0","odds":"0.93"},"aTeam":{"rate":"0.0","odds":"0.93"},"overFT":{"hTeam":{"rate":"2.0","odds":"-0.93"},"aTeam":{"rate":"-2.0","odds":"0.77"},"favorite":true},"athena_league_id":11466,"athena_match_id":132055266,"athena_ahFT":{"hTeam":{"rate":"0","odds":"0.98"},"aTeam":{"rate":"0.0","odds":"0.86"}},"athena_overFT":{"hTeam":{"rate":"2","odds":"-0.94"},"aTeam":{"rate":"2","odds":"0.76"}},"match_name":"Alianza Petrolera &amp; Atletico Bucaramanga","total_codes":30,"claimed_codes":30,"remaining_codes":0,"valid_from":"2026-08-09T21:05:00Z","valid_to":"2026-08-09T23:05:00Z","received":true,"gift_code":"HOTMATCHBVHD","date":"2026-08-10","date_received":"2026-08-09T20:55:00.300Z"},"result":[{"teams":[{"name":"Alianza Petrolera","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE2OTQ3NDcwNTMzMDkucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="},{"name":"Atletico Bucaramanga","flag_thumbnail":"https://d39mzzwe2ijlir.cloudfront.net/eyJidWNrZXQiOiJzYjItcHJkLXBob3RvIiwia2V5IjoibG9nby10ZWFtLTE3NjA5MTcyMDMwMjEucG5nIiwiZWRpdHMiOnsicmVzaXplIjp7ImZpdCI6ImNvbnRhaW4iLCJ3aWR0aCI6NTAsImhlaWdodCI6NTB9fX0="}],"league_name":"Giải Vô </span><span class="tiny dim">2 phút trước · 200:4896cc6c</span></td><td class="tiny dim">tx88</td><td><div class="btn-row"><select class="label-select" title="Lấy được code"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr><tr><td class="num">1</td><td class="num">200</td><td><span class="sample" title="{&quot;status&quot;:&quot;OK&quot;,&quot;code&quot;:200,&quot;message&quot;:&quot;User already received&quot;,&quot;received&quot;:true,&quot;branch&quot;:&quot;BC373351&quot;}">{"status":"OK","code":200,"message":"User already received","received":true,"branch":"BC373351"}</span><span class="tiny dim">10 phút trước · 200:1bee8247</span></td><td class="tiny dim">11win</td><td><div class="btn-row"><select class="label-select" title="Lấy được code"><option value="UNKNOWN">Chưa gán nhãn</option><option value="SUCCESS">Lấy được code</option><option value="NOT_YET">Chưa tới giờ phát</option><option value="SOLD_OUT">Hết code</option><option value="TRANSIENT">Lỗi tạm thời — thử lại ngay</option><option value="THROTTLED">Chạm giới hạn tần suất</option><option value="SESSION_DEAD">Phiên đăng nhập hỏng</option><option value="CHALLENGED">Bị Cloudflare chặn</option><option value="BAD_MATCH">Sai tên trận</option></select><button class="btn btn-mini" title="Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.">Xác nhận</button><span class="chip unknown tiny">máy đoán</span></div></td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>Đề xuất tinh chỉnh</h3>
+      <ul class="suggestions" id="suggestions"><li>6 kiểu phản hồi chưa được bạn chốt nhãn — chốt để engine xử lý đúng thay vì đoán.</li></ul>
+    </section>
+  </main>
+
+  <div class="toast-stack" id="toasts"></div>
+
+  <script type="module" src="chrome-extension://jcdblpkedglbplmbfpgpnoioklnpnecj/dashboard/dashboard.js"></script>
+
+
+</body></html>

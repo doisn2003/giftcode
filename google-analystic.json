@@ -1,0 +1,72 @@
+{
+  "General": {
+    "Request URL": "https://analytics.google.com/g/collect?v=2&tid=G-5MH0KEJS1B&gtm=45je6852v9201073466za20gzb9200835279zd9200835279&_p=1786213868133&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=811278072&_eu=AEAAAGQ&ae=a&are=1&cid=1017251239.1786145402&frm=0&pscdl=noapi&rcb=8&sr=1603x902&uaa=x86&uab=64&uafvl=Not%253DA%253FBrand%3B99.0.0.0%7CGoogle%2520Chrome%3B151.0.7922.77%7CChromium%3B151.0.7922.77&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=vi-vn&gaf=2&_s=9&tag_exp=115938466~115938469~118897920~118897930~119381662~119527020~119896803&dl=https%3A%2F%2Ftip88.fyi%2Fkhuyen-mai%2Ffree-code-tran-dau-hot%3Fgiftcode%3DHOTMATCHPXGM&dr=https%3A%2F%2Ftip88.fyi%2Fkhuyen-mai%2Ffree-code-tran-dau-hot&sid=1786212684&sct=3&seg=1&dt=TIP88%20-%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20Th%E1%BB%83%20Thao%20%26%20Game%20%C4%90%E1%BB%95i%20Th%C6%B0%E1%BB%9Fng&en=page_view&_et=12146&tfd=1209784",
+    "Request Method": "POST",
+    "Status Code": "204 No Content",
+    "Remote Address": "[2001:4860:4802:36::181]:443",
+    "Referrer Policy": "strict-origin-when-cross-origin"
+  },
+  "Response Headers": {
+    "access-control-allow-credentials": "true",
+    "access-control-allow-origin": "https://tip88.fyi",
+    "alt-svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "cache-control": "no-cache, no-store, must-revalidate",
+    "content-length": "0",
+    "content-security-policy-report-only": "script-src 'none'; form-action 'none'; frame-src 'none'; report-uri https://csp.withgoogle.com/csp/scaffolding/ascnsrsggc:197:0",
+    "content-type": "text/plain",
+    "cross-origin-opener-policy-report-only": "same-origin; report-to=ascnsrsggc:197:0",
+    "cross-origin-resource-policy": "cross-origin",
+    "date": "Sat, 08 Aug 2026 18:51:19 GMT",
+    "expires": "Fri, 01 Jan 1990 00:00:00 GMT",
+    "pragma": "no-cache",
+    "report-to": {
+      "group": "ascnsrsggc:197:0",
+      "max_age": 2592000,
+      "endpoints": [
+        {
+          "url": "https://csp.withgoogle.com/csp/report-to/scaffolding/ascnsrsggc:197:0"
+        }
+      ]
+    },
+    "server": "Golfe2"
+  },
+  "Request Headers": {
+    ":authority": "analytics.google.com",
+    ":method": "POST",
+    ":path": "/g/collect?v=2&tid=G-5MH0KEJS1B&gtm=45je6852v9201073466za20gzb9200835279zd9200835279&_p=1786213868133&_gaz=1&gcd=13l3l3l3l1l1&npa=0&dma=0&ecid=811278072&_eu=AEAAAGQ&ae=a&are=1&cid=1017251239.1786145402&frm=0&pscdl=noapi&rcb=8&sr=1603x902&uaa=x86&uab=64&uafvl=Not%253DA%253FBrand%3B99.0.0.0%7CGoogle%2520Chrome%3B151.0.7922.77%7CChromium%3B151.0.7922.77&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=vi-vn&gaf=2&_s=9&tag_exp=115938466~115938469~118897920~118897930~119381662~119527020~119896803&dl=https%3A%2F%2Ftip88.fyi%2Fkhuyen-mai%2Ffree-code-tran-dau-hot%3Fgiftcode%3DHOTMATCHPXGM&dr=https%3A%2F%2Ftip88.fyi%2Fkhuyen-mai%2Ffree-code-tran-dau-hot&sid=1786212684&sct=3&seg=1&dt=TIP88%20-%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20Th%E1%BB%83%20Thao%20%26%20Game%20%C4%90%E1%BB%95i%20Th%C6%B0%E1%BB%9Fng&en=page_view&_et=12146&tfd=1209784",
+    ":scheme": "https",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+    "cache-control": "no-cache",
+    "content-length": "0",
+    "cookie": "__Secure-3PAPISID=EB0dRp9a-gvNo200/AbghtV-SbexLKtd9S; __Secure-3PSID=g.a000AgkcWS94efqJVHFKOOnSsUjFpfRTKA7dzjuM4d1s-mI-mvhbT5aWchFVj1SCGLSI22TFywACgYKAd8SARUSFQHGX2MiaHnzYn1nKwg_Bx53tqY0TxoVAUF8yKr9HTkDnNx0kqvYKhfbPaGA0076; NID=533=l1rLsU9b2DJpQ5vqtB0j2DZKiUAct5iZJXWYtS_AXiyBDhSOHvIVRxv2EPmIb6KKbcnG_bZ53uFjh0Knr5TQvB8sfH7_iLc2dF8E6rbj7zbGGN4n_C0MMD_izPxr4DvDNhajask2nZsMnamA1ldFfWvpi0pwZx1TzNdNf79pJ23XtelWnSS_VCYr8dfTUXMQqYoBxFH3bdTHYHdEwObBo-m64eKLdQLFc8fnJ5JuLHjPB55thhG81HEKITuSw_cjvs_c9uNyymRt0qRPtqWSw2ORIt30mdxrfa_jEIMCGdwkUCjyeMPooBnWA097mr7P65dLcOimR5gXKJ5g970IEONfNGBHGse6U8OWPQ; __Secure-3PSIDRTS=sidts-CjYBPWEu2W1CcAtSCCK60e19euJsyvTl5Cdrx8qTFFL4kUxhVc9D01ZcRt0VU1ueZYPdEitpyIIQAA; __Secure-3PSIDTS=sidts-CjYBPWEu2W1CcAtSCCK60e19euJsyvTl5Cdrx8qTFFL4kUxhVc9D01ZcRt0VU1ueZYPdEitpyIIQAA; __Secure-3PSIDCC=AKEyXzV5cTznqUe-ZgqpBAR9N4zVYoXrPINyPbbpWcpSjh19dnpuXkM8TfpFa07KgAlVBF4fIgI",
+    "origin": "https://tip88.fyi",
+    "pragma": "no-cache",
+    "priority": "u=1, i",
+    "referer": "https://tip88.fyi/",
+    "sec-ch-ua": "\"Not=A?Brand\";v=\"99\", \"Google Chrome\";v=\"151\", \"Chromium\";v=\"151\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "active",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36",
+    "x-browser-channel": "stable",
+    "x-browser-copyright": "Copyright 2026 Google LLC. All Rights Reserved.",
+    "x-browser-validation": "/lO2AIMm8ln7pnRFrXzkvRZ+52I=",
+    "x-browser-year": "2026",
+    "x-client-data": "CKmdygEIlqHLAQiFoM0BCMLZlDA="
+  },
+  "Decoded": {
+    "ClientVariations": {
+      "variation_id": [
+        3313321,
+        3330198,
+        3362821,
+        101002434
+      ]
+    }
+  }
+}

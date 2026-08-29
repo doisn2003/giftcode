@@ -1,0 +1,38 @@
+{
+  "General": {
+    "Request URL": "https://tip88.fyi/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Independiente%20Santa%20Fe%20%26%20Boyaca%20Chico&date=2026-08-09&uid=10500449",
+    "Request Method": "GET",
+    "Status Code": "200 OK",
+    "Remote Address": "[2606:4700::6812:326]:443",
+    "Referrer Policy": "strict-origin-when-cross-origin"
+  },
+  "Response Headers": {
+    "cf-cache-status": "DYNAMIC",
+    "cf-ray": "a280b62e6be50713-HKG",
+    "content-encoding": "br",
+    "content-type": "application/json",
+    "date": "Sat, 08 Aug 2026 18:51:18 GMT",
+    "server": "cloudflare",
+    "vary": "accept-encoding",
+    "x-frame-options": "SAMEORIGIN"
+  },
+  "Request Headers": {
+    ":authority": "tip88.fyi",
+    ":method": "GET",
+    ":path": "/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Independiente%20Santa%20Fe%20%26%20Boyaca%20Chico&date=2026-08-09&uid=10500449",
+    ":scheme": "https",
+    "accept": "*/*",
+    "accept-encoding": "gzip, deflate, br, zstd",
+    "accept-language": "vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5",
+    "cookie": "_ga=GA1.1.1017251239.1786145402; _gcl_au=1.1.1174192888.1786145402; os=Windows%2010; device=pc; browser=Chrome; _hjSessionUser_6367135=eyJpZCI6Ijg2ZjIwYjEyLWZhMjAtNTZiOC05Mzg2LTcwNTk3OWIxOWFmMSIsImNyZWF0ZWQiOjE3ODYxNDU0MDA0OTgsImV4aXN0aW5nIjp0cnVlfQ==; popup-promotion=1786218692686; _hjSession_6367135=eyJpZCI6ImE1NDgzYjRjLWJhOGQtNDhmYS04ZTIxLTQ3Y2QyODVhNjE0NyIsImMiOjE3ODYyMTM4NzA0NzcsInMiOjEsInIiOjEsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=26c1b1f8c6e1d17c478b7851018b765736ac4fde92a29b8ee21693d036f6f0ad; amount=12267716907236; is_login=true; recently_10500449_tip88=j%3A%5B%22vgcg_11__go__%22%5D; _ga_5MH0KEJS1B=GS2.1.s1786212684$o3$g1$t1786214755$j57$l0$h811278072; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTViYzllMzQ5ZmZjODMzNjRkMTY4Y2EiLCJwaG9uZSI6Ijc2MTczXzAzNjU0MDg5MTAiLCJ0b2tlbiI6IjI2ODkxMzExOTEwNTAwNDQ5LTFlN2E3OGRmN2FiYmM3NDNiZjFlNjBkNWU4ZWMxZCIsImRvbWFpbiI6Imh0dHBzOi8vdGlwODguZnlpIiwiaWF0IjoxNzg2MjE1MDYwfQ.KA64NQe6IahfPfC7XM7GFYEGaOiHv4-KjGi4HO-82fg%22%2C%22username%22%3A%22minh003%22%2C%22fullname%22%3A%22playerfd7e43904%22%2C%22phone%22%3A%220365408910%22%2C%22email%22%3A%22%22%2C%22id%22%3A10500449%2C%22boping_id%22%3A%2276170_10500449%22%2C%22phonemask%22%3A%22036****910%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1038596%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-717b1b1ca3a0209c9496e070cff4787f%22%2C%22member_id%22%3A1431685875%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Afalse%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-07-26T16%3A00%3A26.426Z%22%2C%22momo_code%22%3A%22NR10500449%22%2C%22viettel_code%22%3A%22NR10500449%22%2C%22avatar%22%3A%22avatar-1%22%2C%22level%22%3A%220%22%2C%22vip_info%22%3A%22G0%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T16%3A03%3A20.164Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3Anull%2C%22withdraw_wallet_address%22%3A%5B%5D%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-18T18%3A45%3A55.664Z%22%2C%22balance%22%3A460%2C%22uuid%22%3A%22943761700010500449434%22%7D",
+    "priority": "u=1, i",
+    "referer": "https://tip88.fyi/khuyen-mai/free-code-tran-dau-hot",
+    "sec-ch-ua": "\"Not=A?Brand\";v=\"99\", \"Google Chrome\";v=\"151\", \"Chromium\";v=\"151\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/151.0.0.0 Safari/537.36"
+  }
+}

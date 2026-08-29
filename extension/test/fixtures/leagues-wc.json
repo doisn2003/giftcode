@@ -1,0 +1,71 @@
+{
+  "_note": "Phản hồi thật của GET /api/hotmatch-proxy/v1/hotmatch/leagues-wc?uid=10153911 trên vk88.srl, 2026-08-09T02:47:42Z. Đã lược các URL ảnh base64 cho gọn; mọi trường tool đọc đều giữ nguyên giá trị gốc.",
+  "status": "OK",
+  "code": 200,
+  "upcoming": {
+    "league_name": "Giải Vô địch Quốc gia Colombia",
+    "league_id": 14,
+    "match_id": 5570597,
+    "text_time": "2026-08-09T21:05:00Z",
+    "match_name": "Alianza Petrolera & Atletico Bucaramanga",
+    "total_codes": 20,
+    "claimed_codes": 0,
+    "remaining_codes": 20,
+    "valid_from": "2026-08-09T21:05:00Z",
+    "valid_to": "2026-08-09T23:05:00Z",
+    "received": false,
+    "gift_code": null,
+    "date": null,
+    "date_received": null
+  },
+  "result": [
+    {
+      "league_name": "Giải Vô địch Quốc gia Colombia",
+      "league_id": 14,
+      "match_id": 5570597,
+      "text_time": "2026-08-09T21:05:00Z",
+      "match_name": "Alianza Petrolera & Atletico Bucaramanga",
+      "total_codes": 20,
+      "claimed_codes": 0,
+      "remaining_codes": 20,
+      "valid_from": "2026-08-09T21:05:00Z",
+      "valid_to": "2026-08-09T23:05:00Z",
+      "received": false,
+      "gift_code": null,
+      "date": null,
+      "date_received": null
+    },
+    {
+      "league_name": "Giải Vô địch Quốc gia Colombia",
+      "league_id": 14,
+      "match_id": 5574176,
+      "text_time": "2026-08-09T23:10:00Z",
+      "match_name": "Jaguares De Cordoba & Once Caldas",
+      "total_codes": 20,
+      "claimed_codes": 0,
+      "remaining_codes": 20,
+      "valid_from": "2026-08-09T23:10:00Z",
+      "valid_to": "2026-08-10T01:10:00Z",
+      "received": false,
+      "gift_code": null,
+      "date": null,
+      "date_received": null
+    },
+    {
+      "league_name": "Giải Vô địch Quốc gia Colombia",
+      "league_id": 14,
+      "match_id": 5572904,
+      "text_time": "2026-08-10T01:15:00Z",
+      "match_name": "America De Cali & Atletico Nacional",
+      "total_codes": 20,
+      "claimed_codes": 0,
+      "remaining_codes": 20,
+      "valid_from": "2026-08-10T01:15:00Z",
+      "valid_to": "2026-08-10T03:15:00Z",
+      "received": false,
+      "gift_code": null,
+      "date": null,
+      "date_received": null
+    }
+  ]
+}
