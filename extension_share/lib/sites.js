@@ -547,6 +547,52 @@ export async function reloadSiteTabs(site) {
 }
 
 /**
+ * Tạo chữ ký cookie Barrier chống bot (ikowqewqezzzz & amount)
+ * để đăng nhập được vào các site có rào chặn WAF như TX88, DU88...
+ */
+export async function computeBarrier(payload) {
+  const secret = 'aB3#kLp9!D7zX@eV1qW%rTmY6uC^nZ*t';
+  const multiplier = 6868;
+  let a = '';
+  Object.keys(payload).forEach((k) => (a += String(payload[k])));
+  const s = Math.floor(Date.now() / 1000).toString();
+  const msg = `${s}:${a}`;
+
+  const enc = new TextEncoder();
+  const cryptoObj = typeof crypto !== 'undefined' ? crypto : (await import('crypto')).webcrypto;
+  const key = await cryptoObj.subtle.importKey(
+    'raw',
+    enc.encode(secret),
+    { name: 'HMAC', hash: 'SHA-256' },
+    false,
+    ['sign']
+  );
+  const signature = await cryptoObj.subtle.sign('HMAC', key, enc.encode(msg));
+  const hashArray = Array.from(new Uint8Array(signature));
+  const hex = hashArray.map((b) => b.toString(16).padStart(2, '0')).join('');
+  const amount = (parseInt(s, 10) * multiplier).toString();
+
+  return { ikowqewqezzzz: hex, amount };
+}
+
+/**
+ * Ghi cookie Barrier vào cookie store của Chrome trước khi gọi login
+ */
+export async function setBarrierCookies(domain, payload) {
+  try {
+    if (typeof chrome === 'undefined' || !chrome.cookies?.set) return;
+    const barrier = await computeBarrier(payload);
+    const url = `https://${domain}`;
+    await Promise.all([
+      chrome.cookies.set({ url, name: 'ikowqewqezzzz', value: barrier.ikowqewqezzzz, path: '/' }),
+      chrome.cookies.set({ url, name: 'amount', value: barrier.amount, path: '/' }),
+    ]);
+  } catch (err) {
+    console.warn(`[setBarrierCookies] Không thể đặt cookie barrier cho ${domain}:`, err);
+  }
+}
+
+/**
  * Thực hiện đăng nhập API vào một nhà cái: POST /api/v1/login
  * @param {object} site
  * @param {string} password
@@ -562,6 +608,10 @@ export async function loginSite(site, password, customUsername) {
     return { ok: false, message: 'Chưa nhập mật khẩu' };
   }
 
+  const payload = { username, password };
+  // Đặt cookie Barrier (nếu site có rào chống bot như TX88, DU88...)
+  await setBarrierCookies(site.domain, payload);
+
   const url = `https://${site.domain}/api/v1/login`;
   try {
     const res = await fetch(url, {
@@ -570,7 +620,8 @@ export async function loginSite(site, password, customUsername) {
         'content-type': 'application/json',
         'accept': 'application/json',
       },
-      body: JSON.stringify({ username, password }),
+      credentials: 'include',
+      body: JSON.stringify(payload),
     });
 
     let data;

