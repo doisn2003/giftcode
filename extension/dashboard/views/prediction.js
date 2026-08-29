@@ -593,8 +593,8 @@ async function handleLoadMatches() {
  * riêng từng site. Vẫn giới hạn 5 luồng cho lịch sự.
  */
 async function handleReadTurns() {
-  const list = (await sites.list()).filter((s) => s.isLogin);
-  if (!list.length) return toast('Không có site nào đang đăng nhập.', 'warn');
+  const list = (await sites.list()).filter((s) => s.enabled && s.isLogin);
+  if (!list.length) return toast('Không có site nào vừa được tick chọn, vừa đang đăng nhập.', 'warn');
 
   const btn = $('#btn-pred-turns');
   const summary = $('#pred-summary');
