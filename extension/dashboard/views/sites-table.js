@@ -289,7 +289,13 @@ function renderRow(site, stt, cons, passwords = {}) {
         class: 'btn btn-mini',
         text: 'Mở trang',
         title: 'Mở trang sự kiện trong tab mới',
-        onClick: () => chrome.tabs.create({ url: sites.buildPromoUrl(site), active: false }),
+        onClick: () => {
+          try {
+            chrome.tabs.create({ url: sites.buildPromoUrl(site), active: false });
+          } catch (err) {
+            console.warn(`[openPromo] Không thể mở tab cho ${site.brand}:`, err);
+          }
+        },
       })),
     el('td', { class: 'col-action' },
       el('button', {
@@ -640,7 +646,11 @@ async function handleOpenAll() {
   if (!enabledSites.length) return toast('Không có site nào đang bật để mở.', 'warn');
 
   for (const site of enabledSites) {
-    chrome.tabs.create({ url: sites.buildPromoUrl(site), active: false });
+    try {
+      chrome.tabs.create({ url: sites.buildPromoUrl(site), active: false });
+    } catch (err) {
+      console.warn(`[handleOpenAll] Không thể mở tab cho ${site.brand}:`, err);
+    }
   }
   toast(`Đã mở ${enabledSites.length} trang nhà cái trong các tab mới.`, 'good');
 }

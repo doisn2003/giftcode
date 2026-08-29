@@ -180,7 +180,11 @@ export async function findSiteTabs(site) {
  */
 export async function reloadSiteTabs(site) {
   const tabs = await findSiteTabs(site);
-  await Promise.all(tabs.map((t) => chrome.tabs.reload(t.id, { bypassCache: false })));
+  await Promise.all(
+    tabs.map((t) =>
+      chrome.tabs.reload(t.id, { bypassCache: false }).catch(() => {})
+    )
+  );
   return tabs.length;
 }
 
@@ -199,7 +203,11 @@ export async function openGamePortals(siteList, { gameId, provider, returnPath, 
     const site = siteList[i];
     const res = await fetchLaunchUrl(site, { gameId, provider, returnPath });
     if (res.ok) {
-      await chrome.tabs.create({ url: res.url, active });
+      try {
+        await chrome.tabs.create({ url: res.url, active });
+      } catch (err) {
+        console.warn(`[openGamePortals] Không thể mở tab cho ${site.brand}:`, err);
+      }
     }
     results.push({ brand: site.brand, ...res });
     onProgress?.({ brand: site.brand, ok: res.ok, error: res.error, index: i + 1, total: siteList.length });

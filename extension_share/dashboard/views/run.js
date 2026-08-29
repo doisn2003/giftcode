@@ -512,10 +512,14 @@ async function openRedeemPage(entry, active = true) {
   const list = await sites.list();
   const site = list.find((s) => s.brand === entry.brand);
   if (!site) return toast(`Không tìm thấy site ${entry.brand}.`, 'bad');
-  await chrome.tabs.create({
-    url: `${sites.buildPromoUrl(site)}?giftcode=${encodeURIComponent(entry.code)}`,
-    active,
-  });
+  try {
+    await chrome.tabs.create({
+      url: `${sites.buildPromoUrl(site)}?giftcode=${encodeURIComponent(entry.code)}`,
+      active,
+    });
+  } catch (err) {
+    console.warn(`[openRedeemPage] Không thể mở tab cho ${entry.brand}:`, err);
+  }
 }
 
 /** Mở lần lượt trang của mọi site đã thắng, giãn cách để không dội một lúc. */
@@ -790,16 +794,36 @@ function log(line) {
   if (node) node.textContent = logLines.join('\n');
 }
 
-function notify(title, message) {
+function getNotificationIcon() {
   try {
-    chrome.notifications.create({
+    const canvas = document.createElement('canvas');
+    canvas.width = 64;
+    canvas.height = 64;
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(0, 0, 64, 64);
+    ctx.fillStyle = '#10b981';
+    ctx.font = 'bold 32px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('HM', 32, 32);
+    return canvas.toDataURL('image/png');
+  } catch {
+    return 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==';
+  }
+}
+
+async function notify(title, message) {
+  if (typeof chrome === 'undefined' || !chrome.notifications?.create) return;
+  try {
+    await chrome.notifications.create({
       type: 'basic',
-      iconUrl: chrome.runtime.getURL('dashboard/dashboard.html'),
+      iconUrl: getNotificationIcon(),
       title,
       message,
     });
   } catch {
-    // Thiếu icon thì bỏ qua — thông báo hệ thống chỉ là tiện thêm.
+    // Thiếu icon hoặc quyền thì bỏ qua — thông báo hệ thống chỉ là tiện thêm.
   }
 }
 

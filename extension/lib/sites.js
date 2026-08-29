@@ -533,7 +533,11 @@ export async function reloadSiteTabs(site) {
     });
     for (const tab of tabs) {
       if (tab.id) {
-        chrome.tabs.reload(tab.id);
+        try {
+          await chrome.tabs.reload(tab.id);
+        } catch {
+          // Bỏ qua nếu tab đang bị kéo thả hoặc chuyển trang
+        }
       }
     }
   } catch (err) {
