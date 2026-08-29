@@ -441,6 +441,8 @@ check('giờ bóng lăn theo VN', vnDateTimeString(m0.kickoffEpoch), '2026-08-10
 check('giờ phát code sớm hơn 10 phút', vnDateTimeString(m0.releaseEpoch), '2026-08-10 03:55:00');
 check('số code còn lại', `${m0.remainingCodes}/${m0.totalCodes}`, '20/20');
 check('chưa nhận', m0.received, 'false');
+check('configId trong trận của server', m0.configId, '3943aa0d-5cc3-429d-bcd5-9e2117e18a64');
+check('campaignId trong trận của server', m0.campaignId, 'bf74eea7-29b7-42ce-af02-5efa37b6b616');
 
 // date phải là ngày BÓNG LĂN theo giờ VN. Xác minh trên site thật: gửi ngày UTC
 // (2026-08-09) server trả 404, gửi ngày VN (2026-08-10) server trả 400 "Outside
@@ -455,10 +457,29 @@ const observedNow = Date.parse('2026-08-09T02:47:40Z');
 check('đếm ngược khớp đồng hồ thật trên trang', countdown(m0, observedNow), '18:07:20');
 check('còn tới valid_from thì dài hơn 10 phút', formatDuration(m0.validFrom - observedNow), '18:17:20');
 
-check('URL nhận code dựng từ trận của server', buildClaimUrl(
+check('URL nhận code dựng từ trận của server (không có config_id khi chưa cấp)', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911 },
 ), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911');
+
+check('URL nhận code dựng từ trận của server (kèm config_id)', buildClaimUrl(
+  { domain: 'vk88.srl', paths: DEFAULT_PATHS },
+  { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: m0.configId },
+), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911&config_id=3943aa0d-5cc3-429d-bcd5-9e2117e18a64');
+
+const mockMatchWithConfigBySite = {
+  ...m0,
+  configBySite: {
+    tx88: 'tx88-uuid-1111',
+    vk88: 'vk88-uuid-2222',
+  },
+};
+const vkConfig = mockMatchWithConfigBySite.configBySite['vk88'] || mockMatchWithConfigBySite.configId;
+check('lấy đúng configId riêng của từng site từ configBySite', vkConfig, 'vk88-uuid-2222');
+check('URL của vk88 mang đúng config_id của vk88', buildClaimUrl(
+  { domain: 'vk88.srl', paths: DEFAULT_PATHS },
+  { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: vkConfig },
+), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911&config_id=vk88-uuid-2222');
 
 check('body rác thì không vỡ', parseLeagues('<html>').ok, 'false');
 check('JSON rỗng thì báo không có trận', parseLeagues('{"result":[]}').ok, 'false');
@@ -467,9 +488,11 @@ console.log('\n24) Chuỗi lỗi thật của hệ thống sự kiện');
 // Nguyên văn hai phản hồi bắt được trên vk88.srl.
 const bodyTimeWindow = '{"error":true,"url":"http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911","statusCode":400,"statusMessage":"Bad Request","message":"Bad Request","data":{"status":"ERROR","code":400,"message":"Outside time window","error_code":"TIME_OUT_CODE"}}';
 const bodyInvalidName = '{"error":true,"url":"http://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=HotMatch%20Probe%20A%20%26%20HotMatch%20Probe%20B&date=2026-08-10&uid=10153911","statusCode":404,"statusMessage":"Not Found","message":"Not Found","data":{"status":"ERROR","code":404,"message":"Invalid match name","error_code":"ERROR_SYSTEM"}}';
+const bodyMissingConfig = '{"status":"ERROR","code":400,"message":"Missing config_id"}';
 
 check('400 TIME_OUT_CODE = tên đúng, chưa tới giờ', heuristicLabel({ status: 400, body: bodyTimeWindow }), LABELS.NOT_YET);
 check('404 Invalid match name = tên sai', heuristicLabel({ status: 404, body: bodyInvalidName }), LABELS.BAD_MATCH);
+check('400 Missing config_id = thiếu tham số', heuristicLabel({ status: 400, body: bodyMissingConfig }), LABELS.BAD_REQUEST);
 check('hai loại lỗi cho hai chữ ký khác nhau',
   signature(400, bodyTimeWindow) !== signature(404, bodyInvalidName), 'true');
 // Đây là điều làm nút Thử nghiệm có nghĩa: trước giờ phát, tên đúng và tên sai

@@ -144,8 +144,10 @@ function row(label, value) {
 let cachedFirstSite = null;
 function sampleUrlFor(match) {
   const site = cachedFirstSite;
-  if (!site) return `…${sites.DEFAULT_PATHS.claimPath}?match_name=${encodeURIComponent(match.matchName)}&date=${match.dateParam}&uid=…`;
-  return sites.buildClaimUrl(site, { matchName: match.matchName, date: match.dateParam, uid: site.account?.uid ?? '…' });
+  const siteConfigId = (site ? match.configBySite?.[site.brand] : null) || match.configId;
+  const cfgPart = siteConfigId ? `&config_id=${encodeURIComponent(siteConfigId)}` : '';
+  if (!site) return `…${sites.DEFAULT_PATHS.claimPath}?match_name=${encodeURIComponent(match.matchName)}&date=${match.dateParam}&uid=…${cfgPart}`;
+  return sites.buildClaimUrl(site, { matchName: match.matchName, date: match.dateParam, uid: site.account?.uid ?? '…', configId: siteConfigId });
 }
 
 /** Dán cả "A & B" vào ô đội nhà thì tách hộ thay vì bắt sửa tay. */
@@ -306,7 +308,8 @@ async function handleTest(m, btn) {
 
   try {
     await pooled(list, 4, async (site) => {
-      const url = sites.buildClaimUrl(site, { matchName: m.matchName, date: m.dateParam, uid: site.account.uid });
+      const siteConfigId = m.configBySite?.[site.brand] || m.configId;
+      const url = sites.buildClaimUrl(site, { matchName: m.matchName, date: m.dateParam, uid: site.account.uid, configId: siteConfigId });
       const res = await request({ url, brand: site.brand, phase: 'test', dictionary });
 
       results[site.brand] = {
@@ -385,35 +388,59 @@ async function handleLoadMatches() {
 
   try {
     const dictionary = await loadDictionary();
-    let res = null;
-    let usedSite = null;
 
-    // Thử lần lượt vài site: site đầu có thể đang lỗi mạng hoặc hết phiên.
-    for (const site of list.slice(0, 3)) {
-      const attempt = await hotmatch.fetchMatches(site, { dictionary });
-      usedSite = site;
-      if (attempt.ok) { res = attempt; break; }
-      res = attempt;
-    }
+    // Quét song song tất cả các site đã đăng nhập để gom config_id riêng cho từng site
+    const fetchResults = await pooled(list, 6, async (site) => {
+      const res = await hotmatch.fetchMatches(site, { dictionary });
+      return { site, res };
+    });
 
-    if (!res?.ok) {
+    const successful = fetchResults.filter((r) => r.res.ok);
+    if (!successful.length) {
+      const firstErr = fetchResults[0]?.res?.error || 'lỗi không rõ';
       node.append(el('div', { class: 'notice bad' },
-        `Không lấy được danh sách trận (${res?.error || 'lỗi không rõ'}). `
+        `Không lấy được danh sách trận từ site nào (${firstErr}). `
         + 'Endpoint có thể đã đổi — bấm "Dò lại endpoint" để tìm, hoặc nhập tay ở form trên.'));
       return toast('Tải trận thất bại. Xem ghi chú bên dưới.', 'bad', 9000);
     }
 
-    const all = res.upcoming
-      ? [res.upcoming, ...res.matches.filter((m) => m.id !== res.upcoming.id)]
-      : res.matches;
+    // Hợp nhất danh sách trận và gom config_id theo từng site
+    const matchMap = new Map();
+    let primaryUpcoming = null;
+
+    for (const { site, res } of successful) {
+      const allOnSite = res.upcoming
+        ? [res.upcoming, ...res.matches.filter((m) => m.id !== res.upcoming.id)]
+        : res.matches;
+
+      if (!primaryUpcoming && res.upcoming) {
+        primaryUpcoming = res.upcoming;
+      }
+
+      for (const m of allOnSite) {
+        if (!matchMap.has(m.id)) {
+          matchMap.set(m.id, {
+            ...m,
+            configBySite: {},
+          });
+        }
+        const existing = matchMap.get(m.id);
+        if (m.configId) {
+          existing.configBySite[site.brand] = m.configId;
+        }
+      }
+    }
+
+    const all = Array.from(matchMap.values());
+    const siteNames = successful.map((s) => sites.displayName(s.site)).join(', ');
 
     node.append(el('h3', { text: 'Trận lấy từ server' }));
     node.append(el('div', { class: 'notice' },
-      el('strong', { text: `${all.length} trận từ ${sites.displayName(usedSite)}` }),
+      el('strong', { text: `${all.length} trận từ ${successful.length}/${list.length} site (${siteNames})` }),
       el('div', { class: 'tiny dim', style: 'margin-top:4px',
-        text: 'Tên trận là nguyên văn của server, nên không còn khả năng sai chính tả. Giờ phát code = bóng lăn trừ 10 phút.' })));
+        text: 'Đã tự động thu thập config_id riêng cho từng nhà cái. Tên trận là nguyên văn của server.' })));
 
-    node.append(renderServerMatches(all, res.upcoming));
+    node.append(renderServerMatches(all, primaryUpcoming));
     node.append(el('div', { class: 'btn-row', style: 'margin-top:10px' },
       el('button', {
         class: 'btn btn-primary',
@@ -421,7 +448,7 @@ async function handleLoadMatches() {
         onClick: () => importMatches(all),
       })));
 
-    toast(`Tải được ${all.length} trận từ ${sites.displayName(usedSite)}.`, 'good', 8000);
+    toast(`Tải được ${all.length} trận từ ${successful.length} site.`, 'good', 8000);
     onDataChanged();
   } finally {
     btn.disabled = false;
@@ -445,7 +472,7 @@ function renderServerMatches(all, upcoming) {
         el('td', {},
           el('code', { class: 'strong', text: m.matchName }),
           m.id === upcoming?.id ? el('span', { class: 'chip good tiny', style: 'margin-left:6px', text: 'kế tiếp' }) : null,
-          el('div', { class: 'tiny dim', text: m.league })),
+          el('div', { class: 'tiny dim', text: m.campaignName ? `${m.league} · ${m.campaignName}` : m.league })),
         el('td', { class: 'tiny', text: vnDateTimeString(m.kickoffEpoch, false) }),
         el('td', { class: 'tiny' }, el('strong', { text: vnDateTimeString(m.releaseEpoch, false) })),
         el('td', { class: 'num mono', text: formatDuration(m.releaseEpoch - now) }),
@@ -462,7 +489,14 @@ async function importMatches(incoming) {
   let added = 0;
   for (const m of incoming) {
     const idx = matches.findIndex((x) => x.id === m.id);
-    const record = { ...m, createdAt: Date.now(), test: idx >= 0 ? matches[idx].test : null };
+    const existingConfigBySite = idx >= 0 ? (matches[idx].configBySite || {}) : {};
+    const mergedConfigBySite = { ...existingConfigBySite, ...(m.configBySite || {}) };
+    const record = {
+      ...m,
+      configBySite: mergedConfigBySite,
+      createdAt: Date.now(),
+      test: idx >= 0 ? matches[idx].test : null,
+    };
     if (idx >= 0) matches[idx] = { ...matches[idx], ...record };
     else { matches.push(record); added += 1; }
   }

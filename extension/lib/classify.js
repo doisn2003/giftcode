@@ -74,6 +74,7 @@ const RE_INVALID_NAME = /invalid match name/i;
  */
 const RE_RELOAD_PAGE = /(tải lại trang|reload the page)/i;
 const RE_FIELD_REQUIRED = /bắt buộc nhập trường/i;
+const RE_MISSING_CONFIG = /(missing config_?id|config_?id)/i;
 
 const RE_TRANSIENT = /(có lỗi xảy ra|thử lại sau|vui lòng thử lại|system busy|try again)/i;
 const RE_SOLD_OUT = /(hết code|đã hết|hết lượt|hết quà|out of stock|sold ?out|không còn)/i;
@@ -153,7 +154,7 @@ export function heuristicLabel({ status, body, headers = {} }) {
   if (RE_TIME_WINDOW.test(text)) return LABELS.NOT_YET;
   if (RE_INVALID_NAME.test(text)) return LABELS.BAD_MATCH;
   if (status === 423 || RE_RELOAD_PAGE.test(text)) return LABELS.NEEDS_PAGE;
-  if (RE_FIELD_REQUIRED.test(text)) return LABELS.BAD_REQUEST;
+  if (RE_FIELD_REQUIRED.test(text) || RE_MISSING_CONFIG.test(text)) return LABELS.BAD_REQUEST;
 
   if (status === 429) return LABELS.THROTTLED;
   if (status === 401) return LABELS.SESSION_DEAD;

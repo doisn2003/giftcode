@@ -123,10 +123,12 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
     // Mốc bắn là thời điểm PHÁT CODE, không phải giờ bóng lăn — code ra trước
     // trận 10 phút. Nhầm chỗ này là bắn muộn nguyên 10 phút.
     const release = releaseTime(match);
-    const url = sites.buildClaimUrl(entry.site, {
+    let siteConfigId = match.configBySite?.[entry.brand] || match.configId;
+    let url = sites.buildClaimUrl(entry.site, {
       matchName: match.matchName,
       date: match.dateParam,
       uid: entry.site.account?.uid,
+      configId: siteConfigId,
     });
 
     // Hâm nóng bằng chính API danh sách trận thay vì một HEAD trống.
@@ -140,6 +142,15 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
 
       const pre = await hotmatch.lookupMatch(entry.site, match.matchName, { dictionary });
       if (pre.match) {
+        if (pre.match.configId && pre.match.configId !== siteConfigId) {
+          siteConfigId = pre.match.configId;
+          url = sites.buildClaimUrl(entry.site, {
+            matchName: match.matchName,
+            date: match.dateParam,
+            uid: entry.site.account?.uid,
+            configId: siteConfigId,
+          });
+        }
         entry.preflight = {
           received: pre.match.received,
           remainingCodes: pre.match.remainingCodes,

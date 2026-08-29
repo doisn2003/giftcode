@@ -20,6 +20,7 @@ import { el, $, clear, toast, fmtInt, fmtAgo, pooled } from '../ui.js';
  * đấu sẽ so tên thật với mốc này — khác mốc nghĩa là server nhận ra tên trận.
  */
 const PROBE_MATCH_NAME = 'HotMatch Probe A & HotMatch Probe B';
+const PROBE_CONFIG_ID = '00000000-0000-0000-0000-000000000000';
 
 let onDataChanged = () => {};
 
@@ -350,7 +351,7 @@ async function handleProbe() {
   if (!list.length) return toast('Không có site nào vừa bật vừa có UID.', 'warn');
 
   const date = vnToday();
-  const sample = sites.buildClaimUrl(list[0], { matchName: PROBE_MATCH_NAME, date, uid: list[0].account.uid });
+  const sample = sites.buildClaimUrl(list[0], { matchName: PROBE_MATCH_NAME, date, uid: list[0].account.uid, configId: PROBE_CONFIG_ID });
   const agreed = confirm(
     `Sẽ gửi 1 request tới ${list.length} site, dùng tên trận cố tình sai để xem server trả về gì.\n\n` +
     `Ví dụ:\n${sample}\n\n` +
@@ -365,7 +366,7 @@ async function handleProbe() {
 
   try {
     const results = await pooled(list, 4, async (site) => {
-      const url = sites.buildClaimUrl(site, { matchName: PROBE_MATCH_NAME, date, uid: site.account.uid });
+      const url = sites.buildClaimUrl(site, { matchName: PROBE_MATCH_NAME, date, uid: site.account.uid, configId: PROBE_CONFIG_ID });
       const res = await request({ url, brand: site.brand, phase: 'probe', dictionary });
 
       // Chữ ký này là mốc đối chiếu cho Thử nghiệm — lưu vào site.

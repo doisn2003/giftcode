@@ -445,14 +445,17 @@ export function origin(site) {
  * request thật dùng `%20`. `encodeURIComponent` cho ra đúng chuỗi đã bắt được:
  *   Independiente%20Santa%20Fe%20%26%20Boyaca%20Chico
  */
-export function buildClaimUrl(site, { matchName, date, uid }) {
+export function buildClaimUrl(site, { matchName, date, uid, configId }) {
   const path = site.paths?.claimPath || DEFAULT_PATHS.claimPath;
-  const qs = [
+  const parts = [
     `match_name=${encodeURIComponent(matchName)}`,
     `date=${encodeURIComponent(date)}`,
     `uid=${encodeURIComponent(uid)}`,
-  ].join('&');
-  return `${origin(site)}${path}?${qs}`;
+  ];
+  if (configId) {
+    parts.push(`config_id=${encodeURIComponent(configId)}`);
+  }
+  return `${origin(site)}${path}?${parts.join('&')}`;
 }
 
 

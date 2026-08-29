@@ -64,6 +64,11 @@ function toMatch(item) {
     kickoffTime: new Date(kickoffEpoch + 7 * 3600000).toISOString().slice(11, 16),
 
     matchId: item.match_id ?? null,
+    configId: item.config_id || null,
+    campaignId: item.campaign_id || null,
+    campaignName: item.campaign_name || null,
+    codesetId: item.codeset_id || null,
+    codesetName: item.codeset_name || null,
     league: item.league_name || '',
     totalCodes: item.total_codes ?? null,
     claimedCodes: item.claimed_codes ?? null,
