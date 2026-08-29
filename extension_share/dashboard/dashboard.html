@@ -11,7 +11,7 @@
       <span class="brand-mark">HM</span>
       <div>
         <h1>HotMatch Claimer</h1>
-        <p class="brand-sub">collected the money with tool</p>
+        <p class="brand-sub">Tự động hóa nhận mã &amp; đổi thưởng</p>
       </div>
     </div>
 
@@ -33,12 +33,12 @@
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab is-active" data-panel="panel-sites">Site</button>
-    <button class="tab" data-panel="panel-bet">Condition</button>
-    <button class="tab" data-panel="panel-predict">Forecast</button>
-    <button class="tab" data-panel="panel-matches">Match</button>
-    <button class="tab" data-panel="panel-run">Request API</button>
-    <button class="tab" data-panel="panel-knowledge">Black box</button>
+    <button class="tab is-active" data-panel="panel-sites">Nhà cái</button>
+    <button class="tab" data-panel="panel-bet">Điều kiện cược</button>
+    <button class="tab" data-panel="panel-predict">Dự đoán tỉ số</button>
+    <button class="tab" data-panel="panel-matches">Trận đấu</button>
+    <button class="tab" data-panel="panel-run">Bắn code</button>
+    <button class="tab" data-panel="panel-knowledge">Hộp đen</button>
   </nav>
 
   <main>
@@ -46,13 +46,13 @@
     <section class="panel is-active" id="panel-sites">
       <div class="panel-head">
         <div>
-          <h2>Bookmaker</h2>
-          <p class="hint" id="sites-summary">Loading…</p>
+          <h2>Nhà cái</h2>
+          <p class="hint" id="sites-summary">Đang tải…</p>
         </div>
         <div class="btn-row">
-          <button class="btn" id="btn-discover">Find</button>
-          <button class="btn" id="btn-refresh">Refresh</button>
-          <button class="btn btn-warn" id="btn-probe">Probe</button>
+          <button class="btn" id="btn-discover">Dò site</button>
+          <button class="btn" id="btn-refresh">Làm mới</button>
+          <button class="btn btn-warn" id="btn-probe">Kiểm tra endpoint</button>
         </div>
       </div>
 
@@ -65,17 +65,17 @@
             <tr>
               <th class="num col-stt" id="th-stt" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả">STT</th>
               <th class="col-check"></th>
-              <th>Site name</th>
+              <th>Tên site</th>
               <th>Domain</th>
-              <th>Session</th>
+              <th>Phiên</th>
               <th class="num">UID</th>
-              <th>Account</th>
-              <th class="num">Balance</th>
-              <th class="num">Time offset</th>
+              <th>Tài khoản</th>
+              <th class="num">Số dư</th>
+              <th class="num">Lệch giờ</th>
               <th>Endpoint</th>
-              <th class="col-action"><button class="btn btn-mini" id="btn-login-all" title="Đăng nhập tất cả các site đang tick và đã lưu mật khẩu">Login All</button></th>
-              <th class="col-action"><button class="btn btn-mini" id="btn-open-all" title="Mở tất cả các trang nhà cái đang bật trong tab mới">Open All</button></th>
-              <th class="col-action"><button class="btn btn-mini" id="btn-sync-clock" title="Đồng bộ đồng hồ tất cả các site đang bật">Sync</button></th>
+              <th class="col-action"><button class="btn btn-mini" id="btn-login-all" title="Đăng nhập tất cả các site đang chọn và đã lưu mật khẩu">Đăng nhập tất cả</button></th>
+              <th class="col-action"><button class="btn btn-mini" id="btn-open-all" title="Mở tất cả các trang nhà cái đang bật trong tab mới">Mở tất cả</button></th>
+              <th class="col-action"><button class="btn btn-mini" id="btn-sync-clock" title="Đồng bộ đồng hồ tất cả các site đang bật">Đồng bộ giờ</button></th>
             </tr>
           </thead>
           <tbody id="sites-body"></tbody>
@@ -112,14 +112,14 @@
             <tr>
               <th class="num col-stt" id="bet-th-stt" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả">STT</th>
               <th class="col-check" id="bet-th-check" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả site"></th>
-              <th>Site name</th>
+              <th>Tên site</th>
               <th>Domain</th>
               <th>Phiên</th>
               <th class="num">UID</th>
               <th>Tài khoản</th>
               <th class="num">Số dư</th>
               <th class="col-action"><button class="btn btn-mini" id="btn-bet-open-all" title="Mở game của các site đã tick, mỗi site một tab nền — không chuyển sang tab đó">Mở tất cả</button></th>
-              <th class="col-action"><button class="btn btn-mini" id="btn-bet-reload-all" title="Nạp lại mọi tab đang mở của tất cả site">Refresh all</button></th>
+              <th class="col-action"><button class="btn btn-mini" id="btn-bet-reload-all" title="Nạp lại mọi tab đang mở của tất cả site">Tải lại tất cả</button></th>
             </tr>
           </thead>
           <tbody id="bet-body"></tbody>
@@ -198,7 +198,7 @@
             <tr>
               <th class="num col-stt" id="pred-th-stt" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả site đang đăng nhập">STT</th>
               <th class="col-check" id="pred-th-check" style="cursor: pointer;" title="Bấm để chọn / bỏ chọn tất cả site đang đăng nhập"></th>
-              <th>Site name</th>
+              <th>Tên site</th>
               <th>Domain</th>
               <th>Phiên</th>
               <th class="num">UID</th>

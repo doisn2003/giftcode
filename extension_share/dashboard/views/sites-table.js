@@ -418,7 +418,7 @@ async function handleLoginAll() {
 
   const btn = $('#btn-login-all');
   btn.disabled = true;
-  btn.textContent = 'Đang login…';
+  btn.textContent = 'Đang đăng nhập…';
 
   let successCount = 0;
   let failList = [];

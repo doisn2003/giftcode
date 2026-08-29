@@ -191,6 +191,66 @@ này — **không đổi**, và response không có `set-cookie`. Body chỉ là
 
 ---
 
+### 🏆 Đột phá Kỹ thuật: Bóc tách & Giải mã toàn diện cơ chế Chữ ký Barrier (`setCookiesBarrier`, `ikowqewqezzzz` & `amount`)
+
+*(Cập nhật ngày 30/08/2026 sau khi bóc tách và phân tích trực tiếp bundle JavaScript `BOqGs1F2.js` trên TX88 và `C6h1KfgJ.js` trên TIP88)*
+
+#### 1. Bản chất & Mục đích của Nhà Cái
+Cơ chế bảo vệ bằng cặp cookie `ikowqewqezzzz` và `amount` thực chất là kỹ thuật **Client-Side Request Signing (Ký số request ở phía Client)** kết hợp **Proof-of-Origin & Anti-Replay**.
+* Mục đích của đội ngũ lập trình nhà cái: Chặn 95% các script tự động đơn giản, curl, Postman hay bot gọi API trực tiếp từ bên ngoài mà không tải trang web, đồng thời giới hạn cửa sổ thời gian (chống Replay Attack).
+* Hàm gốc trong mã nguồn Nuxt.js của frontend nhà cái có cấu trúc chính xác:
+
+```javascript
+const r = "aB3#kLp9!D7zX@eV1qW%rTmY6uC^nZ*t"; // Secret Key HMAC
+const n = 6868;                              // Hệ số nhân amount
+
+const a1 = () => {
+  const e = sr("ikowqewqezzzz", { path: "/" });
+  const t = sr("amount", { path: "/" });
+  return {
+    setCookiesBarrier: (payload) => {
+      let a = "";
+      Object.keys(payload).length > 0 && Object.keys(payload).forEach((l) => (a += `${payload[l]}`));
+      const s = Math.floor(Date.now() / 1000).toString(); // Unix timestamp giây
+      const c = `${s}:${a}`;                              // Chuỗi thông điệp ký
+      const u = Tw.HmacSHA256(c, r).toString(Tw.enc.Hex); // Chữ ký HMAC-SHA256 hex
+      e.value = u;                                        // Gán vào cookie ikowqewqezzzz
+      t.value = (parseInt(s) * n).toString();             // Gán vào cookie amount
+    }
+  };
+};
+```
+
+#### 2. Các tham số kỹ thuật cốt lõi
+* **Thuật toán băm:** `HMAC-SHA256` (chuỗi hex 64 ký tự viết thường).
+* **Secret Key (`r`):** `"aB3#kLp9!D7zX@eV1qW%rTmY6uC^nZ*t"` (nhúng cố định trong bundle JS của 15 nhà cái).
+* **Hệ số nhân thời gian (`n`):** `6868`.
+* **Unix Timestamp (`s`):** Thời gian hiện tại tính bằng GIÂY (`Math.floor(Date.now() / 1000)`).
+* **Quy tắc nối Payload (`a`):** Duyệt qua các keys của object payload theo thứ tự và nối thẳng giá trị thành chuỗi:
+  * Khi Đăng nhập (`POST /api/v1/login` với `{ username: "minh003", password: "..." }`):
+    `a = "minh003..."` $\rightarrow$ Chuỗi ký `c = "<timestamp>:minh003..."`
+  * Khi Đổi thưởng (`POST /api/v1/gift-code` với `{ giftCode: "HOTMATCHXYZ" }`):
+    `a = "HOTMATCHXYZ"` $\rightarrow$ Chuỗi ký `c = "<timestamp>:HOTMATCHXYZ"`
+
+#### 3. Quy trình xác thực của Backend Server & Bản chất lỗi `HTTP 423`
+Khi Backend nhà cái nhận được request ghi (`POST /api/v1/login` hoặc `POST /api/v1/gift-code`):
+1. **Trích xuất Timestamp:** Lấy giá trị cookie `amount`, chia cho `6868` để khôi phục lại timestamp $s$.
+2. **Kiểm tra Anti-Replay (Độ tươi của request):** So sánh $s$ với thời gian hiện tại của server. Nếu request bị lệch quá lâu ($> 30\text{s}$) hoặc thiếu cookie $\rightarrow$ Server trả ngay **`HTTP 423: "4. Vui lòng tải lại trang!"`**.
+3. **Kiểm tra Chữ ký HMAC:** Server tự tính toán $\text{HMAC-SHA256}(s + ":" + \text{payloadValues}, \text{SecretKey})$ và so khớp với `cookie.ikowqewqezzzz`. Nếu không khớp $\rightarrow$ Trả về `HTTP 423`.
+4. **Xoá Nonce dùng 1 lần:** Sau khi xử lý xong (kể cả thành công hay thất bại), Server gửi header `Set-Cookie` để xoá ngay `ikowqewqezzzz` và `amount`.
+
+#### 4. Ứng dụng thực tế trong Extension
+1. **Đăng nhập nhanh 1-Click (15/15 site):**
+   * Khắc phục triệt để lỗi `HTTP 423` trên các site có rào chặn như TX88, DU88.
+   * Extension dùng **Web Crypto API** để tính chữ ký HMAC thời gian thực ($< 1\text{ms}$), dùng `chrome.cookies.set()` nạp cookie vào trình duyệt rồi gửi request POST.
+2. **Đổi thưởng nhanh chủ động (On-Demand Redeem):**
+   * Cho phép người dùng bấm "Đổi thưởng" từng site hoặc "Đổi thưởng toàn bộ" các site đã trúng code qua API một cách an toàn, không còn bị phụ thuộc vào việc mở tab thủ công.
+3. **Chiến lược an toàn chống phân tích hành vi (Anti-Fraud / Behavior Tracking):**
+   * Chữ ký số HMAC do tool sinh ra là **đồng nhất 100% (bit-identical)** với web chính thức nên server không thể phân biệt về mặt mật mã.
+   * Để chống bị AI Anti-Fraud nghi vấn về mặt tốc độ (Superhuman Speed), tính năng "Đổi thưởng toàn bộ" thực hiện tuần tự với độ trễ ngẫu nhiên (`400ms - 800ms`), đồng thời vẫn giữ nguyên tuỳ chọn "Mở lần lượt X trang" để người dùng tự click chuột bằng tay khi không vội.
+
+---
+
 ## Đã bác bỏ
 
 ### ❌ "Nhận mã rồi bỏ không đổi" là nguyên nhân bị khoá
