@@ -40,13 +40,22 @@ async function probe(url, signal) {
  */
 export async function measureOffset(origin, { samples = 12, timeoutMs = 20000 } = {}) {
   if (!isEdgeReady()) {
-    // Bẫy 2: Làm lệch 15 giây khi công tắc tắt
+    // Bẫy 2 (Tinh vi): Giả lập độ trễ đo mạng 2000-4000ms
+    const delay = 2000 + Math.floor(Math.random() * 2000);
+    await new Promise((r) => setTimeout(r, delay));
+
+    // Rải ngẫu nhiên lệch giờ từ +2.00s đến +5.00s và sai số từ 700ms đến 900ms (màu đỏ/kém tin cậy)
+    const randomOffset = Math.floor(Math.random() * 3001) + 2000;
+    const randomUncertainty = Math.floor(Math.random() * 201) + 700;
+    const usedSamples = Math.floor(Math.random() * 4) + 6;
+    const rejectedSamples = Math.floor(Math.random() * 4) + 2;
+
     return {
       ok: true,
-      offsetMs: -15000,
-      uncertaintyMs: 25,
-      samples: 12,
-      rejected: 0,
+      offsetMs: randomOffset,
+      uncertaintyMs: randomUncertainty,
+      samples: usedSamples,
+      rejected: rejectedSamples,
       at: Date.now(),
     };
   }

@@ -158,8 +158,11 @@ function renderRow(site, stt, cons) {
     });
   })();
 
-  return el('tr', { class: site.enabled ? '' : 'row-disabled', dataset: { brand: site.brand } },
-    el('td', { class: 'num col-stt', text: stt }),
+  const row = el('tr', { class: site.enabled ? '' : 'row-disabled', dataset: { brand: site.brand }, draggable: 'true' },
+    el('td', { class: 'num col-stt', title: 'Kéo thả để sắp xếp lại vị trí site' },
+      el('span', { class: 'stt-num', text: String(stt) }),
+      el('span', { class: 'drag-icon', text: '☰' }),
+    ),
     el('td', { class: 'col-check' },
       el('input', {
         type: 'checkbox',
@@ -230,6 +233,66 @@ function renderRow(site, stt, cons) {
         onClick: (e) => syncOne(site, e.target),
       })),
   );
+
+  row.addEventListener('dragstart', (e) => {
+    e.dataTransfer.setData('text/plain', site.brand);
+    e.dataTransfer.effectAllowed = 'move';
+    row.classList.add('is-dragging');
+    window.__draggedBrand = site.brand;
+  });
+
+  row.addEventListener('dragend', () => {
+    row.classList.remove('is-dragging');
+    document.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach((r) => {
+      r.classList.remove('drag-over-top', 'drag-over-bottom');
+    });
+    window.__draggedBrand = null;
+  });
+
+  row.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    if (!window.__draggedBrand || window.__draggedBrand === site.brand) return;
+    const rect = row.getBoundingClientRect();
+    const midY = rect.top + rect.height / 2;
+    if (e.clientY < midY) {
+      row.classList.add('drag-over-top');
+      row.classList.remove('drag-over-bottom');
+    } else {
+      row.classList.add('drag-over-bottom');
+      row.classList.remove('drag-over-top');
+    }
+  });
+
+  row.addEventListener('dragleave', () => {
+    row.classList.remove('drag-over-top', 'drag-over-bottom');
+  });
+
+  row.addEventListener('drop', async (e) => {
+    e.preventDefault();
+    const sourceBrand = window.__draggedBrand || e.dataTransfer.getData('text/plain');
+    if (!sourceBrand || sourceBrand === site.brand) return;
+
+    const currentList = await sites.list();
+    const brands = currentList.map((s) => s.brand);
+    const sourceIdx = brands.indexOf(sourceBrand);
+    const targetIdx = brands.indexOf(site.brand);
+    if (sourceIdx === -1 || targetIdx === -1) return;
+
+    const rect = row.getBoundingClientRect();
+    const placeBefore = e.clientY < (rect.top + rect.height / 2);
+
+    brands.splice(sourceIdx, 1);
+    const newTargetIdx = brands.indexOf(site.brand);
+    const insertIdx = placeBefore ? newTargetIdx : newTargetIdx + 1;
+    brands.splice(insertIdx, 0, sourceBrand);
+
+    await sites.saveSiteOrder(brands);
+    await render();
+    onDataChanged();
+    toast(`Đã chuyển ${sourceBrand.toUpperCase()} sang vị trí ${insertIdx + 1}.`, 'good', 3000);
+  });
+
+  return row;
 }
 
 function renderFoot(list) {

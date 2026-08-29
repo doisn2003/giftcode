@@ -78,6 +78,8 @@ const DEFAULTS = {
    * 15 nơi để lấy về cùng một thứ.
    */
   prediction: { matches: [], loadedAt: null, sourceBrand: null, slips: '', batchMatch: '' },
+  /** Thứ tự sắp xếp các site do người dùng kéo thả tùy chỉnh. */
+  site_order: [],
   /** Trạng thái giao diện (tab đang mở, sắp xếp...). */
   ui: {},
 };

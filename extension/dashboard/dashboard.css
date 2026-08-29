@@ -174,8 +174,41 @@ main { padding: 24px; max-width: 1400px; }
 .grid tbody tr:last-child td { border-bottom: 0; }
 .grid tbody tr:hover { background: #1a212c; }
 .grid .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, Consolas, monospace; }
-.grid .col-check { width: 34px; }
 .grid .col-stt { width: 44px; text-align: center; cursor: pointer; user-select: none; }
+.grid tbody .col-stt {
+  position: relative;
+  cursor: grab;
+  font-weight: 600;
+}
+.grid tbody .col-stt:active {
+  cursor: grabbing;
+}
+.grid tbody .col-stt .stt-num {
+  display: inline-block;
+  transition: opacity 0.15s;
+}
+.grid tbody .col-stt .drag-icon {
+  display: none;
+  font-size: 15px;
+  color: var(--accent);
+  letter-spacing: -1px;
+}
+.grid tbody tr:hover .col-stt .stt-num {
+  display: none;
+}
+.grid tbody tr:hover .col-stt .drag-icon {
+  display: inline-block;
+}
+.grid tbody tr.is-dragging {
+  opacity: 0.35;
+  background: rgba(59, 130, 246, 0.15) !important;
+}
+.grid tbody tr.drag-over-top td {
+  border-top: 2px solid var(--accent) !important;
+}
+.grid tbody tr.drag-over-bottom td {
+  border-bottom: 2px solid var(--accent) !important;
+}
 .grid .col-action { width: 88px; text-align: center; }
 .grid th.col-action { padding: 6px 8px; }
 .grid th.col-stt:hover { color: var(--text); background: var(--line-soft); }

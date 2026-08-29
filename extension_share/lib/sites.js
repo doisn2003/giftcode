@@ -320,31 +320,48 @@ export const BRAND_ORDER = [
   'du88', 'k88', 'bu88', 'bom88', '11win', 'co88', 'tip88', 'net88',
 ];
 
-export function siteOrderIndex(site) {
+export function siteOrderIndex(site, customOrder = []) {
   if (!site) return Infinity;
   const brandKey = (site.brand || '').toLowerCase();
+  const domainBrand = brandFromHost(site.domain).toLowerCase();
+
+  // Ưu tiên thứ tự người dùng kéo thả tùy chỉnh nếu có
+  if (Array.isArray(customOrder) && customOrder.length > 0) {
+    let idx = customOrder.indexOf(brandKey);
+    if (idx !== -1) return idx;
+    idx = customOrder.indexOf(domainBrand);
+    if (idx !== -1) return idx;
+  }
+
   let idx = BRAND_ORDER.indexOf(brandKey);
   if (idx !== -1) return idx;
-
-  const domainBrand = brandFromHost(site.domain).toLowerCase();
   idx = BRAND_ORDER.indexOf(domainBrand);
   if (idx !== -1) return idx;
 
   return Infinity;
 }
 
-export function sortSites(list) {
+export function sortSites(list, customOrder = []) {
   return [...list].sort((a, b) => {
-    const idxA = siteOrderIndex(a);
-    const idxB = siteOrderIndex(b);
+    const idxA = siteOrderIndex(a, customOrder);
+    const idxB = siteOrderIndex(b, customOrder);
     if (idxA !== idxB) return idxA - idxB;
     return (a.brand || '').localeCompare(b.brand || '');
   });
 }
 
 export async function list() {
-  const sites = await storage.get('sites');
-  return sortSites(Object.values(sites));
+  const [sites, customOrder] = await Promise.all([
+    storage.get('sites'),
+    storage.get('site_order').catch(() => null),
+  ]);
+  return sortSites(Object.values(sites), customOrder || []);
+}
+
+export async function saveSiteOrder(orderList) {
+  return serialized(async () => {
+    await storage.set('site_order', orderList);
+  });
 }
 
 /**
