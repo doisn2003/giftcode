@@ -645,5 +645,52 @@ export async function loginSite(site, password, customUsername) {
   }
 }
 
+/**
+ * Thực hiện đổi thưởng một mã giftcode qua API: POST /api/v1/gift-code
+ * @param {object} site
+ * @param {string} code
+ * @returns {Promise<{ok:boolean, message?:string, data?:object}>}
+ */
+export async function redeemCode(site, code) {
+  if (!code) {
+    return { ok: false, message: 'Thiếu mã giftcode' };
+  }
+
+  const payload = { giftCode: code.trim() };
+  // Đặt cookie Barrier cho endpoint đổi thưởng
+  await setBarrierCookies(site.domain, payload);
+
+  const url = `https://${site.domain}/api/v1/gift-code`;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'accept': 'application/json',
+      },
+      credentials: 'include',
+      body: JSON.stringify(payload),
+    });
+
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      return { ok: false, message: `HTTP ${res.status}: Phản hồi không phải JSON` };
+    }
+
+    if (!res.ok || (data.code && data.code !== 200) || (data.status && data.status !== 'OK')) {
+      const msg = data.message || data.error || (data.data && data.data.message) || `Lỗi HTTP ${res.status}`;
+      return { ok: false, message: msg };
+    }
+
+    // Đổi thưởng thành công -> làm mới lại số dư ví và tài khoản
+    await refreshAccounts();
+    return { ok: true, message: data.message || 'Đổi thưởng thành công!', data: data.data || data };
+  } catch (err) {
+    return { ok: false, message: String(err?.message || err) };
+  }
+}
+
 // Ghép tên hai đội: định nghĩa nằm ở match.js, xuất lại ở đây cho tiện dùng.
 export { joinMatchName } from './match.js';

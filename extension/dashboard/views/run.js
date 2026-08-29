@@ -345,14 +345,23 @@ async function renderResults() {
           el('th', {}))),
         el('tbody', {}, ...won.map((e) => renderWinnerRow(e, siteByBrand))))));
 
-    node.append(el('div', { class: 'btn-row', style: 'margin-top:10px' },
+    node.append(el('div', { class: 'btn-row', style: 'margin-top:10px; gap:8px; flex-wrap:wrap;' },
       el('button', {
-        class: 'btn btn-primary', text: `Mở lần lượt ${won.length} trang`,
+        class: 'btn btn-primary',
+        text: `Đổi thưởng toàn bộ (${won.length} site)`,
+        title: 'Gửi yêu cầu đổi thưởng lần lượt cho toàn bộ các site đã thắng qua API',
+        onClick: (e) => handleRedeemAll(won, e.target),
+      }),
+      el('button', {
+        class: 'btn',
+        text: `Mở lần lượt ${won.length} trang`,
         title: 'Mở tab của từng site, mã điền sẵn trên URL. Bạn chỉ việc bấm Đổi thưởng trên mỗi tab.',
         onClick: () => openAllRedeemPages(won),
       }),
       el('button', {
-        class: 'btn', text: 'Copy hết code',
+        class: 'btn',
+        text: 'Copy hết code',
+        title: 'Copy toàn bộ mã vào Clipboard',
         onClick: () => {
           navigator.clipboard.writeText(won.map((e) => `${e.label || e.brand}\t${e.code}`).join('\n'));
           toast('Đã copy toàn bộ code.', 'good');
@@ -360,8 +369,7 @@ async function renderResults() {
       })));
 
     node.append(el('p', { class: 'hint' },
-      'Đổi thưởng làm thủ công trên trang nhà cái — tool không gửi lệnh ghi nào. '
-      + 'Lý do nằm ở docs/KNOWLEDGE.md, mục setCookiesBarrier.'));
+      'Bạn có thể bấm "Đổi thưởng toàn bộ" để đổi nhanh qua API, hoặc bấm "Mở lần lượt" để tự bấm trên trang.'));
   } else if (!activeRun) {
     node.append(el('div', { class: 'notice bad', text: 'Không lấy được code nào ở lần chạy gần nhất.' }));
   }
@@ -381,8 +389,7 @@ async function renderResults() {
 }
 
 /**
- * Một dòng site đã thắng: mã, đồng hồ đếm ngược, và đúng hai nút.
- * Không có nút nào gửi lệnh ghi — tool chỉ giao mã cho bạn.
+ * Một dòng site đã thắng: mã, đồng hồ đếm ngược, nút Đổi thưởng, Copy và Mở trang.
  */
 function renderWinnerRow(entry) {
   return el('tr', {},
@@ -391,15 +398,113 @@ function renderWinnerRow(entry) {
     el('td', { class: 'num mono', dataset: { wonat: String(entry.wonAt || 0) }, text: formatDuration(codeRemainingMs(entry.wonAt)) }),
     el('td', {}, el('div', { class: 'btn-row' },
       el('button', {
-        class: 'btn btn-mini', text: 'Copy',
+        class: 'btn btn-mini btn-redeem-row',
+        text: 'Đổi thưởng',
+        dataset: { redeemBrand: entry.brand },
+        title: 'Gửi yêu cầu đổi thưởng ngay cho site này qua API',
+        onClick: (e) => redeemOneEntry(entry, e.target),
+      }),
+      el('button', {
+        class: 'btn btn-mini',
+        text: 'Copy',
+        title: 'Copy mã quà tặng',
         onClick: () => { navigator.clipboard.writeText(entry.code); toast(`Đã copy ${entry.code}.`, 'good'); },
       }),
       el('button', {
-        class: 'btn btn-mini', text: 'Mở trang',
+        class: 'btn btn-mini',
+        text: 'Mở trang',
         title: 'Mở trang khuyến mãi với mã điền sẵn trên URL, để bạn bấm Đổi thưởng.',
         onClick: () => openRedeemPage(entry),
       }))),
   );
+}
+
+/** Đổi thưởng lẻ cho một site */
+async function redeemOneEntry(entry, btn) {
+  const list = await sites.list();
+  const site = list.find((s) => s.brand === entry.brand);
+  if (!site) return toast(`Không tìm thấy site ${entry.brand}.`, 'bad');
+
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Đang đổi…';
+
+  try {
+    const res = await sites.redeemCode(site, entry.code);
+    if (res.ok) {
+      toast(`${sites.displayName(site)}: Đổi thưởng thành công!`, 'good', 5000);
+      btn.textContent = '✔ Đã đổi';
+      btn.classList.add('btn-good');
+    } else {
+      toast(`${sites.displayName(site)}: Đổi thưởng thất bại (${res.message})`, 'bad', 7000);
+      btn.disabled = false;
+      btn.textContent = 'Đổi lại';
+    }
+  } catch (err) {
+    toast(`${sites.displayName(site)}: Lỗi (${err.message})`, 'bad', 7000);
+    btn.disabled = false;
+    btn.textContent = prevText;
+  }
+}
+
+/** Đổi thưởng lần lượt toàn bộ site đã thắng với delay an toàn ngẫu nhiên */
+async function handleRedeemAll(won, btn) {
+  if (!won.length) return;
+  const list = await sites.list();
+  const siteByBrand = new Map(list.map((s) => [s.brand, s]));
+
+  const prevText = btn.textContent;
+  btn.disabled = true;
+
+  let successCount = 0;
+  let failList = [];
+
+  for (let i = 0; i < won.length; i++) {
+    const entry = won[i];
+    const site = siteByBrand.get(entry.brand);
+    btn.textContent = `Đang đổi ${i + 1}/${won.length}…`;
+
+    if (!site) {
+      failList.push(`${entry.label || entry.brand}: Không tìm thấy site`);
+      continue;
+    }
+
+    try {
+      const res = await sites.redeemCode(site, entry.code);
+      if (res.ok) {
+        successCount++;
+        const rowBtn = document.querySelector(`button[data-redeem-brand="${entry.brand}"]`);
+        if (rowBtn) {
+          rowBtn.textContent = '✔ Đã đổi';
+          rowBtn.disabled = true;
+          rowBtn.classList.add('btn-good');
+        }
+      } else {
+        failList.push(`${sites.displayName(site)}: ${res.message}`);
+      }
+    } catch (err) {
+      failList.push(`${sites.displayName(site)}: ${err.message}`);
+    }
+
+    // Giãn cách ngẫu nhiên 400ms - 800ms giữa các site để mô phỏng hành vi tự nhiên
+    if (i < won.length - 1) {
+      const delay = Math.floor(Math.random() * 400) + 400;
+      await new Promise((r) => setTimeout(r, delay));
+    }
+  }
+
+  btn.disabled = false;
+  btn.textContent = prevText;
+
+  if (failList.length === 0) {
+    toast(`Đã đổi thưởng thành công toàn bộ ${successCount}/${won.length} site!`, 'good', 6000);
+  } else {
+    toast(
+      `Đổi thưởng thành công ${successCount}/${won.length} site. Thất bại ${failList.length}: ${failList.slice(0, 3).join('; ')}${failList.length > 3 ? '...' : ''}`,
+      successCount > 0 ? 'warn' : 'bad',
+      9000,
+    );
+  }
 }
 
 /** Mở trang khuyến mãi kèm mã — đúng URL mà trang tự dùng sau khi nhận code. */
