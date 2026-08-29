@@ -525,6 +525,28 @@ export async function savePassword(brand, password) {
 }
 
 /**
+ * Reload các tab đang mở của site trong Chrome sau khi đăng nhập.
+ * @param {object} site
+ */
+export async function reloadSiteTabs(site) {
+  try {
+    if (typeof chrome === 'undefined' || !chrome.tabs?.query) return;
+    const domain = site.domain;
+    if (!domain) return;
+    const tabs = await chrome.tabs.query({
+      url: [`*://${domain}/*`, `*://*.${domain}/*`],
+    });
+    for (const tab of tabs) {
+      if (tab.id) {
+        chrome.tabs.reload(tab.id);
+      }
+    }
+  } catch (err) {
+    console.warn(`[reloadSiteTabs] Không thể reload tab ${site.brand}:`, err);
+  }
+}
+
+/**
  * Thực hiện đăng nhập API vào một nhà cái: POST /api/v1/login
  * @param {object} site
  * @param {string} password
@@ -563,8 +585,9 @@ export async function loginSite(site, password, customUsername) {
       return { ok: false, message: msg };
     }
 
-    // Đăng nhập thành công -> đọc lại thông tin tài khoản
+    // Đăng nhập thành công -> đọc lại thông tin tài khoản và reload các tab đang mở
     await refreshAccounts();
+    await reloadSiteTabs(site);
     return { ok: true, user: data.data || data };
   } catch (err) {
     return { ok: false, message: String(err?.message || err) };
