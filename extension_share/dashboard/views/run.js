@@ -568,7 +568,7 @@ async function reportReadiness(record) {
   }
 
   log(`Tên trận: ${recognised}/${total} site trả "chưa tới giờ phát" — nghĩa là server nhận ra tên này.`);
-  if (badName) log(`⚠ ${badName} site báo SAI TÊN TRẬN. Tải lại trận từ site, hoặc kiểm tra site đó có cùng lịch không.`);
+  if (badName) log(`⚠ ${badName} site báo HỆ THỐNG GẶP SỰ CỐ. Tải lại trận từ site, hoặc kiểm tra site đó có cùng lịch không.`);
   for (const [label, n] of Object.entries(byLabel)) {
     if (label !== LABELS.NOT_YET && label !== LABELS.BAD_MATCH) {
       log(`· ${n} site: ${LABEL_INFO[label]?.text || label}`);

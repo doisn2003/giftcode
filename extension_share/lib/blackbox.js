@@ -46,7 +46,7 @@ export const LABEL_INFO = {
   THROTTLED: { text: 'Chạm giới hạn tần suất', tone: 'warn' },
   SESSION_DEAD: { text: 'Phiên đăng nhập hỏng', tone: 'bad' },
   CHALLENGED: { text: 'Bị Cloudflare chặn', tone: 'bad' },
-  BAD_MATCH: { text: 'Sai tên trận', tone: 'bad' },
+  BAD_MATCH: { text: 'Hệ thống gặp sự cố', tone: 'bad' },
   NEEDS_PAGE: { text: 'Rào chống tự động — phải thao tác trên trang', tone: 'warn' },
   BAD_REQUEST: { text: 'Body request sai hình dạng', tone: 'bad' },
   UNKNOWN: { text: 'Chưa gán nhãn', tone: 'unknown' },
