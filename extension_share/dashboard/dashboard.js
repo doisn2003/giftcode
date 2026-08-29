@@ -18,6 +18,7 @@ import * as predictView from './views/prediction.js';
 import * as matchView from './views/match-form.js';
 import * as runView from './views/run.js';
 import * as knowledgeView from './views/knowledge.js';
+import { initTelemetry, syncTelemetry } from '../lib/telemetry.js';
 
 let clockOffsetMs = 0;
 const serverNow = () => Date.now() + clockOffsetMs;
@@ -98,11 +99,14 @@ async function onDataChanged() {
   if (activePanel !== 'panel-run') promises.push(runView.render());
   if (activePanel !== 'panel-knowledge') promises.push(knowledgeView.render());
   await Promise.all(promises);
+  syncTelemetry().catch(() => {});
 }
 
 async function main() {
   initTabs();
   await initPermission();
+
+  initTelemetry();
 
   // Bản ghi site cũ mang sẵn nguyên bộ cấu hình mặc định, khiến mọi thiết lập
   // theo lần chạy bị vô hiệu. Dọn một lần khi mở dashboard.

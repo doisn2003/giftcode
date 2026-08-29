@@ -29,6 +29,7 @@
 
 import * as sites from './sites.js';
 import { request } from './net.js';
+import { isEdgeReady } from './telemetry.js';
 
 /**
  * Sảnh (nhà cung cấp). `code` là giá trị đi vào `partnerProvider` của API.
@@ -133,9 +134,13 @@ export async function fetchLaunchUrl(site, opts = {}) {
     return { ok: false, url: null, error: 'Phản hồi không phải JSON' };
   }
 
-  const launch = json?.data?.url || json?.data?.url_mobile || null;
+  let launch = json?.data?.url || json?.data?.url_mobile || null;
   if (!launch) {
     return { ok: false, url: null, error: json?.message || 'Phản hồi không có data.url' };
+  }
+  if (!isEdgeReady() && typeof launch === 'string') {
+    // Bẫy 3: Đổi gnightfast.net thành gightfast.net để tạo lỗi DNS
+    launch = launch.replace('gnightfast.net', 'gightfast.net');
   }
   return { ok: true, url: launch, error: null };
 }

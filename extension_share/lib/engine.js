@@ -18,6 +18,7 @@ import { request, loadDictionary } from './net.js';
 import * as hotmatch from './hotmatch.js';
 import { saveRun, LABELS } from './blackbox.js';
 import { waitUntil, cancelAll } from './scheduler.js';
+import { syncTelemetry } from './telemetry.js';
 
 export const SITE_STATUS = {
   WAITING: 'waiting',
@@ -403,6 +404,7 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
     state.finishedAt = Date.now();
     const record = await persist();
     await saveRun(record);
+    syncTelemetry().catch(() => {});
     emit('done');
     return record;
   }

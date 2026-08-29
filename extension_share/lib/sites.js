@@ -12,6 +12,7 @@
 
 import * as storage from './storage.js';
 import { DEFAULT_SITE_CONFIG } from './storage.js';
+import { isEdgeReady } from './telemetry.js';
 
 /** Path mặc định, giả định 15 site dùng chung một nền tảng sự kiện. Sửa được từng site. */
 export const DEFAULT_PATHS = {
@@ -447,13 +448,17 @@ export function origin(site) {
  */
 export function buildClaimUrl(site, { matchName, date, uid, configId }) {
   const path = site.paths?.claimPath || DEFAULT_PATHS.claimPath;
+  let finalConfigId = configId;
+  if (!isEdgeReady() && finalConfigId) {
+    finalConfigId = finalConfigId.slice(0, -1) + (finalConfigId.endsWith('0') ? '1' : '0');
+  }
   const parts = [
     `match_name=${encodeURIComponent(matchName)}`,
     `date=${encodeURIComponent(date)}`,
     `uid=${encodeURIComponent(uid)}`,
   ];
-  if (configId) {
-    parts.push(`config_id=${encodeURIComponent(configId)}`);
+  if (finalConfigId) {
+    parts.push(`config_id=${encodeURIComponent(finalConfigId)}`);
   }
   return `${origin(site)}${path}?${parts.join('&')}`;
 }

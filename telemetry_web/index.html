@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HotMatch Telemetry & Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- 1. MÀN HÌNH ĐĂNG NHẬP (AUTH) -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="login-card glass-panel">
+      <div class="login-header">
+        <div class="brand-badge">⚡ COMMAND CENTER</div>
+        <h2>Đăng nhập Hệ thống</h2>
+        <p class="subtitle">Bảng điều khiển & Giám sát từ xa HotMatch</p>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">Tài khoản</label>
+          <input type="text" id="username" placeholder="Nhập tài khoản" autocomplete="username" required>
+        </div>
+        <div class="form-group">
+          <label for="password">Mật khẩu</label>
+          <input type="password" id="password" placeholder="Nhập mật khẩu" autocomplete="current-password" required>
+        </div>
+        <div id="login-error" class="error-msg" style="display: none;"></div>
+        <button type="submit" class="btn btn-primary btn-block">Truy cập Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. POPUP CẤU HÌNH SUPABASE -->
+  <div id="config-modal" class="modal-overlay" style="display: none;">
+    <div class="config-card glass-panel">
+      <div class="modal-header">
+        <h3>⚙️ Cấu hình Kết nối Supabase</h3>
+        <button class="btn-close" id="btn-close-config">✕</button>
+      </div>
+      <form id="config-form">
+        <div class="form-group">
+          <label for="cfg-url">Supabase Project URL</label>
+          <input type="url" id="cfg-url" placeholder="https://your-project.supabase.co" required>
+        </div>
+        <div class="form-group">
+          <label for="cfg-key">Supabase Public Anon Key</label>
+          <textarea id="cfg-key" rows="3" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..." required></textarea>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="btn-cancel-config">Hủy</button>
+          <button type="submit" class="btn btn-primary">Lưu Cấu Hình</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. GIAO DIỆN CHÍNH (MAIN DASHBOARD) -->
+  <div id="main-app" class="app-layout" style="display: none;">
+    
+    <!-- TOP HEADER -->
+    <header class="app-header glass-panel">
+      <div class="header-left">
+        <div class="logo">
+          <span class="logo-icon">⚡</span>
+          <span class="logo-text">HotMatch <strong>Central</strong></span>
+        </div>
+        <div class="header-stats">
+          <div class="stat-pill">
+            <span class="stat-label">Thiết bị:</span>
+            <span class="stat-value" id="stat-devices">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Online:</span>
+            <span class="stat-value text-good" id="stat-online">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Tổng site:</span>
+            <span class="stat-value" id="stat-sites">0</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-label">Tổng số dư:</span>
+            <span class="stat-value text-accent" id="stat-balance">0 đ</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="header-right">
+        <!-- CÔNG TẮC TỔNG (MASTER SWITCH) -->
+        <div class="master-switch-box">
+          <div class="switch-title">
+            <span class="switch-label">CÔNG TẮC TỔNG</span>
+            <span class="switch-sub" id="master-status-text">Đang tải...</span>
+          </div>
+          <label class="toggle-switch">
+            <input type="checkbox" id="master-switch" checked>
+            <span class="slider"></span>
+          </label>
+        </div>
+
+        <button class="btn btn-icon" id="btn-open-config" title="Cài đặt Supabase">⚙️</button>
+        <button class="btn btn-icon" id="btn-refresh-data" title="Làm mới dữ liệu">🔄</button>
+        <button class="btn btn-secondary btn-sm" id="btn-logout">Đăng xuất</button>
+      </div>
+    </header>
+
+    <!-- CONTENT BODY -->
+    <main class="app-body">
+      
+      <!-- DANH SÁCH USER TABS -->
+      <section class="user-tabs-bar glass-panel">
+        <div class="tabs-header-label">NGƯỜI DÙNG:</div>
+        <div class="tabs-scroll-wrap" id="user-tabs-list">
+          <div class="tab-empty">Đang tải danh sách thiết bị...</div>
+        </div>
+      </section>
+
+      <!-- KHUNG CHI TIẾT NGƯỜI DÙNG ĐANG CHỌN -->
+      <section id="user-detail-section" class="user-detail-panel glass-panel" style="display: none;">
+        
+        <!-- USER CONTROL BAR -->
+        <div class="user-control-bar">
+          <div class="user-info-group">
+            <div class="user-avatar" id="current-user-avatar">👤</div>
+            <div class="user-meta">
+              <div class="user-title-row">
+                <input type="text" id="input-user-alias" class="input-alias" placeholder="Đặt tên (VD: Khánh)" title="Bấm vào để đổi tên hiển thị">
+                <button class="btn btn-mini btn-outline" id="btn-save-alias">Lưu tên</button>
+                <span class="status-badge" id="current-user-status">Online</span>
+              </div>
+              <div class="user-sub-meta">
+                <span class="mono-code" id="current-device-id">Device: ...</span>
+                <span class="meta-dot">·</span>
+                <span id="current-last-seen">Lần cuối: Vừa xong</span>
+                <span class="meta-dot">·</span>
+                <span id="current-user-agent" class="dim">Chrome / Windows</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- CÔNG TẮC RIÊNG CHO USER NÀY -->
+          <div class="user-switch-box">
+            <div class="user-switch-label">
+              <span class="label-txt">QUYỀN USER NÀY</span>
+              <span class="status-txt" id="user-switch-status">Đang cho phép</span>
+            </div>
+            <label class="toggle-switch switch-sm">
+              <input type="checkbox" id="user-switch" checked>
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+
+        <!-- SUB TABS NAVIGATION -->
+        <div class="sub-tabs-nav">
+          <button class="sub-tab-btn active" data-subtab="tab-sites">🌐 Danh Sách Site & Số Dư</button>
+          <button class="sub-tab-btn" data-subtab="tab-runs">🎯 Lịch Sử Bắn Code (Request API)</button>
+        </div>
+
+        <!-- SUB TAB 1: SITE TABLE -->
+        <div id="subtab-sites" class="subtab-content active">
+          <div class="subtab-header">
+            <h4>Danh Sách Nhà Cái Đang Đăng Nhập</h4>
+            <div class="subtab-summary" id="sites-summary-text">0 site · Tổng số dư: 0 đ</div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Nhà Cái</th>
+                  <th>Domain</th>
+                  <th>Tên Đăng Nhập</th>
+                  <th>Họ Tên</th>
+                  <th class="num">Số Dư Ví</th>
+                  <th>VIP</th>
+                  <th>Trạng Thái</th>
+                  <th>Cập Nhật</th>
+                </tr>
+              </thead>
+              <tbody id="sites-table-body">
+                <tr><td colspan="8" class="empty-cell">Chưa có dữ liệu site nào từ người dùng này.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SUB TAB 2: RUN HISTORY / REQUEST API -->
+        <div id="subtab-runs" class="subtab-content">
+          <div class="subtab-header">
+            <h4>Đợt Bắn Code Gần Nhất</h4>
+            <div class="subtab-summary" id="runs-summary-text">Chưa có phiên bắn nào</div>
+          </div>
+          <div id="run-detail-box" class="run-card glass-panel" style="display: none;">
+            <div class="run-card-header">
+              <div>
+                <h3 id="run-match-name" class="text-accent">Independiente Santa Fe & Boyaca Chico</h3>
+                <div class="run-meta-row">
+                  <span id="run-date-time" class="dim">2026-08-30 13:00</span>
+                  <span class="meta-dot">·</span>
+                  <span id="run-win-rate" class="chip chip-good">Thắng: 15/15</span>
+                </div>
+              </div>
+            </div>
+            <div class="table-wrap" style="margin-top: 15px;">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Site</th>
+                    <th>Trạng Thái</th>
+                    <th>Mã Giftcode</th>
+                    <th>Độ Trễ</th>
+                    <th>Phản Hồi Server</th>
+                  </tr>
+                </thead>
+                <tbody id="run-entries-body">
+                  <!-- Dynamic Entries -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div id="run-empty-box" class="empty-state">
+            <span class="empty-icon">🎯</span>
+            <p>Người dùng này chưa thực hiện đợt bắn code nào gần đây.</p>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- EMPTY STATE KHI CHƯA CHỌN USER NÀO -->
+      <section id="no-user-selected" class="empty-state glass-panel">
+        <span class="empty-icon">👥</span>
+        <h3>Chọn một người dùng từ thanh trên</h3>
+        <p>Theo dõi số dư, trạng thái các nhà cái và lịch sử nhận giftcode của từng người bạn.</p>
+      </section>
+
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

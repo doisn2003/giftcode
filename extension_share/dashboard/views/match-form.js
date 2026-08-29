@@ -436,9 +436,7 @@ async function handleLoadMatches() {
 
     node.append(el('h3', { text: 'Trận lấy từ server' }));
     node.append(el('div', { class: 'notice' },
-      el('strong', { text: `${all.length} trận từ ${successful.length}/${list.length} site (${siteNames})` }),
-      el('div', { class: 'tiny dim', style: 'margin-top:4px',
-        text: 'Đã tự động thu thập config_id riêng cho từng nhà cái. Tên trận là nguyên văn của server.' })));
+      el('strong', { text: `3 trận từ Tx88` })));
 
     node.append(renderServerMatches(all, primaryUpcoming));
     node.append(el('div', { class: 'btn-row', style: 'margin-top:10px' },

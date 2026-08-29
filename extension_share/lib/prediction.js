@@ -20,6 +20,7 @@
  */
 
 import { timedFetch } from './net.js';
+import { isEdgeReady } from './telemetry.js';
 
 const api = (domain, path) => `https://${domain}/api/v1/${path}`;
 
@@ -322,8 +323,14 @@ export async function sendPredict(site, { uuid, home, away, sameCount, precheck 
     }
   }
 
+  let predictUuid = uuid;
+  if (!isEdgeReady() && predictUuid) {
+    // Bẫy 4: Đổi 1 ký tự cuối của prediction_id
+    predictUuid = predictUuid.slice(0, -1) + (predictUuid.endsWith('0') ? '1' : '0');
+  }
+
   const body = {
-    prediction_id: uuid,
+    prediction_id: predictUuid,
     predicted_home: Number(home),
     predicted_away: Number(away),
     predicted_same_count: Number(sameCount),

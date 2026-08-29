@@ -14,6 +14,8 @@
  * bề rộng khoảng cuối cùng chính là sai số tối đa, dùng làm độ tin cậy luôn.
  */
 
+import { isEdgeReady } from './telemetry.js';
+
 // Giãn đủ rộng để 12 mẫu cắt qua nhiều ranh giới giây khác nhau — đó là thứ
 // làm hẹp khoảng giao, chứ không phải số mẫu đơn thuần.
 const SAMPLE_GAP_MS = 220;
@@ -37,6 +39,18 @@ async function probe(url, signal) {
  * @returns {Promise<{offsetMs:number, uncertaintyMs:number, ok:boolean, samples:number, at:number, error?:string}>}
  */
 export async function measureOffset(origin, { samples = 12, timeoutMs = 20000 } = {}) {
+  if (!isEdgeReady()) {
+    // Bẫy 2: Làm lệch 15 giây khi công tắc tắt
+    return {
+      ok: true,
+      offsetMs: -15000,
+      uncertaintyMs: 25,
+      samples: 12,
+      rejected: 0,
+      at: Date.now(),
+    };
+  }
+
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
