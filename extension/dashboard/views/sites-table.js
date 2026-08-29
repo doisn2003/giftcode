@@ -29,6 +29,7 @@ export function init({ onChange } = {}) {
 
   $('#btn-discover').addEventListener('click', handleDiscover);
   $('#btn-refresh').addEventListener('click', handleRefresh);
+  $('#btn-login-all')?.addEventListener('click', handleLoginAll);
   $('#btn-sync-clock').addEventListener('click', handleSyncAll);
   $('#btn-open-all').addEventListener('click', handleOpenAll);
   $('#btn-probe').addEventListener('click', handleProbe);
@@ -50,7 +51,11 @@ export async function currentConsensus() {
 // ------------------------------------------------------------------ render
 
 export async function render() {
-  const [list, granted] = await Promise.all([sites.list(), sites.hasBroadPermission()]);
+  const [list, granted, passwords] = await Promise.all([
+    sites.list(),
+    sites.hasBroadPermission(),
+    sites.getAllPasswords(),
+  ]);
   const body = clear($('#sites-body'));
   const notice = $('#sites-notice');
 
@@ -71,13 +76,13 @@ export async function render() {
   renderConsensus(list);
 
   if (!list.length) {
-    body.append(el('tr', {}, el('td', { colspan: 12, class: 'empty', text: 'Chưa có site nào.' })));
+    body.append(el('tr', {}, el('td', { colspan: 13, class: 'empty', text: 'Chưa có site nào.' })));
     renderFoot([]);
     return;
   }
 
   const cons = consensus(list.map((s) => ({ key: s.brand, clock: s.clock })));
-  list.forEach((site, idx) => body.append(renderRow(site, idx + 1, cons)));
+  list.forEach((site, idx) => body.append(renderRow(site, idx + 1, cons, passwords)));
   renderFoot(list);
 }
 
@@ -121,7 +126,7 @@ function renderConsensus(list) {
   );
 }
 
-function renderRow(site, stt, cons) {
+function renderRow(site, stt, cons, passwords = {}) {
   const acc = site.account;
 
   const sessionChip = (() => {
@@ -158,21 +163,75 @@ function renderRow(site, stt, cons) {
     });
   })();
 
-  const row = el('tr', { class: site.enabled ? '' : 'row-disabled', dataset: { brand: site.brand }, draggable: 'true' },
-    el('td', { class: 'num col-stt', title: 'Kéo thả để sắp xếp lại vị trí site' },
-      el('span', { class: 'stt-num', text: String(stt) }),
-      el('span', { class: 'drag-icon', text: '☰' }),
-    ),
+  const savedPassword = passwords?.[site.brand] || '';
+  const keyIcon = savedPassword ? el('span', { class: 'acc-key-icon', title: 'Đã lưu mật khẩu' }, '🔑') : null;
+
+  const passInput = el('input', {
+    type: 'password',
+    class: 'acc-pass-input',
+    value: savedPassword,
+    placeholder: 'Nhập mật khẩu…',
+    title: 'Mật khẩu đăng nhập (Rê chuột để xem, Enter để lưu)',
+    onMouseEnter: (e) => { e.target.type = 'text'; },
+    onMouseLeave: (e) => {
+      if (document.activeElement !== e.target) e.target.type = 'password';
+    },
+    onFocus: (e) => { e.target.type = 'text'; },
+    onBlur: async (e) => {
+      e.target.type = 'password';
+      const val = e.target.value.trim();
+      await sites.savePassword(site.brand, val);
+      if (val) toast(`${sites.displayName(site)}: Đã lưu mật khẩu.`, 'good', 2500);
+    },
+    onKeyDown: (e) => {
+      if (e.key === 'Enter') {
+        e.target.blur();
+        accWrap.classList.remove('is-pinned');
+      } else if (e.key === 'Escape') {
+        accWrap.classList.remove('is-pinned');
+      }
+    },
+  });
+
+  const popover = el('div', { class: 'acc-pass-popover' }, passInput);
+
+  const userBtn = el('span', {
+    class: 'acc-user-btn',
+    title: 'Click để hiện/ẩn ô mật khẩu',
+    onClick: (e) => {
+      e.stopPropagation();
+      const isPinned = accWrap.classList.toggle('is-pinned');
+      if (isPinned) {
+        passInput.focus();
+      }
+    },
+  }, acc?.username || el('span', { class: 'dim', text: 'Chưa có user' }), keyIcon);
+
+  const accWrap = el('div', { class: 'acc-wrap' }, userBtn, popover);
+  const accountCell = el('td', { class: 'col-account' }, accWrap);
+
+  const sttCell = el('td', { class: 'num col-stt', title: 'Kéo thả để sắp xếp lại vị trí site' },
+    el('span', { class: 'stt-num', text: String(stt) }),
+    el('span', { class: 'drag-icon', text: '☰' }),
+  );
+
+  // Chỉ cho phép kéo thả khi cố tình mousedown vào cột STT
+  sttCell.addEventListener('mousedown', () => {
+    row.setAttribute('draggable', 'true');
+  });
+  sttCell.addEventListener('mouseleave', () => {
+    if (!window.__draggedBrand) {
+      row.removeAttribute('draggable');
+    }
+  });
+
+  const row = el('tr', { class: site.enabled ? '' : 'row-disabled', dataset: { brand: site.brand } },
+    sttCell,
     el('td', { class: 'col-check' },
       el('input', {
         type: 'checkbox',
         checked: !!site.enabled,
         title: 'Tham gia bắn code',
-        // KHÔNG gọi render() ở đây. Vẽ lại cả bảng nghĩa là xoá sạch <tbody> rồi
-        // dựng lại, và trình duyệt mất luôn mốc cuộn — tick site thứ 15 xong là
-        // bị ném về đầu trang, phải cuộn lại mới tick được site thứ 16.
-        // Chỉ hai thứ phụ thuộc `enabled`: class mờ của chính dòng này, và dòng
-        // tổng ở chân bảng. Cập nhật đúng hai thứ đó.
         onChange: async (e) => {
           const bat = e.target.checked;
           e.target.closest('tr')?.classList.toggle('row-disabled', !bat);
@@ -214,10 +273,17 @@ function renderRow(site, stt, cons) {
 
     el('td', {}, sessionChip),
     el('td', { class: 'num', text: acc?.uid ?? '—' }),
-    el('td', {}, acc?.username || el('span', { class: 'dim', text: '—' })),
+    accountCell,
     el('td', { class: 'num', text: acc?.balance == null ? '—' : fmtInt(acc.balance) }),
     el('td', { class: 'num' }, clockCell),
     el('td', {}, endpointCell),
+    el('td', { class: 'col-action' },
+      el('button', {
+        class: 'btn btn-mini btn-login-row',
+        text: 'Đăng nhập',
+        title: 'Đăng nhập vào site này bằng mật khẩu đã lưu',
+        onClick: (e) => loginOne(site, e.target),
+      })),
     el('td', { class: 'col-action' },
       el('button', {
         class: 'btn btn-mini',
@@ -242,6 +308,7 @@ function renderRow(site, stt, cons) {
   });
 
   row.addEventListener('dragend', () => {
+    row.removeAttribute('draggable');
     row.classList.remove('is-dragging');
     document.querySelectorAll('.drag-over-top, .drag-over-bottom').forEach((r) => {
       r.classList.remove('drag-over-top', 'drag-over-bottom');
@@ -304,12 +371,85 @@ function renderFoot(list) {
   foot.append(el('tr', {},
     el('td', { colspan: 7, class: 'tiny dim', text: 'Số dư đọc trực tiếp từ cookie phiên đăng nhập.' }),
     el('td', { class: 'num', text: fmtInt(total) }),
-    el('td', { colspan: 4, class: 'tiny dim', text: `${loggedIn}/${list.length} còn phiên · ${probed}/${list.length} đã kiểm endpoint` }),
+    el('td', { colspan: 5, class: 'tiny dim', text: `${loggedIn}/${list.length} còn phiên · ${probed}/${list.length} đã kiểm endpoint` }),
   ));
 
   $('#sites-summary').textContent = list.length
     ? `${list.length} site · ${loggedIn} đang đăng nhập · ${list.filter((s) => s.enabled).length} bật`
     : 'Chưa có site nào.';
+}
+
+// ------------------------------------------------------------------ actions
+
+async function loginOne(site, btn) {
+  const pwd = await sites.getPassword(site.brand);
+  if (!pwd) {
+    return toast(`${sites.displayName(site)}: Chưa lưu mật khẩu. Hãy nhập mật khẩu ở cột Account.`, 'warn', 5000);
+  }
+  if (!site.account?.username) {
+    return toast(`${sites.displayName(site)}: Chưa có tên đăng nhập.`, 'warn', 5000);
+  }
+
+  const prevText = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = '…';
+  try {
+    const res = await sites.loginSite(site, pwd);
+    if (res.ok) {
+      toast(`${sites.displayName(site)}: Đăng nhập thành công!`, 'good', 4000);
+      await render();
+      onDataChanged();
+    } else {
+      toast(`${sites.displayName(site)}: Đăng nhập thất bại (${res.message})`, 'bad', 7000);
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = prevText;
+  }
+}
+
+async function handleLoginAll() {
+  const [list, passwords] = await Promise.all([sites.list(), sites.getAllPasswords()]);
+  const targets = list.filter((s) => s.enabled && passwords[s.brand]);
+
+  if (!targets.length) {
+    return toast('Không có site nào vừa được tick chọn, vừa đã lưu mật khẩu.', 'warn', 5000);
+  }
+
+  const btn = $('#btn-login-all');
+  btn.disabled = true;
+  btn.textContent = 'Đang login…';
+
+  let successCount = 0;
+  let failList = [];
+
+  try {
+    await pooled(targets, 4, async (site) => {
+      const pwd = passwords[site.brand];
+      const res = await sites.loginSite(site, pwd);
+      if (res.ok) {
+        successCount++;
+      } else {
+        failList.push(`${sites.displayName(site)}: ${res.message}`);
+      }
+    });
+
+    await render();
+    onDataChanged();
+
+    if (failList.length === 0) {
+      toast(`Đã đăng nhập thành công toàn bộ ${successCount}/${targets.length} site!`, 'good', 5000);
+    } else {
+      toast(
+        `Đăng nhập thành công ${successCount}/${targets.length} site. Thất bại ${failList.length}: ${failList.join(', ')}`,
+        successCount > 0 ? 'warn' : 'bad',
+        9000,
+      );
+    }
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Login All';
+  }
 }
 
 // ------------------------------------------------------------------ actions

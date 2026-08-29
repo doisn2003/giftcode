@@ -80,6 +80,8 @@ const DEFAULTS = {
   prediction: { matches: [], loadedAt: null, sourceBrand: null, slips: '', batchMatch: '' },
   /** Thứ tự sắp xếp các site do người dùng kéo thả tùy chỉnh. */
   site_order: [],
+  /** Mật khẩu đăng nhập lưu cục bộ cho từng site (brand -> password). */
+  site_passwords: {},
   /** Trạng thái giao diện (tab đang mở, sắp xếp...). */
   ui: {},
 };

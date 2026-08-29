@@ -494,7 +494,81 @@ export function buildClaimUrl(site, { matchName, date, uid, configId }) {
 
 
 export function buildPromoUrl(site) {
-  return `${origin(site)}${site.paths?.promoPath || DEFAULT_PATHS.promoPath}`;
+  const path = site.paths?.promoPath || DEFAULT_PATHS.promoPath;
+  return `${origin(site)}${path}`;
+}
+
+// ---------------------------------------------------------------- xác thực & mật khẩu
+
+/** Lấy mật khẩu đã lưu của một site */
+export async function getPassword(brand) {
+  const passwords = (await storage.get('site_passwords')) || {};
+  return passwords[brand] || '';
+}
+
+/** Lấy toàn bộ danh sách mật khẩu đã lưu */
+export async function getAllPasswords() {
+  return (await storage.get('site_passwords')) || {};
+}
+
+/** Lưu mật khẩu cho một site */
+export async function savePassword(brand, password) {
+  return serialized(async () => {
+    const passwords = (await storage.get('site_passwords')) || {};
+    if (password) {
+      passwords[brand] = password;
+    } else {
+      delete passwords[brand];
+    }
+    await storage.set('site_passwords', passwords);
+  });
+}
+
+/**
+ * Thực hiện đăng nhập API vào một nhà cái: POST /api/v1/login
+ * @param {object} site
+ * @param {string} password
+ * @param {string} [customUsername]
+ * @returns {Promise<{ok:boolean, message?:string, user?:object}>}
+ */
+export async function loginSite(site, password, customUsername) {
+  const username = customUsername || site.account?.username;
+  if (!username) {
+    return { ok: false, message: 'Chưa có tên đăng nhập' };
+  }
+  if (!password) {
+    return { ok: false, message: 'Chưa nhập mật khẩu' };
+  }
+
+  const url = `https://${site.domain}/api/v1/login`;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'accept': 'application/json',
+      },
+      body: JSON.stringify({ username, password }),
+    });
+
+    let data;
+    try {
+      data = await res.json();
+    } catch {
+      return { ok: false, message: `HTTP ${res.status}: Phản hồi không phải JSON` };
+    }
+
+    if (!res.ok || (data.code && data.code !== 200) || (data.status && data.status !== 'OK')) {
+      const msg = data.message || data.error || (data.data && data.data.message) || `Lỗi HTTP ${res.status}`;
+      return { ok: false, message: msg };
+    }
+
+    // Đăng nhập thành công -> đọc lại thông tin tài khoản
+    await refreshAccounts();
+    return { ok: true, user: data.data || data };
+  } catch (err) {
+    return { ok: false, message: String(err?.message || err) };
+  }
 }
 
 // Ghép tên hai đội: định nghĩa nằm ở match.js, xuất lại ở đây cho tiện dùng.
