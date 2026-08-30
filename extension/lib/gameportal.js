@@ -56,15 +56,15 @@ export const LOBBIES = {
  * `lobby` là sảnh chứa game, dùng dựng đường quay về (`ru`) sau khi thoát game.
  */
 export const GAMES = [
-  { provider: 'go',  gameId: 'vgmn_101', name: 'Over-Under MD5',       lobby: 'table-games' },
-  { provider: 'go',  gameId: 'vgcg_11',  name: 'TLMN', lobby: 'game-bai' },
-  { provider: 'go',  gameId: 'vgcg_1',   name: 'TLĐL',   lobby: 'game-bai' },
-  { provider: 'go',  gameId: 'vgcg_5',   name: 'Lng',             lobby: 'game-bai' },
+  { provider: 'go',  gameId: 'vgmn_101', name: 'Tài Xỉu MD5',       lobby: 'table-games' },
+  { provider: 'go',  gameId: 'vgcg_11',  name: 'Tiến Lên Miền Nam', lobby: 'game-bai' },
+  { provider: 'go',  gameId: 'vgcg_1',   name: 'Tiến Lên Đếm Lá',   lobby: 'game-bai' },
+  { provider: 'go',  gameId: 'vgcg_5',   name: 'Liêng',             lobby: 'game-bai' },
   { provider: 'go',  gameId: 'vgcg_6',   name: 'Poker',             lobby: 'game-bai' },
 
-  { provider: 'b52', gameId: 'vgmn_101', name: 'Over-Under MD5',       lobby: 'table-games' },
-  { provider: 'b52', gameId: 'vgcg_1',   name: 'TLMN', lobby: 'game-bai' },
-  { provider: 'b52', gameId: 'vgcg_5',   name: 'Lng',             lobby: 'game-bai' },
+  { provider: 'b52', gameId: 'vgmn_101', name: 'Tài Xỉu MD5',       lobby: 'table-games' },
+  { provider: 'b52', gameId: 'vgcg_1',   name: 'Tiến Lên Miền Nam', lobby: 'game-bai' },
+  { provider: 'b52', gameId: 'vgcg_5',   name: 'Liêng',             lobby: 'game-bai' },
 ];
 
 /** Khoá duy nhất của một mục game. */

@@ -136,11 +136,17 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
     // Cùng một request nhưng được ba việc: bắt tay TLS + HTTP/2 xong trước
     // (tiết kiệm 100-300ms ở nhịp quyết định), biết trước site này đã nhận code
     // của trận chưa, và biết còn bao nhiêu code. Site nào đã nhận thì khỏi bắn.
+    let preflightLatencyMs = 80;
     if (cfg.preflight !== false && await sleepUntil(toLocal(entry, release - 5000), isAborted)) {
       entry.status = SITE_STATUS.PREWARM;
       emit('site', { brand: entry.brand });
 
+      const tPre0 = Date.now();
       const pre = await hotmatch.lookupMatch(entry.site, match.matchName, { dictionary });
+      const tPre1 = Date.now();
+      preflightLatencyMs = Math.max(20, tPre1 - tPre0);
+      entry.latencyMs = preflightLatencyMs;
+
       if (pre.match) {
         if (pre.match.configId && pre.match.configId !== siteConfigId) {
           siteConfigId = pre.match.configId;
@@ -168,6 +174,131 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
       }
     }
 
+    const shootMode = (cfg.shootMode || 'awm').toLowerCase();
+
+    // =========================================================================
+    // 🔫 CHẾ ĐỘ 1: AWM (Bắn từng viên / FIFO Queue Sniper Mode — MẶC ĐỊNH)
+    // =========================================================================
+    if (shootMode === 'awm') {
+      const oneWayFlightMs = Math.round(preflightLatencyMs / 2);
+      const safetyBufferMs = Number.isFinite(cfg.safetyBufferMs) ? cfg.safetyBufferMs : 200;
+      // TriggerTime = T - offsetMs - (Latency / 2) + SafetyBuffer
+      const targetLocal = toLocal(entry, release) - oneWayFlightMs + safetyBufferMs;
+
+      if (!(await sleepUntil(targetLocal, isAborted))) return;
+
+      entry.status = SITE_STATUS.FIRING;
+      entry.stateNote = 'Đang xử lý...';
+      emit('site', { brand: entry.brand });
+
+      let shot1Done = false;
+      let shot1Error = false;
+
+      const handleAwmResponse = async (res) => {
+        entry.attempts += 1;
+        entry.firstAttemptAt ??= res.tSent;
+        entry.lastStatus = res.status;
+        entry.lastLabel = res.label;
+        entry.lastBody = res.body.slice(0, 300);
+        if (res.rate) entry.rate = res.rate;
+
+        switch (res.action) {
+          case 'stop-win': {
+            const firstWin = !entry.code;
+            entry.code = res.code;
+            entry.wonAt ??= Date.now();
+            entry.status = SITE_STATUS.WON;
+            entry.stateNote = null;
+            await persist();
+            if (firstWin) emit('win', { brand: entry.brand });
+            emit('site', { brand: entry.brand });
+            return 'win';
+          }
+          case 'stop-lose':
+            entry.status = SITE_STATUS.LOST;
+            entry.stateNote = null;
+            emit('site', { brand: entry.brand });
+            return 'lose';
+          case 'stop-alert':
+            entry.status = SITE_STATUS.BLOCKED;
+            entry.error = res.label;
+            entry.stateNote = null;
+            emit('site', { brand: entry.brand });
+            return 'blocked';
+          default:
+            if (res.status === 0 || res.status >= 500 || res.action === 'retry-now') {
+              shot1Error = true;
+            }
+            return 'continue';
+        }
+      };
+
+      // Bắn phát DUY NHẤT #1 và giữ kết nối
+      const shot1Promise = request({
+        url,
+        brand: entry.brand,
+        phase: 'awm',
+        runId,
+        dictionary,
+        offsetUsed: entry.offsetMs,
+      }).then(async (res) => {
+        shot1Done = true;
+        const outcome = await handleAwmResponse(res);
+        emit('attempt', { brand: entry.brand, res });
+        return outcome;
+      }).catch((err) => {
+        shot1Done = true;
+        shot1Error = true;
+        entry.error = String(err?.message || err);
+      });
+
+      // Lắng nghe phát cứu hộ #2 sau rescueDelay (mặc định 3.8s)
+      const rescueDelay = cfg.awmRescueDelayMs || 3800;
+      await sleep(rescueDelay);
+
+      // Nếu đã có kết quả hoặc đã huỷ -> kết thúc
+      if (aborted || entry.status === SITE_STATUS.WON || entry.status === SITE_STATUS.LOST || entry.status === SITE_STATUS.BLOCKED) {
+        return;
+      }
+
+      // Chỉ bắn phát cứu hộ #2 nếu phát #1 THỰC SỰ bị rớt mạng (status 0 / 5xx / timeout)
+      if (shot1Done && shot1Error && !entry.code) {
+        entry.stateNote = '🔄 Bắn cứu hộ #2...';
+        emit('site', { brand: entry.brand });
+
+        try {
+          const res2 = await request({
+            url,
+            brand: entry.brand,
+            phase: 'awm-rescue',
+            runId,
+            dictionary,
+            offsetUsed: entry.offsetMs,
+          });
+          await handleAwmResponse(res2);
+          emit('attempt', { brand: entry.brand, res: res2 });
+        } catch (err) {
+          entry.error = String(err?.message || err);
+        }
+      } else {
+        // Server vẫn đang giữ kết nối FIFO xử lý -> tuyệt đối im lặng, chờ tối đa 15s
+        await Promise.race([
+          shot1Promise,
+          sleep(15000),
+        ]);
+      }
+
+      if (entry.status === SITE_STATUS.FIRING) {
+        entry.status = entry.code ? SITE_STATUS.WON : SITE_STATUS.LOST;
+        entry.stateNote = null;
+      }
+      emit('site', { brand: entry.brand });
+      return;
+    }
+
+    // =========================================================================
+    // ⚡ CHẾ ĐỘ 2: SCAR (Bắn liên thanh / Burst Spam Mode — DỰ PHÒNG)
+    // =========================================================================
     // Bắn sớm hơn giờ bóng lăn đúng leadMs, để request *đến nơi* khi cổng mở.
     if (!(await sleepUntil(toLocal(entry, release - cfg.leadMs), isAborted))) return;
 
@@ -355,6 +486,8 @@ export function createRun({ match, siteList, config, offsetFor, onEvent = () => 
         brand: e.brand,
         label: e.label,
         status: e.status,
+        stateNote: e.stateNote || null,
+        latencyMs: e.latencyMs || null,
         attempts: e.attempts,
         firstAttemptAt: e.firstAttemptAt,
         code: e.code,

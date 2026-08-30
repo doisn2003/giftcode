@@ -92,9 +92,9 @@ const RE_CHALLENGE = /(just a moment|cf-browser-verification|cdn-cgi\/challenge|
  */
 const CODE_KEY = /^(gift_?code|code|coupon|voucher|promo_?code)$/i;
 const CODE_KEY_BANNED = /(error|status|http|reason|type)/i;
-/** Gift code thật là chữ-số liền, không có gạch dưới như hằng số lỗi. */
-const CODE_VALUE = /^[A-Za-z0-9][A-Za-z0-9-]{5,31}$/;
-const NON_CODE_WORDS = /^(true|false|null|success|ok|error|fail|failed|pending|done|not-found|unknown)$/i;
+/** Gift code: chữ-số, gạch nối, gạch dưới 5-31 ký tự. */
+const CODE_VALUE = /^[A-Za-z0-9][A-Za-z0-9_-]{5,31}$/;
+const NON_CODE_WORDS = /^(true|false|null|success|ok|error|fail|failed|pending|done|not-found|unknown|ERROR_SYSTEM)$/i;
 
 /**
  * Tìm gift code trong phản hồi mà không cần biết trước tên trường.
@@ -165,13 +165,13 @@ export function heuristicLabel({ status, body, headers = {} }) {
   if (Number.isFinite(remaining) && remaining <= 0) return LABELS.THROTTLED;
 
   if (status >= 200 && status < 300) {
+    if (extractCode(text)) return LABELS.SUCCESS;
     if (RE_TRANSIENT.test(text)) return LABELS.TRANSIENT;
     if (RE_SOLD_OUT.test(text)) return LABELS.SOLD_OUT;
     if (RE_ALREADY.test(text)) return LABELS.SOLD_OUT;
     if (RE_NOT_YET.test(text)) return LABELS.NOT_YET;
     if (RE_BAD_MATCH.test(text)) return LABELS.BAD_MATCH;
     if (RE_SESSION.test(text)) return LABELS.SESSION_DEAD;
-    if (extractCode(text)) return LABELS.SUCCESS;
     return LABELS.UNKNOWN;
   }
 
@@ -186,6 +186,19 @@ export function heuristicLabel({ status, body, headers = {} }) {
  */
 export function classify(resp, dictionary, phase = null) {
   const sig = signature(resp.status, resp.body);
+  const foundCode = extractCode(resp.body);
+
+  // Nếu phản hồi có chứa gift code hợp lệ -> luôn ưu tiên trả về SUCCESS và dừng thắng ngay
+  if (foundCode) {
+    return {
+      sig,
+      label: LABELS.SUCCESS,
+      source: 'code-extracted',
+      action: ACTIONS[LABELS.SUCCESS],
+      code: foundCode,
+    };
+  }
+
   const entry = dictionary instanceof Map ? dictionary.get(sig) : dictionary?.[sig];
 
   // Chỉ nhãn do bạn chốt mới được đè lên heuristic. Nhãn heuristic đã lưu trong
@@ -206,7 +219,7 @@ export function classify(resp, dictionary, phase = null) {
     label,
     source,
     action: actionFor(label, phase),
-    code: label === LABELS.SUCCESS ? extractCode(resp.body) : null,
+    code: label === LABELS.SUCCESS ? foundCode : null,
   };
 }
 

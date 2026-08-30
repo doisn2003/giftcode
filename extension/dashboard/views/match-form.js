@@ -212,10 +212,10 @@ function renderMatchRow(m) {
     el('td', {}, testCell),
     el('td', {},
       el('div', { class: 'btn-row' },
-        el('button', { class: 'btn btn-mini', text: 'Thử nghiệm', onClick: (e) => handleTest(m, e.target) }),
-        m.test ? el('button', { class: 'btn btn-mini', text: 'Chi tiết', onClick: () => renderTestDetail(m) }) : null,
-        el('button', { class: 'btn btn-mini', text: 'Sửa', onClick: () => loadIntoForm(m) }),
-        el('button', { class: 'btn btn-mini', text: 'Xoá', onClick: () => handleDelete(m) }))),
+        el('button', { class: 'btn btn-mini', text: 'Test', onClick: (e) => handleTest(m, e.target) }),
+        m.test ? el('button', { class: 'btn btn-mini', text: 'Details', onClick: () => renderTestDetail(m) }) : null,
+        el('button', { class: 'btn btn-mini', text: 'Edit', onClick: () => loadIntoForm(m) }),
+        el('button', { class: 'btn btn-mini', text: 'Delete', onClick: () => handleDelete(m) }))),
   );
 }
 

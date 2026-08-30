@@ -1,0 +1,586 @@
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/v1/refresh", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-none-match": "W/\"495-ZLyGEtKU9yliy9WkdpIRmSz4UH4\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=7454d07a1e98d4c558fa2b3ef4cafdd616af731bf86cb8c5b93628f5ea71884f; amount=12280620588052; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788092694$j54$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNDN9.-20EEM8OY1iETv7r5g0keaBBAxFk50uQV5B8dwux-jc%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://www.facebook.com/tr/", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundary0cKU1hjJ20BHs6Ki",
+    "priority": "u=4, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "none",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": "------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n977309251585275\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"ev\"\r\n\r\nSubscribedButtonClick\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"dl\"\r\n\r\nhttps://vu88.bio/khuyen-mai/free-code-tran-dau-hot\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"rl\"\r\n\r\n\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"if\"\r\n\r\nfalse\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"ts\"\r\n\r\n1788094358775\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"iw\"\r\n\r\nfalse\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"cd[buttonFeatures]\"\r\n\r\n{\"classList\":\"wc-hot-card__gc-btn wc-hot-card__gc-btn--claim\",\"destination\":\"\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"Nhận code ngay\",\"numChildButtons\":0,\"tag\":\"button\",\"type\":\"button\",\"name\":\"\",\"value\":\"\"}\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"cd[buttonText]\"\r\n\r\nNhận code ngay\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"cd[formFeatures]\"\r\n\r\n[]\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"cd[pageFeatures]\"\r\n\r\n{\"title\":\"Bùng nổ World Cup, tặng hàng triệu free code\"}\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"sw\"\r\n\r\n1603\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"sh\"\r\n\r\n902\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"v\"\r\n\r\n2.9.385\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"r\"\r\n\r\nstable\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"ec\"\r\n\r\n5\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"o\"\r\n\r\n4126\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"aems\"\r\n\r\n0;0\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"fbp\"\r\n\r\nfb.1.1788017847557.8036385572003340\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"eid\"\r\n\r\nob3_plugin-set_d4b08a3a0992f923427b5bba601e3ac8c9cc4669d43b078c13351539ca5fe8d5\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"ler\"\r\n\r\nempty\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"pmd[locale]\"\r\n\r\nvi_VN\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"pmd[description]\"\r\n\r\nMỗi trận đấu hot, Quý Khách sẽ nhận ngay 1 giftcode miễn phí, nhanh tay lên vì số lượng có hạn\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"pmd[keywords]\"\r\n\r\ngiftcode world cup, khuyến mãi world cup, world cup 2026, tài trợ world cup\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"plt\"\r\n\r\n900.2000000000116\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"iss\"\r\n\r\n1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"imft\"\r\n\r\n1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"tz\"\r\n\r\n420\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"it\"\r\n\r\n1788092694336\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"coo\"\r\n\r\nfalse\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"es\"\r\n\r\nautomatic\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"tm\"\r\n\r\n3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[0]\"\r\n\r\npl0\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[1]\"\r\n\r\nel2\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[2]\"\r\n\r\nbc1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[3]\"\r\n\r\nra2\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[4]\"\r\n\r\nrp2\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[5]\"\r\n\r\nim0\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[6]\"\r\n\r\nhf1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[7]\"\r\n\r\nsd3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[8]\"\r\n\r\nsp1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[9]\"\r\n\r\nek1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[10]\"\r\n\r\npc1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[11]\"\r\n\r\ngs1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[12]\"\r\n\r\nzs1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[13]\"\r\n\r\ncp3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[14]\"\r\n\r\nes3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[15]\"\r\n\r\nac1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[16]\"\r\n\r\nso3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[17]\"\r\n\r\nwc1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[18]\"\r\n\r\nla1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[19]\"\r\n\r\nsf1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[20]\"\r\n\r\nda1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[21]\"\r\n\r\nio1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[22]\"\r\n\r\nae1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[23]\"\r\n\r\nsx1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[24]\"\r\n\r\nif3\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[25]\"\r\n\r\nfd1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[26]\"\r\n\r\nbg1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[27]\"\r\n\r\nmg1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[28]\"\r\n\r\nkl1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[29]\"\r\n\r\nsg1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[30]\"\r\n\r\nmk1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[31]\"\r\n\r\nsn1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[32]\"\r\n\r\nec1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[33]\"\r\n\r\nmp1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[34]\"\r\n\r\nps1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[35]\"\r\n\r\nfx1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"expv2[36]\"\r\n\r\nvt1\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki\r\nContent-Disposition: form-data; name=\"rqm\"\r\n\r\nSB\r\n------WebKitFormBoundary0cKU1hjJ20BHs6Ki--\r\n",
+  "method": "POST"
+}); ;
+fetch("https://vu88.bio/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=2a007432-f3ac-4b3b-a901-5271354d5de9&date=2026-08-30&uid=10597988", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=7454d07a1e98d4c558fa2b3ef4cafdd616af731bf86cb8c5b93628f5ea71884f; amount=12280620588052; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788092694$j54$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("data:image/svg+xml,%3csvg%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20xmlns='http://www.w3.org/2000/svg'%3e%3cmask%20id='mask0_32681_20792'%20style='mask-type:alpha'%20maskUnits='userSpaceOnUse'%20x='0'%20y='0'%20width='24'%20height='24'%3e%3crect%20width='24'%20height='24'%20fill='%23D9D9D9'/%3e%3c/mask%3e%3cg%20mask='url(%23mask0_32681_20792)'%3e%3cpath%20d='M9%2018C8.45%2018%207.97917%2017.8042%207.5875%2017.4125C7.19583%2017.0208%207%2016.55%207%2016V4C7%203.45%207.19583%202.97917%207.5875%202.5875C7.97917%202.19583%208.45%202%209%202H18C18.55%202%2019.0208%202.19583%2019.4125%202.5875C19.8042%202.97917%2020%203.45%2020%204V16C20%2016.55%2019.8042%2017.0208%2019.4125%2017.4125C19.0208%2017.8042%2018.55%2018%2018%2018H9ZM5%2022C4.45%2022%203.97917%2021.8042%203.5875%2021.4125C3.19583%2021.0208%203%2020.55%203%2020V6H5V20H16V22H5Z'%20fill='%231C1B1F'/%3e%3c/g%3e%3c/svg%3e", {
+  "referrer": "",
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://dv-c3e594c6d429469e90b54478358619c3.ecs.us-east-1.on.aws/events?cee=no", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "content-type": "text/plain;charset=UTF-8",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "active",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": "{\"event_name\":\"PageView\",\"smart_setup\":{\"is_auto_web_details\":true},\"event_id\":\"ob3_plugin-set_0c0e25933b3dfb50dc5f0a127777a2ce298940ed3d9ddae08bbe2ceff222e955\",\"fb.pixel_id\":\"977309251585275\",\"website_context\":{\"location\":\"https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9\",\"referrer\":\"\",\"isInIFrame\":false},\"fb.fbp\":\"fb.1.1788017847557.8036385572003340\"}",
+  "method": "POST"
+}); ;
+fetch("https://www.facebook.com/tr/?id=977309251585275&ev=PageView&dl=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot%3Fgiftcode%3DHOTMATCHWEW9&rl=&if=false&ts=1788094358907&iw=false&sw=1603&sh=902&v=2.9.385&r=stable&ec=6&o=4126&aems=0%3B0&fbp=fb.1.1788017847557.8036385572003340&eid=ob3_plugin-set_0c0e25933b3dfb50dc5f0a127777a2ce298940ed3d9ddae08bbe2ceff222e955&ler=empty&pmd[title]=VU88%20%E2%80%93%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20B%C3%B3ng%20%C4%90%C3%A1%2C%20Casino%20H%C3%A0ng%20%C4%90%E1%BA%A7u%20Ch%C3%A2u%20%C3%81&pmd[locale]=vi_VN&pmd[description]=Vu88.net%20l%C3%A0%20link%20truy%20c%E1%BA%ADp%20v%C3%A0o%20trang%20ch%E1%BB%A7%20nh%C3%A0%20c%C3%A1i%20VU88%20v%E1%BB%9Bi%20%C4%91a%20d%E1%BA%A1ng%20th%E1%BB%83%20lo%E1%BA%A1i%20c%C3%A1%20c%C6%B0%E1%BB%A3c%20h%E1%BA%A5p%20d%E1%BA%ABn%20nh%C6%B0%20Th%E1%BB%83%20Thao%2C%20Live%20Casino%2C%20%C4%90%C3%A1%20G%C3%A0%20mang%20l%E1%BA%A1i%20tr%E1%BA%A3i%20nghi%E1%BB%87m%20c%C3%A1%20c%C6%B0%E1%BB%A3c%20an%20to%C3%A0n%20cho%20ng%C6%B0%E1%BB%9Di%20ch%C6%A1i.%20H%C3%A3y%20%C4%91%C4%83ng%20k%C3%BD%20tham%20gia%20ngay%20VU88.&pmd[keywords]=VU88%2C%20Link%20VU88%2C%20Nh%C3%A0%20C%C3%A1i%20VU88%2C%20VU88%20Casino%2C%20%C4%90%C4%83ng%20K%C3%BD%20VU88%2C%20VU88%20th%E1%BB%83%20thao&plt=900.2000000000116&iss=1&imft=1&tz=420&it=1788094358899&coo=false&cf=1&expv2[0]=pl0&expv2[1]=el3&expv2[2]=bc1&expv2[3]=ra2&expv2[4]=rp2&expv2[5]=im0&expv2[6]=hf1&expv2[7]=sd3&expv2[8]=sp1&expv2[9]=ek1&expv2[10]=pc1&expv2[11]=gs1&expv2[12]=zs1&expv2[13]=cp3&expv2[14]=es3&expv2[15]=ac1&expv2[16]=so3&expv2[17]=wc1&expv2[18]=la1&expv2[19]=sf1&expv2[20]=da1&expv2[21]=io1&expv2[22]=ae1&expv2[23]=sx1&expv2[24]=if3&expv2[25]=fd1&expv2[26]=bg1&expv2[27]=mg1&expv2[28]=kl1&expv2[29]=sg1&expv2[30]=mk1&expv2[31]=sn1&expv2[32]=ec1&expv2[33]=mp1&expv2[34]=ps1&expv2[35]=fx1&expv2[36]=vt1&rqm=GET", {
+  "headers": {
+    "accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "image",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "none",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/_nuxt/Bs_sG3tp.js", {
+  "headers": {
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/hotmatch-proxy/v1/hotmatch/leagues-wc?uid=10597988", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-none-match": "W/\"1bfe-4zDVjJxoK2cMiAV1BaryreAwICI\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=7454d07a1e98d4c558fa2b3ef4cafdd616af731bf86cb8c5b93628f5ea71884f; amount=12280620588052; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788092694$j54$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/_ipx/q_90&fit_cover/images/floating/modal/gift-code/gift.webp", {
+  "headers": {
+    "accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-modified-since": "Fri, 28 Aug 2026 06:04:54 GMT",
+    "if-none-match": "\"2700-lxQgIvxGsD9Ydc25e+LFTkE6BH8\"",
+    "priority": "i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "image",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=7454d07a1e98d4c558fa2b3ef4cafdd616af731bf86cb8c5b93628f5ea71884f; amount=12280620588052; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788092694$j54$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/_ipx/q_90&fit_cover/images/floating/modal/gift-code/icon-cancel.svg", {
+  "headers": {
+    "accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-modified-since": "Thu, 27 Aug 2026 10:21:38 GMT",
+    "if-none-match": "W/\"28b-QMaYjXu3x7Ay2JHA1AAw2zvA41c\"",
+    "priority": "i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "image",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; ikowqewqezzzz=7454d07a1e98d4c558fa2b3ef4cafdd616af731bf86cb8c5b93628f5ea71884f; amount=12280620588052; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788092694$j54$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://www.google-analytics.com/g/collect?v=2&tid=G-S1QET0VT8P&gtm=45je68q1v9217702816za20gzb9217701072zd9217701072&_p=1788092691184&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=62962633.1788017847&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1603x902&uaa=x86&uab=64&uafvl=Chromium%3B152.0.7977.65%7CNot%253FA_Brand%3B24.0.0.0%7CMicrosoft%2520Edge%3B152.0.4191.53&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=2&tag_exp=115616986~115938466~115938468~118897920~118897930~120213116~120385423~120420414&dl=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot%3Fgiftcode%3DHOTMATCHWEW9&dr=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot&sid=1788092688&sct=9&seg=1&dt=VU88%20%E2%80%93%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20B%C3%B3ng%20%C4%90%C3%A1%2C%20Casino%20H%C3%A0ng%20%C4%90%E1%BA%A7u%20Ch%C3%A2u%20%C3%81&en=page_view&_et=41808&tfd=1674986", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "cache-control": "no-cache",
+    "pragma": "no-cache",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "active",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "POST"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://www.facebook.com/tr/", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "content-type": "multipart/form-data; boundary=----WebKitFormBoundarykCciVujBUZA5k1RL",
+    "priority": "u=4, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "none",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": "------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"id\"\r\n\r\n977309251585275\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"ev\"\r\n\r\nSubscribedButtonClick\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"dl\"\r\n\r\nhttps://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"rl\"\r\n\r\n\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"if\"\r\n\r\nfalse\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"ts\"\r\n\r\n1788094371013\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"iw\"\r\n\r\nfalse\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"cd[buttonFeatures]\"\r\n\r\n{\"classList\":\"focus-visible:ring-ring select-none inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold uppercase transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:pointer-events-none bg-button-primary disabled:bg-button-disable disabled:text-button-disable-element disabled:opacity-100 lg:hover:bg-button-primary-hover min-h-8 px-3 lg:px-4 h-11 w-full text-base text-button-element lg:h-12 lg:text-lg\",\"destination\":\"https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9\",\"id\":\"\",\"imageUrl\":\"\",\"innerText\":\"ĐỔI THƯỞNG\",\"numChildButtons\":0,\"tag\":\"button\",\"type\":\"submit\",\"name\":\"\",\"value\":\"\"}\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"cd[buttonText]\"\r\n\r\nĐỔI THƯỞNG\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"cd[formFeatures]\"\r\n\r\n[{\"id\":\"giftCode\",\"name\":\"\",\"tag\":\"input\",\"placeholder\":\"Nhập Giftcode\",\"inputType\":\"text\"},{\"id\":\"\",\"name\":\"\",\"tag\":\"button\"}]\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"cd[pageFeatures]\"\r\n\r\n{\"title\":\"VU88 – Nhà Cái Uy Tín Về Bóng Đá, Casino Hàng Đầu Châu Á\"}\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"sw\"\r\n\r\n1603\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"sh\"\r\n\r\n902\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"v\"\r\n\r\n2.9.385\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"r\"\r\n\r\nstable\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"ec\"\r\n\r\n7\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"o\"\r\n\r\n4126\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"aems\"\r\n\r\n0;0\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"fbp\"\r\n\r\nfb.1.1788017847557.8036385572003340\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"eid\"\r\n\r\nob3_plugin-set_b6aa92bb3b6274b1ebff0ef2a6b67b2c71565ed9d8b2d86a9f27c739d01b474d\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"ler\"\r\n\r\nempty\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"pmd[locale]\"\r\n\r\nvi_VN\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"pmd[description]\"\r\n\r\nVu88.net là link truy cập vào trang chủ nhà cái VU88 với đa dạng thể loại cá cược hấp dẫn như Thể Thao, Live Casino, Đá Gà mang lại trải nghiệm cá cược an toàn cho người chơi. Hãy đăng ký tham gia ngay VU88.\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"pmd[keywords]\"\r\n\r\nVU88, Link VU88, Nhà Cái VU88, VU88 Casino, Đăng Ký VU88, VU88 thể thao\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"plt\"\r\n\r\n900.2000000000116\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"iss\"\r\n\r\n1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"imft\"\r\n\r\n1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"tz\"\r\n\r\n420\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"it\"\r\n\r\n1788094358899\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"coo\"\r\n\r\nfalse\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"es\"\r\n\r\nautomatic\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"tm\"\r\n\r\n3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[0]\"\r\n\r\npl0\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[1]\"\r\n\r\nel3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[2]\"\r\n\r\nbc1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[3]\"\r\n\r\nra2\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[4]\"\r\n\r\nrp2\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[5]\"\r\n\r\nim0\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[6]\"\r\n\r\nhf1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[7]\"\r\n\r\nsd3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[8]\"\r\n\r\nsp3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[9]\"\r\n\r\nek3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[10]\"\r\n\r\npc1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[11]\"\r\n\r\ngs1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[12]\"\r\n\r\nzs1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[13]\"\r\n\r\ncp3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[14]\"\r\n\r\nes3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[15]\"\r\n\r\nac3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[16]\"\r\n\r\nso3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[17]\"\r\n\r\nwc1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[18]\"\r\n\r\nla3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[19]\"\r\n\r\nsf1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[20]\"\r\n\r\nda3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[21]\"\r\n\r\nio3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[22]\"\r\n\r\nae3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[23]\"\r\n\r\nsx1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[24]\"\r\n\r\nif3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[25]\"\r\n\r\nfd3\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[26]\"\r\n\r\nbg1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[27]\"\r\n\r\nmg1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[28]\"\r\n\r\nkl1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[29]\"\r\n\r\nsg1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[30]\"\r\n\r\nmk1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[31]\"\r\n\r\nsn1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[32]\"\r\n\r\nec1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[33]\"\r\n\r\nmp1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[34]\"\r\n\r\nps1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[35]\"\r\n\r\nfx1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"expv2[36]\"\r\n\r\nvt1\r\n------WebKitFormBoundarykCciVujBUZA5k1RL\r\nContent-Disposition: form-data; name=\"rqm\"\r\n\r\nSB\r\n------WebKitFormBoundarykCciVujBUZA5k1RL--\r\n",
+  "method": "POST"
+}); ;
+// Unsupported URL scheme ;
+fetch("https://vu88.bio/api/v1/gift-code", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "content-type": "application/json",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094359$j60$l0$h0; ikowqewqezzzz=aaf0fc2dfd0742ed2b9e8ee861a7dced4211fa6200bc43a1e0aa3ff45b81250c; amount=12280632140028",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": "{\"giftCode\":\"HOTMATCHWEW9\"}",
+  "method": "POST"
+}); ;
+fetch("https://vu88.bio/api/v1/refresh", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-none-match": "W/\"495-omZ371uLhe7QM+32i40dyNH//t8\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094359$j60$l0$h0; ikowqewqezzzz=aaf0fc2dfd0742ed2b9e8ee861a7dced4211fa6200bc43a1e0aa3ff45b81250c; amount=12280632140028",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/v1/slot/jackpot", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-modified-since": "Sun, 30 Aug 2026 12:52:23 GMT",
+    "if-none-match": "W/\"1d72-NAHsb4F7k9aaCX5/3+MwOogFhJQ\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNTB9.CWifXw42HQ4ofUwMYiYTjjFxKI1cggbn0KS8Q9Mq06w%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094359$j60$l0$h0; ikowqewqezzzz=aaf0fc2dfd0742ed2b9e8ee861a7dced4211fa6200bc43a1e0aa3ff45b81250c; amount=12280632140028",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot?giftcode=HOTMATCHWEW9"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://dv-c3e594c6d429469e90b54478358619c3.ecs.us-east-1.on.aws/events?cee=no", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "content-type": "text/plain;charset=UTF-8",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "active",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": "{\"event_name\":\"PageView\",\"smart_setup\":{\"is_auto_web_details\":true},\"event_id\":\"ob3_plugin-set_cc6871d472a795d02adaf63a2cb07df3e838af5b84f07cd75cd97f39f9e78906\",\"fb.pixel_id\":\"977309251585275\",\"website_context\":{\"location\":\"https://vu88.bio/khuyen-mai/free-code-tran-dau-hot\",\"referrer\":\"\",\"isInIFrame\":false},\"fb.fbp\":\"fb.1.1788017847557.8036385572003340\"}",
+  "method": "POST"
+}); ;
+fetch("https://www.facebook.com/tr/?id=977309251585275&ev=PageView&dl=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot&rl=&if=false&ts=1788094371462&iw=false&sw=1603&sh=902&v=2.9.385&r=stable&ec=8&o=4126&aems=0%3B0&fbp=fb.1.1788017847557.8036385572003340&eid=ob3_plugin-set_cc6871d472a795d02adaf63a2cb07df3e838af5b84f07cd75cd97f39f9e78906&ler=empty&pmd[title]=VU88%20%E2%80%93%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20B%C3%B3ng%20%C4%90%C3%A1%2C%20Casino%20H%C3%A0ng%20%C4%90%E1%BA%A7u%20Ch%C3%A2u%20%C3%81&pmd[locale]=vi_VN&pmd[description]=Vu88.net%20l%C3%A0%20link%20truy%20c%E1%BA%ADp%20v%C3%A0o%20trang%20ch%E1%BB%A7%20nh%C3%A0%20c%C3%A1i%20VU88%20v%E1%BB%9Bi%20%C4%91a%20d%E1%BA%A1ng%20th%E1%BB%83%20lo%E1%BA%A1i%20c%C3%A1%20c%C6%B0%E1%BB%A3c%20h%E1%BA%A5p%20d%E1%BA%ABn%20nh%C6%B0%20Th%E1%BB%83%20Thao%2C%20Live%20Casino%2C%20%C4%90%C3%A1%20G%C3%A0%20mang%20l%E1%BA%A1i%20tr%E1%BA%A3i%20nghi%E1%BB%87m%20c%C3%A1%20c%C6%B0%E1%BB%A3c%20an%20to%C3%A0n%20cho%20ng%C6%B0%E1%BB%9Di%20ch%C6%A1i.%20H%C3%A3y%20%C4%91%C4%83ng%20k%C3%BD%20tham%20gia%20ngay%20VU88.&pmd[keywords]=VU88%2C%20Link%20VU88%2C%20Nh%C3%A0%20C%C3%A1i%20VU88%2C%20VU88%20Casino%2C%20%C4%90%C4%83ng%20K%C3%BD%20VU88%2C%20VU88%20th%E1%BB%83%20thao&plt=900.2000000000116&iss=1&imft=1&tz=420&it=1788094371458&coo=false&cf=1&expv2[0]=pl0&expv2[1]=el2&expv2[2]=bc1&expv2[3]=ra2&expv2[4]=rp2&expv2[5]=im0&expv2[6]=hf1&expv2[7]=sd3&expv2[8]=sp3&expv2[9]=ek3&expv2[10]=pc1&expv2[11]=gs1&expv2[12]=zs1&expv2[13]=cp3&expv2[14]=es3&expv2[15]=ac3&expv2[16]=so3&expv2[17]=wc1&expv2[18]=la3&expv2[19]=sf1&expv2[20]=da3&expv2[21]=io3&expv2[22]=ae3&expv2[23]=sx1&expv2[24]=if3&expv2[25]=fd3&expv2[26]=bg1&expv2[27]=mg1&expv2[28]=kl1&expv2[29]=sg1&expv2[30]=mk1&expv2[31]=sn1&expv2[32]=ec1&expv2[33]=mp1&expv2[34]=ps1&expv2[35]=fx1&expv2[36]=vt1&rqm=GET", {
+  "headers": {
+    "accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "image",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "none",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://www.google-analytics.com/g/collect?v=2&tid=G-S1QET0VT8P&gtm=45je68q1v9217702816za20gzb9217701072zd9217701072&_p=1788092691184&gcd=13l3l3l3l1l1&npa=0&dma=0&_eu=AEAAAAQ&ae=a&cid=62962633.1788017847&frm=0&ngs=1&pscdl=noapi&rcb=1&sr=1603x902&uaa=x86&uab=64&uafvl=Chromium%3B152.0.7977.65%7CNot%253FA_Brand%3B24.0.0.0%7CMicrosoft%2520Edge%3B152.0.4191.53&uam=&uamb=0&uap=Windows&uapv=19.0.0&uaw=0&ul=en-us&_s=3&tag_exp=115616986~115938466~115938468~118897920~118897930~120213116~120385423~120420414&dl=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot&dr=https%3A%2F%2Fvu88.bio%2Fkhuyen-mai%2Ffree-code-tran-dau-hot%3Fgiftcode%3DHOTMATCHWEW9&sid=1788092688&sct=9&seg=1&dt=VU88%20%E2%80%93%20Nh%C3%A0%20C%C3%A1i%20Uy%20T%C3%ADn%20V%E1%BB%81%20B%C3%B3ng%20%C4%90%C3%A1%2C%20Casino%20H%C3%A0ng%20%C4%90%E1%BA%A7u%20Ch%C3%A2u%20%C3%81&en=page_view&_et=5717&tfd=1687535", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "cache-control": "no-cache",
+    "pragma": "no-cache",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "cross-site",
+    "sec-fetch-storage-access": "active",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "POST"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/v1/refresh", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-none-match": "W/\"495-qbrJ66sJoRkpkvryPkxVPaMP8YM\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzNzB9.Ld6Se4-KdbHukSjjxxS0XwrUf-OJJc15e-mn21tZL5Q%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22730761700010597988432%22%7D; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094372$j47$l0$h0",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/images/onne.gif?v=2", {
+  "headers": {
+    "accept": "image/avif,image/webp,image/apng,image/svg+xml,image/*,*/*;q=0.8",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "image",
+    "sec-fetch-mode": "no-cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094372$j47$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzOTB9.S5LSJam2H2oOwyIyKIbmMEZIQocv6NFt_Ud8_EtFiQA%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A150%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/v1/slot/jackpot", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-modified-since": "Sun, 30 Aug 2026 12:52:50 GMT",
+    "if-none-match": "W/\"1d72-c/vGPUkQHV+ICEtc2FbIfbQQBCc\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094372$j47$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzOTB9.S5LSJam2H2oOwyIyKIbmMEZIQocv6NFt_Ud8_EtFiQA%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A150%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://api.vgjt.info/lcws/stream/poll", {
+  "headers": {
+    "accept": "application/json",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "cross-site",
+    "Referer": "https://vu88.bio/"
+  },
+  "body": null,
+  "method": "GET"
+}); ;
+fetch("https://vu88.bio/api/v1/refresh", {
+  "headers": {
+    "accept": "*/*",
+    "accept-language": "en-US,en;q=0.9,vi;q=0.8,vi-VN;q=0.7",
+    "if-none-match": "W/\"495-SGbLCm0rHp/2rkVz/3yxKRR7mBY\"",
+    "priority": "u=1, i",
+    "sec-ch-ua": "\"Chromium\";v=\"152\", \"Not?A_Brand\";v=\"24\", \"Microsoft Edge\";v=\"152\"",
+    "sec-ch-ua-mobile": "?0",
+    "sec-ch-ua-platform": "\"Windows\"",
+    "sec-fetch-dest": "empty",
+    "sec-fetch-mode": "cors",
+    "sec-fetch-site": "same-origin",
+    "cookie": "_ga=GA1.1.62962633.1788017847; _fbp=fb.1.1788017847557.8036385572003340; _hjSessionUser_6416449=eyJpZCI6IjI3MmIyMjkzLTZkNDAtNWIwNy1hODQyLTQ2MDFkYzU5ZjU4ZiIsImNyZWF0ZWQiOjE3ODgwMTc4NDc2NDcsImV4aXN0aW5nIjp0cnVlfQ==; recently_10597988_vu88=j%3A%5B%22vgmn_101__go__%22%2C%22vgcg_5__b52__%22%2C%22vgcg_11__go__%22%5D; os=Windows%2010; device=pc; browser=Edge; _hjSession_6416449=eyJpZCI6IjU0M2ZmMGJkLTlkNDctNDE2Yi1hOWFiLTI5ZTM0ZDEzMmUzMyIsImMiOjE3ODgwOTI2ODgzMzcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; is_login=true; _ga_S1QET0VT8P=GS2.1.s1788092688$o9$g1$t1788094372$j47$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTVmM2I0YjQ5ZmZjODMzNjRkZmUxZGMiLCJwaG9uZSI6Ijc2MTgzXzA5OTY4MjM4NjciLCJ0b2tlbiI6IjI2ODMwMTkyNDQ4MTA1OTc5ODgtMzA2ZjZiOTlmNGQ0NTZkZjRkZDQ5MTgzMWJhYiIsImRvbWFpbiI6Imh0dHBzOi8vdnU4OC5iaW8iLCJpYXQiOjE3ODgwOTQzOTB9.S5LSJam2H2oOwyIyKIbmMEZIQocv6NFt_Ud8_EtFiQA%22%2C%22username%22%3A%22khanh08ta%22%2C%22fullname%22%3A%22khanh08ta6%22%2C%22phone%22%3A%220996823867%22%2C%22email%22%3A%22%22%2C%22id%22%3A10597988%2C%22boping_id%22%3A%2276170_10597988%22%2C%22phonemask%22%3A%22099****867%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1041176%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-1492d1ef96073bea08f5baa9a5ae6e82%22%2C%22member_id%22%3A1433642615%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Atrue%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-27T19%3A18%3A35.176Z%22%2C%22momo_code%22%3A%22QR10597988%22%2C%22viettel_code%22%3A%22QR10597988%22%2C%22avatar%22%3A%22avatar-13%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-21T09%3A36%3A30.463Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3A%222026-07-21T09%3A36%3A24.521Z%22%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-21T09%3A26%3A35.131Z%22%2C%22balance%22%3A150%2C%22uuid%22%3A%22730761700010597988432%22%7D",
+    "Referer": "https://vu88.bio/khuyen-mai/free-code-tran-dau-hot"
+  },
+  "body": null,
+  "method": "GET"
+});

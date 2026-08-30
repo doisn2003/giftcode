@@ -476,13 +476,19 @@ export function origin(site) {
  */
 export function buildClaimUrl(site, { matchName, date, uid, configId }) {
   const path = site.paths?.claimPath || DEFAULT_PATHS.claimPath;
-  const parts = [
-    `match_name=${encodeURIComponent(matchName)}`,
-    `date=${encodeURIComponent(date)}`,
-    `uid=${encodeURIComponent(uid)}`,
-  ];
+  let parts;
   if (configId) {
-    parts.push(`config_id=${encodeURIComponent(configId)}`);
+    parts = [
+      `config_id=${encodeURIComponent(configId)}`,
+      `date=${encodeURIComponent(date)}`,
+      `uid=${encodeURIComponent(uid)}`,
+    ];
+  } else {
+    parts = [
+      `match_name=${encodeURIComponent(matchName)}`,
+      `date=${encodeURIComponent(date)}`,
+      `uid=${encodeURIComponent(uid)}`,
+    ];
   }
   return `${origin(site)}${path}?${parts.join('&')}`;
 }

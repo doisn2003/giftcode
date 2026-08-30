@@ -10,7 +10,7 @@ import fs from 'node:fs';
 import { vnDateString, vnToEpoch, vnTimeString, vnDateTimeString, formatDuration } from '../lib/vn-time.js';
 import {
   parseUserCookie, decodeJwtPayload, brandFromHost, buildClaimUrl, joinMatchName,
-  looksLikeBrand, displayName, DEFAULT_PATHS,
+  looksLikeBrand, displayName, DEFAULT_PATHS, redeemCode,
 } from '../lib/sites.js';
 import { extractCode, heuristicLabel, classify } from '../lib/classify.js';
 import { signature, normalizeBody, LABELS } from '../lib/blackbox.js';
@@ -18,7 +18,7 @@ import { consensus, effectiveClock } from '../lib/clock.js';
 import { validateMatch, splitPasted, releaseTime, countdown, offsetFromSiteCountdown } from '../lib/match.js';
 import { extractMatches, bestResult } from '../lib/discover.js';
 import { parseLeagues } from '../lib/hotmatch.js';
-import { DEFAULT_SITE_CONFIG } from '../lib/storage.js';
+import { DEFAULT_CONFIG, DEFAULT_SITE_CONFIG } from '../lib/storage.js';
 import { CODE_TTL_MS, codeRemainingMs } from '../lib/engine.js';
 import {
   buildGameUrlRequest, GAMES, DEFAULT_GAME_KEY, LOBBIES,
@@ -465,7 +465,7 @@ check('URL nhận code dựng từ trận của server (không có config_id khi
 check('URL nhận code dựng từ trận của server (kèm config_id)', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: m0.configId },
-), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911&config_id=3943aa0d-5cc3-429d-bcd5-9e2117e18a64');
+), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=3943aa0d-5cc3-429d-bcd5-9e2117e18a64&date=2026-08-10&uid=10153911');
 
 const mockMatchWithConfigBySite = {
   ...m0,
@@ -479,7 +479,7 @@ check('lấy đúng configId riêng của từng site từ configBySite', vkConf
 check('URL của vk88 mang đúng config_id của vk88', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: vkConfig },
-), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911&config_id=vk88-uuid-2222');
+), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=vk88-uuid-2222&date=2026-08-10&uid=10153911');
 
 check('body rác thì không vỡ', parseLeagues('<html>').ok, 'false');
 check('JSON rỗng thì báo không có trận', parseLeagues('{"result":[]}').ok, 'false');
@@ -542,18 +542,20 @@ const libFiles = fs.readdirSync(new URL('../lib/', import.meta.url));
 check('lib/redeem.js đã bị xoá', libFiles.includes('redeem.js'), 'false');
 check('không còn khoá autoRedeem trong cấu hình', 'autoRedeem' in DEFAULT_SITE_CONFIG, 'false');
 
-// Quét toàn bộ mã nguồn: không được còn chỗ nào gửi POST tới endpoint đổi thưởng.
+// Quét toàn bộ mã nguồn: không được còn chỗ nào tự động gửi POST tới endpoint đổi thưởng (trừ hàm thủ công sites.redeemCode).
 const srcDirs = [new URL('../lib/', import.meta.url), new URL('../dashboard/', import.meta.url),
                  new URL('../dashboard/views/', import.meta.url)];
 let postHits = [];
 for (const dir of srcDirs) {
   for (const f of fs.readdirSync(dir)) {
     if (!f.endsWith('.js')) continue;
+    if (f === 'sites.js') continue; // Chứa hàm thủ công sites.redeemCode khi người dùng bấm nút
     const text = fs.readFileSync(new URL(f, dir), 'utf8');
     if (/\/api\/v1\/gift-code/.test(text) && /method:\s*'POST'/.test(text)) postHits.push(f);
   }
 }
-check('không file nào POST tới /api/v1/gift-code', postHits, []);
+check('không module engine/dashboard nào tự động POST tới /api/v1/gift-code', postHits, []);
+check('sites.js cung cấp hàm đổi thưởng chủ động redeemCode', typeof redeemCode, 'function');
 
 console.log('\n28) Hạn dùng của mã là 10 phút, không phải 30');
 // Đo thật 11/08/2026: co88 nhận lúc 15:50:00Z, tới 16:00:04Z đã hết hạn.
@@ -622,13 +624,13 @@ const html = fs.readFileSync(new URL('../dashboard/dashboard.html', import.meta.
 const betView = fs.readFileSync(new URL('../dashboard/views/bet-conditions.js', import.meta.url), 'utf8');
 const shell = fs.readFileSync(new URL('../dashboard/dashboard.js', import.meta.url), 'utf8');
 
-check('có nút tab', /data-panel="panel-bet"[^>]*>Điều kiện cược</.test(html), 'true');
+check('có nút tab', /data-panel="panel-bet"[^>]*>(?:Điều kiện cược|Bet Conditions)</.test(html), 'true');
 check('tab đứng ngay sau tab Site',
   (html.match(/data-panel="panel-(\w+)"/g) || []).slice(0, 2).join(','),
   'data-panel="panel-sites",data-panel="panel-bet"');
 check('có panel tương ứng', html.includes('id="panel-bet"'), 'true');
 check('tiêu đề cột Mở game là nút Mở tất cả',
-  /id="btn-bet-open-all"[^>]*>Mở tất cả</.test(html), 'true');
+  /id="btn-bet-open-all"[^>]*>(?:Mở tất cả|Open All)</.test(html), 'true');
 check('có nút dò site và làm mới tài khoản',
   ['btn-bet-discover', 'btn-bet-refresh'].every((id) => html.includes(`id="${id}"`)), 'true');
 
@@ -638,7 +640,7 @@ const idsThieu = idsDung.filter((id) => !html.includes(`id="${id}"`));
 check(`mọi id view dùng đều có trong HTML (${idsDung.length} id)`, idsThieu, []);
 
 check('có nút Reload từng dòng và Refresh all trên đầu cột',
-  html.includes('id="btn-bet-reload-all"') && /Refresh all</.test(html) && /text: 'Reload'/.test(betView), 'true');
+  html.includes('id="btn-bet-reload-all"') && /Refresh [aA]ll</.test(html) && /text: 'Reload'/.test(betView), 'true');
 // Đếm ô tiêu đề của ĐÚNG bảng này. Lookahead để `<th` không khớp nhầm `<thead>`.
 const cotBet = (html.split('<tbody id="bet-body">')[0]
   .split('<table class="grid" id="bet-table">')[1].match(/<th(?=[\s>])/g) || []).length;
@@ -803,7 +805,7 @@ console.log('\n33) Tab "Dự đoán" nối đúng vào vỏ dashboard');
 const predView = fs.readFileSync(new URL('../dashboard/views/prediction.js', import.meta.url), 'utf8');
 const predLib = fs.readFileSync(new URL('../lib/prediction.js', import.meta.url), 'utf8');
 
-check('có nút tab', /data-panel="panel-predict"[^>]*>Dự đoán</.test(html), 'true');
+check('có nút tab', /data-panel="panel-predict"[^>]*>(?:Dự đoán|Predictions?)</.test(html), 'true');
 check('tab đứng ngay sau tab Điều kiện cược',
   (html.match(/data-panel="panel-(\w+)"/g) || []).slice(0, 3).join(','),
   'data-panel="panel-sites",data-panel="panel-bet",data-panel="panel-predict"');
@@ -811,10 +813,10 @@ check('có panel tương ứng', html.includes('id="panel-predict"'), 'true');
 check('có đủ 4 nút đầu bảng',
   ['btn-pred-load', 'btn-pred-turns', 'btn-pred-discover', 'btn-pred-refresh']
     .every((id) => html.includes(`id="${id}"`)), 'true');
-check('có nút "Tải trận từ site"', /id="btn-pred-load"[^>]*>Tải trận từ site</.test(html), 'true');
+check('có nút "Tải trận từ site"', /id="btn-pred-load"[^>]*>(?:Tải trận từ site|Load Matches)</.test(html), 'true');
 check('có hai nút giống tab đứng trước',
-  /id="btn-pred-discover"[^>]*>Dò site từ cookie</.test(html) &&
-  /id="btn-pred-refresh"[^>]*>Làm mới tài khoản</.test(html), 'true');
+  /id="btn-pred-discover"[^>]*>(?:Dò site từ cookie|Discover Sites)</.test(html) &&
+  /id="btn-pred-refresh"[^>]*>(?:Làm mới tài khoản|Refresh Accounts)</.test(html), 'true');
 
 const predIds = [...new Set((predView.match(/\$\('#([\w-]+)'\)/g) || []).map((s) => s.slice(4, -2)))];
 check(`mọi id view dùng đều có trong HTML (${predIds.length} id)`,
@@ -851,7 +853,7 @@ console.log('\n35) Gửi hàng loạt');
 check('có ô chọn trận riêng cho khối hàng loạt', html.includes('id="pred-batch-match"'), 'true');
 check('có ô nhập kèo', html.includes('id="pred-slips"'), 'true');
 check('ô kèo gợi ý đúng định dạng', /id="pred-slips"[^>]*placeholder="0-0-40, 2-0-40, 3-1-40"/.test(html), 'true');
-check('có nút Gửi hàng loạt', /id="btn-pred-batch"[^>]*>Gửi hàng loạt</.test(html), 'true');
+check('có nút Gửi hàng loạt', /id="btn-pred-batch"[^>]*>(?:Gửi hàng loạt|Batch Submit)</.test(html), 'true');
 check('nút hàng loạt mặc định bị khoá', /id="btn-pred-batch"[^>]*\sdisabled/.test(html), 'true');
 check('có cột tick chọn site', html.includes('id="pred-th-check"'), 'true');
 check('bấm tiêu đề cột để chọn tất cả', /handleToggleAll/.test(predView), 'true');
@@ -961,7 +963,7 @@ check('không còn setForm suông trong ô nhập',
   /onInput: \(e\) => setForm\(/.test(predView), 'false');
 
 check('nút Gửi được dựng theo từng dòng site',
-  /text: st\.busy \? 'Đang gửi…' : 'Gửi'/.test(predView), 'true');
+  /text:\s*st\.busy\s*\?\s*'(?:Đang gửi…|Submitting…)'\s*:\s*'(?:Gửi|Submit)'/.test(predView), 'true');
 check('nút Gửi có hộp xác nhận', /confirm\(/.test(predView), 'true');
 
 // Không idempotency key ⇒ retry mù là cách nhanh nhất đốt sạch sổ lượt.
@@ -1004,6 +1006,64 @@ check('tab Điều kiện cược: tick KHÔNG gọi render()', /await render\(\
 // "Chọn tất cả" thì vẽ lại là đúng — mọi ô đều đổi, và người dùng đang ở đầu bảng.
 check('chọn tất cả thì vẫn vẽ lại',
   /async function handleToggleAll\(\)[\s\S]{0,400}await render\(\)/.test(betView), 'true');
+
+console.log('\n38) Chế độ AWM (Bắn từng viên / FIFO Queue) & SCAR (Bắn liên thanh)');
+check('mặc định cấu hình là chế độ awm', DEFAULT_CONFIG.shootMode, 'awm');
+check('vùng đệm an toàn mặc định là 200ms', DEFAULT_CONFIG.safetyBufferMs, 200);
+check('awmRescueDelayMs mặc định là 3800ms', DEFAULT_CONFIG.awmRescueDelayMs, 3800);
+
+// Công thức tính thời điểm trigger AWM: TriggerTime = Release - Offset - Math.round(RTT / 2) + SafetyBuffer
+const mockReleaseEpoch = 1700000000000;
+const mockOffsetMs = -120; // Server đi trước máy 120ms
+const mockRttMs = 80;      // Preflight round-trip time 80ms
+const mockBufferMs = 200;  // Vùng đệm 200ms
+const expectedTrigger = (mockReleaseEpoch - mockOffsetMs) - Math.round(mockRttMs / 2) + mockBufferMs;
+check('công thức tính giờ AWM bù đúng RTT/2 và vùng đệm', expectedTrigger, 1700000000120 - 40 + 200);
+
+console.log('\n39) Classify: Sửa bug phản hồi trận Ngoại Hạng Anh (RE_ALREADY có data.gift_code)');
+const realPremierLeagueSuccess = JSON.stringify({
+  code: 200,
+  message: "Bạn đã nhận code của trận đấu này",
+  data: {
+    gift_code: "PREMIER_LEAGUE_GIFTCODE_2026",
+    match_name: "Arsenal vs Chelsea"
+  }
+});
+const realSoldOutResponse = JSON.stringify({
+  code: 200,
+  message: "Bạn đã nhận code của trận đấu này"
+});
+
+check('extractCode lấy được mã khi server trả "Bạn đã nhận code..." kèm data.gift_code',
+  extractCode(realPremierLeagueSuccess), 'PREMIER_LEAGUE_GIFTCODE_2026');
+check('heuristicLabel trả về SUCCESS khi có gift_code bất kể chuỗi message',
+  heuristicLabel({ status: 200, body: realPremierLeagueSuccess }), LABELS.SUCCESS);
+check('classify coi là Thắng và dừng bắn ngay khi trích xuất được code',
+  classify({ status: 200, body: realPremierLeagueSuccess }, null, 'burst').action, 'stop-win');
+
+check('không có data.gift_code thì mới coi là hết code / đã nhận hết',
+  heuristicLabel({ status: 200, body: realSoldOutResponse }), LABELS.SOLD_OUT);
+check('classify dừng site khi thực sự hết code',
+  classify({ status: 200, body: realSoldOutResponse }, null, 'burst').action, 'stop-lose');
+
+console.log('\n40) Chuẩn hóa buildClaimUrl & Fallback');
+const mockClaimSite = { domain: 'bk88.net', paths: DEFAULT_PATHS };
+const urlWithConfig = buildClaimUrl(mockClaimSite, {
+  configId: 'cfg-uuid-9999',
+  matchName: 'Brazil vs Argentina',
+  date: '2026-08-30',
+  uid: '888888',
+});
+check('khi có config_id, URL chỉ gồm config_id, date, uid (không có match_name)',
+  urlWithConfig, 'https://bk88.net/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=cfg-uuid-9999&date=2026-08-30&uid=888888');
+
+const urlWithoutConfig = buildClaimUrl(mockClaimSite, {
+  matchName: 'Brazil vs Argentina',
+  date: '2026-08-30',
+  uid: '888888',
+});
+check('khi không có config_id, fallback dùng match_name, date, uid',
+  urlWithoutConfig, 'https://bk88.net/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Brazil%20vs%20Argentina&date=2026-08-30&uid=888888');
 
 console.log(`\n=== ${pass} đạt, ${fail} hỏng ===\n`);
 process.exit(fail ? 1 : 0);

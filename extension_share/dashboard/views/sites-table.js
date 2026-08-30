@@ -126,6 +126,22 @@ function renderConsensus(list) {
   );
 }
 
+async function handleEditLabel(site, e) {
+  const next = e.target.value.trim();
+  await sites.update(site.brand, { customLabel: next && next !== site.brand.toUpperCase() ? next : null });
+  await render();
+}
+
+async function handleEditDomain(site, e) {
+  const next = e.target.value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
+  if (!next || next === site.domain) return render();
+  const history = [next, ...(site.domainHistory || []).filter((d) => d !== next)].slice(0, 10);
+  await sites.update(site.brand, { domain: next, domainHistory: history, clock: null, probe: null, badMatchSig: null });
+  toast(`${sites.displayName(site)}: đổi domain sang ${next}. Cần đo lại giờ và kiểm lại endpoint.`, 'warn', 7000);
+  await render();
+  onDataChanged();
+}
+
 function renderRow(site, stt, cons, passwords = {}) {
   const acc = site.account;
 
@@ -246,11 +262,7 @@ function renderRow(site, stt, cons, passwords = {}) {
         class: 'site-domain site-label',
         value: sites.displayName(site),
         title: `Tên hiển thị. Khoá nội bộ: ${site.brand}`,
-        onChange: async (e) => {
-          const next = e.target.value.trim();
-          await sites.update(site.brand, { customLabel: next && next !== site.brand.toUpperCase() ? next : null });
-          await render();
-        },
+        onChange: (e) => handleEditLabel(site, e),
       })),
 
     el('td', {},
@@ -260,15 +272,7 @@ function renderRow(site, stt, cons, passwords = {}) {
         title: (site.domainHistory || []).length > 1
           ? `Domain cũ: ${site.domainHistory.slice(1).join(', ')}`
           : 'Sửa khi site đổi đuôi tên miền',
-        onChange: async (e) => {
-          const next = e.target.value.trim().replace(/^https?:\/\//, '').replace(/\/.*$/, '');
-          if (!next || next === site.domain) return render();
-          const history = [next, ...(site.domainHistory || []).filter((d) => d !== next)].slice(0, 10);
-          await sites.update(site.brand, { domain: next, domainHistory: history, clock: null, probe: null, badMatchSig: null });
-          toast(`${sites.displayName(site)}: đổi domain sang ${next}. Cần đo lại giờ và kiểm lại endpoint.`, 'warn', 7000);
-          await render();
-          onDataChanged();
-        },
+        onChange: (e) => handleEditDomain(site, e),
       })),
 
     el('td', {}, sessionChip),

@@ -94,7 +94,7 @@ async function renderDictionary() {
             ? el('span', { class: 'chip good tiny', text: 'bạn đã chốt' })
             : el('button', {
                 class: 'btn btn-mini',
-                text: 'Xác nhận',
+                text: 'Confirm',
                 title: 'Chốt nhãn máy đang đoán. Engine sẽ tin nhãn này thay vì đoán lại.',
                 onClick: async () => {
                   await blackbox.confirmSignature(row.sig);

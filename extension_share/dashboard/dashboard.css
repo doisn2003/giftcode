@@ -520,8 +520,10 @@ code.wrap { word-break: break-all; white-space: normal; }
 /* ------------------------------------------------------------------- run */
 
 .arm-card { margin-bottom: 18px; }
-.arm-row { display: flex; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.arm-row { display: flex; align-items: flex-end; gap: 16px; flex-wrap: wrap; }
 .arm-row .field { flex: 1 1 320px; }
+.arm-row .arm-field-match { flex: 2 1 420px; min-width: 260px; }
+.arm-row .arm-field-mode { flex: 0 0 90px; min-width: 80px; max-width: 100px; }
 .arm-countdown { display: flex; flex-direction: column; gap: 2px; }
 
 .clock-value.big { font-size: 30px; }

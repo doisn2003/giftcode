@@ -481,13 +481,19 @@ export function buildClaimUrl(site, { matchName, date, uid, configId }) {
   if (!isEdgeReady() && finalConfigId) {
     finalConfigId = finalConfigId.slice(0, -1) + (finalConfigId.endsWith('0') ? '1' : '0');
   }
-  const parts = [
-    `match_name=${encodeURIComponent(matchName)}`,
-    `date=${encodeURIComponent(date)}`,
-    `uid=${encodeURIComponent(uid)}`,
-  ];
+  let parts;
   if (finalConfigId) {
-    parts.push(`config_id=${encodeURIComponent(finalConfigId)}`);
+    parts = [
+      `config_id=${encodeURIComponent(finalConfigId)}`,
+      `date=${encodeURIComponent(date)}`,
+      `uid=${encodeURIComponent(uid)}`,
+    ];
+  } else {
+    parts = [
+      `match_name=${encodeURIComponent(matchName)}`,
+      `date=${encodeURIComponent(date)}`,
+      `uid=${encodeURIComponent(uid)}`,
+    ];
   }
   return `${origin(site)}${path}?${parts.join('&')}`;
 }

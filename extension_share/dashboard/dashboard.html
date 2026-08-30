@@ -33,9 +33,9 @@
   </header>
 
   <nav class="tabs" id="tabs">
-    <button class="tab is-active" data-panel="panel-sites">Nhà cái</button>
+    <button class="tab is-active" data-panel="panel-sites">Site</button>
     <button class="tab" data-panel="panel-bet">Điều kiện cược</button>
-    <button class="tab" data-panel="panel-predict">Dự đoán tỉ số</button>
+    <button class="tab" data-panel="panel-predict">Dự đoán</button>
     <button class="tab" data-panel="panel-matches">Trận đấu</button>
     <button class="tab" data-panel="panel-run">Bắn code</button>
     <button class="tab" data-panel="panel-knowledge">Hộp đen</button>
@@ -119,7 +119,7 @@
               <th>Tài khoản</th>
               <th class="num">Số dư</th>
               <th class="col-action"><button class="btn btn-mini" id="btn-bet-open-all" title="Mở game của các site đã tick, mỗi site một tab nền — không chuyển sang tab đó">Mở tất cả</button></th>
-              <th class="col-action"><button class="btn btn-mini" id="btn-bet-reload-all" title="Nạp lại mọi tab đang mở của tất cả site">Tải lại tất cả</button></th>
+              <th class="col-action"><button class="btn btn-mini" id="btn-bet-reload-all" title="Nạp lại mọi tab đang mở của tất cả site">Refresh all</button></th>
             </tr>
           </thead>
           <tbody id="bet-body"></tbody>
@@ -303,9 +303,16 @@
 
       <div class="card arm-card">
         <div class="arm-row">
-          <label class="field">
+          <label class="field arm-field-match">
             <span class="field-label">Trận sẽ bắn</span>
             <select id="run-match" class="label-select"></select>
+          </label>
+          <label class="field arm-field-mode">
+            <span class="field-label">Chế độ bắn</span>
+            <select id="sel-shoot-mode" class="label-select">
+              <option value="awm" selected>AWM</option>
+              <option value="scar">SCAR</option>
+            </select>
           </label>
           <div class="arm-countdown">
             <span class="field-label">Còn lại</span>

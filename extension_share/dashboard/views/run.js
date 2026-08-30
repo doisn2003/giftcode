@@ -38,6 +38,19 @@ export function init({ serverNow, onChange } = {}) {
     await renderPreview();
   });
 
+  const shootModeSel = $('#sel-shoot-mode');
+  if (shootModeSel) {
+    storage.get('config').then((cfg) => {
+      if (cfg?.shootMode) shootModeSel.value = cfg.shootMode;
+    });
+    shootModeSel.addEventListener('change', async () => {
+      const shootMode = shootModeSel.value;
+      await storage.patch('config', { shootMode });
+      await renderPreview();
+      toast(`Chế độ bắn: ${shootMode === 'awm' ? 'AWM (Bắn từng viên / FIFO)' : 'SCAR (Bắn liên thanh)'}`, 'good');
+    });
+  }
+
   $('#btn-refresh-sites').addEventListener('click', async (e) => {
     e.target.disabled = true;
     try {
@@ -244,8 +257,15 @@ async function renderPreview() {
 
   const { usable, cons, blockers, warnings } = await armChecklist(match);
   const config = await storage.get('config');
+  const shootMode = (config.shootMode || 'awm').toLowerCase();
+  const isAwm = shootMode === 'awm';
 
   node.append(
+    el('div', { class: 'preview-row' },
+      el('span', { class: 'preview-label', text: 'Chế độ' }),
+      el('span', {},
+        el('strong', { text: isAwm ? 'AWM (Bắn từng viên / FIFO Queue — Mặc định)' : 'SCAR (Bắn liên thanh / Dồn dập — Dự phòng)' }),
+        isAwm ? ' — đón đầu hàng đợi server, 1 phát duy nhất (+1 cứu hộ nếu rớt mạng)' : ' — bắn dồn dập nhiều luồng')),
     el('div', { class: 'preview-row' },
       el('span', { class: 'preview-label', text: 'Sẽ bắn' }),
       el('span', { text: `${usable.length} site · tên trận ` }),
@@ -258,16 +278,18 @@ async function renderPreview() {
     el('div', { class: 'preview-row' },
       el('span', { class: 'preview-label', text: 'Lịch' }),
       el('span', {
-        text: `phát đầu tại T-${config.leadMs}ms · dày mỗi ${config.intervalMs}ms tới T+${config.denseWindowMs / 1000}s ` +
-          `· thưa mỗi ${config.tailIntervalMs / 1000}s tới T+${config.tailWindowMs / 1000}s · tối đa ${config.concurrency} request song song`,
+        text: isAwm
+          ? `bắn phát #1 tại T - offsetMs - (RTT/2) + ${config.safetyBufferMs || 500}ms · cứu hộ #2 sau ${(config.awmRescueDelayMs || 3800) / 1000}s nếu rớt mạng`
+          : `phát đầu tại T-${config.leadMs}ms · dày mỗi ${config.intervalMs}ms tới T+${config.denseWindowMs / 1000}s ` +
+            `· thưa mỗi ${config.tailIntervalMs / 1000}s tới T+${config.tailWindowMs / 1000}s · tối đa ${config.concurrency} request song song`,
       })),
-    // Nói thẳng sẽ gửi bao nhiêu request trước khi bấm, thay vì để bạn phát hiện
-    // ra sau khi nhìn hộp đen.
     el('div', { class: 'preview-row' },
       el('span', { class: 'preview-label', text: 'Lượng request' }),
       el('span', {},
-        el('strong', { text: `tối đa ${projectedAttempts(config)} request mỗi site` }),
-        ` — tổng không quá ${projectedAttempts(config) * usable.length} cho cả lần chạy. Site nào thắng hoặc gặp báo hết code sẽ dừng sớm hơn.`)),
+        el('strong', { text: isAwm ? '1 request mỗi site (+1 cứu hộ nếu lỗi mạng)' : `tối đa ${projectedAttempts(config)} request mỗi site` }),
+        isAwm
+          ? ` — tổng ${usable.length} request (tối đa ${usable.length * 2} nếu rớt mạng). Không bị dính 429.`
+          : ` — tổng không quá ${projectedAttempts(config) * usable.length} cho cả lần chạy. Site nào thắng hoặc gặp báo hết code sẽ dừng sớm hơn.`)),
     el('div', { class: 'preview-row' },
       el('span', { class: 'preview-label', text: 'Đồng hồ' }),
       el('span', {
@@ -277,7 +299,7 @@ async function renderPreview() {
       })),
     el('div', { class: 'preview-row' },
       el('span', { class: 'preview-label', text: 'Đổi thưởng' }),
-      el('span', { text: 'thủ công trên trang nhà cái — tool chỉ đưa mã và mở sẵn trang' })),
+      el('span', { text: 'đổi thưởng tự động, đổi thưởng riêng hoặc đổi thưởng thủ công' })),
   );
 
   for (const b of blockers) node.append(el('div', { class: 'preview-error', text: `✕ ${b}` }));
@@ -537,7 +559,7 @@ function renderLiveGrid(entries) {
     const map = {
       [SITE_STATUS.WAITING]: ['', 'chờ'],
       [SITE_STATUS.PREWARM]: ['warn', 'hâm nóng'],
-      [SITE_STATUS.FIRING]: ['warn', 'đang bắn'],
+      [SITE_STATUS.FIRING]: ['warn', e.stateNote ? 'xếp hàng' : 'đang bắn'],
       [SITE_STATUS.WON]: ['good', 'thắng'],
       [SITE_STATUS.LOST]: ['', 'thua'],
       [SITE_STATUS.BLOCKED]: ['bad', 'chặn'],
@@ -558,7 +580,11 @@ function renderLiveGrid(entries) {
         el('th', { class: 'num', text: 'Lệch giờ dùng' }))),
       el('tbody', {}, ...entries.map((e) => el('tr', {},
         el('td', { class: 'site-name', text: e.label || e.brand }),
-        el('td', {}, statusChip(e)),
+        el('td', {},
+          statusChip(e),
+          e.stateNote && e.status === SITE_STATUS.FIRING
+            ? el('div', { class: 'tiny dim', style: 'margin-top:2px', text: e.stateNote })
+            : null),
         el('td', { class: 'num', text: e.attempts }),
         el('td', {},
           el('span', { class: 'tiny', text: LABEL_INFO[e.lastLabel]?.text || e.lastLabel || '—' }),
@@ -601,8 +627,12 @@ async function startRun(match, siteList, cons, configOverride = null, meta = {})
   $('#btn-disarm').hidden = false;
   $('#run-match').disabled = true;
 
-  const first = Math.round(releaseTime(match) - (cons?.offsetMs ?? 0) - config.leadMs - Date.now());
-  log(`ARM: ${siteList.length} site · tối đa ${projectedAttempts(config)} request/site · bắn phát đầu sau ${(first / 1000).toFixed(1)}s (giờ máy).`);
+  const isAwm = (config.shootMode || 'awm').toLowerCase() === 'awm';
+  const first = isAwm
+    ? Math.round(releaseTime(match) - (cons?.offsetMs ?? 0) + (config.safetyBufferMs || 200) - Date.now())
+    : Math.round(releaseTime(match) - (cons?.offsetMs ?? 0) - config.leadMs - Date.now());
+
+  log(`ARM: ${siteList.length} site · Chế độ ${isAwm ? 'AWM (Bắn từng viên / FIFO)' : 'SCAR (Bắn liên thanh)'} · ${isAwm ? '1 request/site' : `tối đa ${projectedAttempts(config)} req/site`} · bắn sau ${(first / 1000).toFixed(1)}s.`);
   await renderResults();
 
   try {

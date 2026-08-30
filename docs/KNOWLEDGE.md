@@ -251,6 +251,78 @@ Khi Backend nhà cái nhận được request ghi (`POST /api/v1/login` hoặc `
 
 ---
 
+### Kiến trúc Hàng đợi Backend mới & Cơ chế chống Spam `429 RATE_LIMITED` (Xác minh 30/08/2026)
+
+Qua phân tích 112 request hộp đen trận Chelsea & Brighton (`hotmatch-blackbox-2026-08-30-12-58-42.json`) và gói tin bắt thực tế (`Version2-giftCode-Collected.json`):
+
+```
+GET /api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=<uuid>&date=<YYYY-MM-DD>&uid=<uid>
+```
+
+#### 1. Sự chuyển đổi kiến trúc Backend: Từ "Cào ngẫu nhiên" sang "Hàng đợi FIFO"
+* **Kiến trúc cũ (Non-Blocking / Race Condition):** Server nhận request và trả về ngay trong 100ms - 200ms. Ai spam càng nhiều request/giây thì xác suất lọt vào kho code càng cao.
+* **Kiến trúc mới (FIFO Queue / Distributed Concurrency Lock):**
+  * Backend sử dụng hàng đợi (Message Queue / Redis Lock / Goroutines) để xử lý tuần tự theo thứ tự đến trước (First-In, First-Out).
+  * Khi cao điểm phát code (19:50:00), server nghẽn tải hàng nghìn người và **giữ kết nối (holding connection) từ 5s đến 17s** để xếp hàng cấp code.
+  * **Khoá Concurrency Lock theo UID:** Trong lúc Request #1 đang nằm trong hàng đợi chờ xử lý, nếu UID này gửi thêm bất kỳ request nào khác $\rightarrow$ Server lập tức chặn ở tầng ứng dụng và trả về:
+    ```json
+    {"status":"ERROR","code":429,"error_code":"RATE_LIMITED","message":"Bạn thao tác quá nhanh, vui lòng thử lại sau"}
+    ```
+
+#### 2. Phân biệt 2 tầng Rate Limiting của hệ thống nhà cái
+| Tầng kiểm soát | Header / Body ghi nhận | Hành vi |
+| :--- | :--- | :--- |
+| **Tầng 1: Hạ tầng Mạng Gateway (Cloudflare / Nginx)** | `x-ratelimit-limit: 30000`<br/>`x-ratelimit-remaining: 29981` | Bảo vệ toàn site chống DDoS. Hạn mức 30.000 req/giờ. Tool chỉ gửi vài chục request nên **tầng này không hề bị chạm**. |
+| **Tầng 2: Nghiệp vụ Sự kiện (`/hotmatch/giftcode`)** | `code: 429`<br/>`error_code: "RATE_LIMITED"`<br/>`message: "Bạn thao tác quá nhanh..."` | Logic chống spam theo UID của riêng sự kiện. Kích hoạt khi cùng 1 UID gửi nhiều request dồn dập trong khoảng cách $< 1\text{s}$. |
+
+#### 3. Vì sao cơ chế "Bắn liên thanh (Burst Spam 130ms)" bị tự sát?
+* Tại $T=0\text{ms}$, Phát #1 bay tới và chiếm chỗ trong hàng đợi (đang chờ server xử lý 10s).
+* Do khoảng cách bắn cũ là $130\text{ms}$, tool tiếp tục nhồi Phát #2, #3, #4 $\rightarrow$ Toàn bộ các phát sau bị server ném ra lỗi `429 RATE_LIMITED`.
+* Lỗi 429 kích hoạt cơ chế lùi bước `backoffUntil = Date.now() + 1500ms`, đồng thời làm đỏ rực màn hình khiến người dùng tưởng tool bị hỏng và cuống cuồng mở tab nhặt tay.
+
+---
+
+### Chiến lược 2 Chế độ Bắn: AWM (Sniper) & SCAR (Burst)
+
+Để thích ứng hoàn hảo với cả backend mới và backend cũ, hệ thống được thiết kế thành 2 module độc lập:
+
+#### 🔫 1. Chế độ AWM (Bắn từng viên / Sniper Mode — MẶC ĐỊNH)
+* **Mục tiêu:** 1 request duy nhất đón đầu hàng đợi FIFO của server, không gây nghẽn, không dính 429.
+* **Thời điểm bóp cò độc lập cho từng site:**
+  $$\text{TriggerTime} = T - \text{offsetMs} - \left(\frac{\text{Latency}}{2}\right) + \text{SafetyBuffer}$$
+  * `offsetMs`: Độ lệch đồng hồ của site đo bằng thuật toán giao khoảng (`lib/clock.js`).
+  * $\frac{\text{Latency}}{2}$: Thời gian bay của gói tin đo lúc Prewarm tại $T-5\text{s}$.
+  * `SafetyBuffer`: Vùng đệm an toàn mặc định $+100\text{ms} \rightarrow +500\text{ms}$ (ngay sau khi cổng mở 0,1s đến 0,5s):
+    * **100% triệt tiêu nguy cơ bắn non trước giờ $T$** (tránh bị lỗi "Chưa tới giờ" dẫn tới dính 429).
+    * Vẫn nhanh hơn người bấm tay thủ công từ **3 đến 10 lần** (người bấm tay mất $1.500\text{ms} \rightarrow 2.500\text{ms}$), đảm bảo giữ vị trí đầu trong hàng đợi FIFO.
+* **Quy trình sau khi bóp cò:**
+  1. Gửi đúng **1 request duy nhất** cho mỗi site.
+  2. Chuyển UI sang trạng thái `⏳ Đang xếp hàng (Server đang xử lý...)` và giữ kết nối.
+  3. Lắng nghe kết quả: Khi server cấp code $\rightarrow$ Nhận mã và hoàn thành; nếu hết code $\rightarrow$ Dừng.
+  4. **Phát cứu hộ #2:** Chỉ kích hoạt sau $3.5\text{s} - 4.0\text{s}$ nếu phát đầu tiên bị rớt mạng thực sự (HTTP 502/504/Timeout).
+
+#### ⚡ 2. Chế độ SCAR (Bắn liên thanh / Burst Spam Mode — DỰ PHÒNG)
+* Giữ nguyên 100% cơ chế bắn liên thanh cũ (Burst / Dense window / Interval 130ms / Concurrency 4) để dự phòng cho các sự kiện không kiểm soát tần suất.
+
+---
+
+### Chuẩn hóa Request nhận code & Sửa Bug Phân Loại Phản Hồi
+
+#### 1. Chuẩn hóa URL nhận code (`sites.buildClaimUrl`)
+* Đối chiếu với gói tin thực tế `Version2-giftCode-Collected.json`:
+  * Khi đã có `config_id`: URL chỉ gửi `config_id + date + uid` (loại bỏ tham số `match_name` thừa).
+  * Khi chưa có `config_id`: Fallback gửi `match_name + date + uid`.
+
+#### 2. Sửa dứt điểm Bug nhận diện nhãn (`lib/classify.js`)
+* **Hiện tượng:** Khi nhận code thành công trên một số site, server trả về:
+  ```json
+  {"status":"OK","code":200,"message":"Bạn đã nhận code của trận đấu này","data":{"gift_code":"HOTMATCH..."}}
+  ```
+* **Lỗi cũ:** Regex `RE_ALREADY` kiểm tra cụm từ `"đã nhận"` trước khi trích xuất code $\rightarrow$ Gán nhãn nhầm thành `SOLD_OUT`, không hiển thị mã ngay mà phải chờ lưới an toàn quét lại ở cuối.
+* **Quy tắc mới:** **Ưu tiên kiểm tra `data.gift_code` trước tiên**. Cứ có `gift_code` hợp lệ thì luôn gán nhãn `LABELS.SUCCESS` và nạp mã ngay lên bảng điều khiển.
+
+---
+
 ## Đã bác bỏ
 
 ### ❌ "Nhận mã rồi bỏ không đổi" là nguyên nhân bị khoá

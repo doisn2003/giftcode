@@ -265,7 +265,7 @@ function renderRow(site, stt, running) {
         class: 'btn btn-mini btn-primary',
         disabled: trangThai.disabled,
         title: trangThai.title,
-        text: st.busy ? 'Đang gửi…' : 'Gửi',
+        text: st.busy ? 'Submitting…' : 'Submit',
         onClick: () => handleSend(site),
       }),
       st.result

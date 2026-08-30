@@ -52,6 +52,12 @@ export const DEFAULT_SITE_CONFIG = {
  */
 export const DEFAULT_CONFIG = {
   ...DEFAULT_SITE_CONFIG,
+  /** Chế độ bắn: 'awm' (Bắn từng viên / FIFO đón đầu) hoặc 'scar' (Bắn liên thanh / Burst) */
+  shootMode: 'awm',
+  /** Vùng đệm an toàn (ms) cho chế độ AWM: TriggerTime = T - offsetMs - (RTT/2) + safetyBufferMs */
+  safetyBufferMs: 200,
+  /** Độ trễ chờ (ms) trước khi bắn phát cứu hộ #2 trong chế độ AWM nếu phát #1 rớt mạng */
+  awmRescueDelayMs: 3800,
   /** Tự mở tab trang khuyến mãi trước giờ G. */
   autoOpenTabs: true,
   /** Số mẫu dùng khi đồng bộ đồng hồ. */
