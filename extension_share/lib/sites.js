@@ -1,18 +1,11 @@
-/**
- * Registry các nhà cái.
- *
- * Không bắt bạn gõ tay 15 thương hiệu: quét cookie `user` trên mọi domain đã
- * đăng nhập, parse ra JSON tài khoản, suy thương hiệu từ cookie
- * `recently_<uid>_<brand>` (cookie này nói thẳng tên thương hiệu). Đọc cookie
- * không tốn một request nào tới site — vừa nhanh vừa không để lại dấu vết.
- *
- * Cũng chính cơ chế này lo luôn việc site đổi đuôi tên miền: brand giữ nguyên,
- * chỉ trường `domain` được cập nhật và domain cũ đẩy vào lịch sử.
+/** Site registry: legacy JSON cookies or authenticated profile API.
+ * Raw session cookies and API response bodies are never persisted.
  */
 
 import * as storage from './storage.js';
-import { DEFAULT_SITE_CONFIG } from './storage.js';
 import { isEdgeReady } from './telemetry.js';
+import { DEFAULT_SITE_CONFIG } from './storage.js';
+import { fetchProfile, ACCOUNT_ERRORS } from './account-reader.js';
 
 /** Path mặc định, giả định 15 site dùng chung một nền tảng sự kiện. Sửa được từng site. */
 export const DEFAULT_PATHS = {
@@ -127,19 +120,33 @@ export async function hasBroadPermission() {
 // ---------------------------------------------------------------- đọc cookie
 
 /**
- * Đọc trạng thái tài khoản của một host, hoàn toàn từ cookie.
+ * Đọc tài khoản từ cookie JSON cũ hoặc API với phiên opaque hiện tại.
  * @returns {Promise<{host:string, account:object|null, isLogin:boolean, brandHint:string|null}>}
  */
-export async function readHost(host) {
+const pendingReads = new Map();
+export function readHost(host, options = {}) {
+  if (pendingReads.has(host)) return pendingReads.get(host);
+  const work = readHostOnce(host, options).finally(() => pendingReads.delete(host));
+  pendingReads.set(host, work);
+  return work;
+}
+
+async function readHostOnce(host, { known = true } = {}) {
   const url = `https://${host}/`;
+  const base = { host, account: null, isLogin: false, brandHint: null, source: null, error: null, state: 'logged-out' };
   let cookies = [];
   try {
+    if (!(await chrome.permissions.contains({ origins: [`https://${host}/*`] }))) {
+      return { ...base, state: 'error', error: 'permission' };
+    }
     cookies = await chrome.cookies.getAll({ url });
   } catch {
-    return { host, account: null, isLogin: false, brandHint: null };
+    return { ...base, state: 'error', error: 'cookies' };
   }
 
-  const byName = new Map(cookies.map((c) => [c.name, c.value]));
+  const byName = new Map();
+  // Chrome orders cookies by path/creation time; keep the first duplicate.
+  for (const c of cookies) if (!byName.has(c.name)) byName.set(c.name, c.value);
   const user = byName.has('user') ? parseUserCookie(byName.get('user')) : null;
 
   // Cookie `recently_<uid>_<x>` không phải lúc nào cũng chứa tên nhà cái: trên
@@ -155,12 +162,17 @@ export async function readHost(host) {
     }
   }
 
-  return {
-    host,
-    account: user ? accountFromUser(user) : null,
-    isLogin: tryDecode(byName.get('is_login') || '') === 'true',
-    brandHint,
-  };
+  base.brandHint = brandHint;
+  const loginFlag = tryDecode(byName.get('is_login') || '') === 'true';
+  if (user) return { ...base, account: accountFromUser(user), isLogin: loginFlag, source: 'cookie', state: loginFlag ? 'ok' : 'logged-out' };
+  const platformMarker = cookies.some(c => /^chat_token_(?:AC|BC)\d+$/i.test(c.name));
+  const supported = known || BRAND_ORDER.includes(brandFromHost(host)) || brandFromHost(host) === 'vu88' || platformMarker;
+  // A generic cookie named user on an unrelated website is not a discovery signal.
+  if (!supported) return { ...base, state: 'ignored' };
+  if (!byName.has('user') && !loginFlag) return base;
+  const result = await fetchProfile(host);
+  if (result.state !== 'ok') return { ...base, state: result.state, error: result.error || null, source: 'api' };
+  return { ...base, account: accountFromUser(result.user), isLogin: true, source: 'api', state: 'ok' };
 }
 
 /**
@@ -174,45 +186,79 @@ export async function discover() {
 
   let userCookies = [];
   try {
-    userCookies = await chrome.cookies.getAll({ name: 'user' });
+    const [users, flags] = await Promise.all([
+      chrome.cookies.getAll({ name: 'user' }), chrome.cookies.getAll({ name: 'is_login' }),
+    ]);
+    userCookies = [...users, ...flags];
   } catch {
-    return { granted: true, found: [] };
+    throw new Error(ACCOUNT_ERRORS.cookies);
   }
 
   // Một thương hiệu có thể còn cookie trên cả domain cũ lẫn domain mới.
-  // Chọn domain có JWT `iat` mới nhất — đó là nơi bạn đăng nhập gần đây nhất.
-  const byHost = new Map();
-  for (const c of userCookies) {
-    const host = c.domain.replace(/^\./, '');
-    const user = parseUserCookie(c.value);
-    if (!user) continue;
-    const account = accountFromUser(user);
-    const prev = byHost.get(host);
-    if (!prev || (account.tokenIat || 0) > (prev.account.tokenIat || 0)) {
-      byHost.set(host, { host, account });
-    }
-  }
-
+  // Ưu tiên tài khoản đọc được, tab đang mở, rồi JWT iat và domain hiện tại.
+  const registry = await storage.get('sites');
+  const knownHosts = new Set(Object.values(registry).map(s => s.domain));
+  let openHosts = new Set();
+  try {
+    const tabs = await chrome.tabs?.query({});
+    openHosts = new Set((tabs || []).flatMap(tab => { try { return [new URL(tab.url).hostname]; } catch { return []; } }));
+  } catch { /* Open-tab preference is optional. */ }
+  const hosts = [...new Set(userCookies.map(c => c.domain.replace(/^\./, '')))];
   const found = [];
-  for (const { host, account } of byHost.values()) {
-    const detail = await readHost(host);
-    found.push({
-      host,
-      account: detail.account || account,
-      isLogin: detail.isLogin,
-      brand: detail.brandHint || brandFromHost(host),
-    });
-  }
+  let cursor = 0;
+  await Promise.all(Array.from({ length: Math.min(3, hosts.length) }, async () => {
+    while (cursor < hosts.length) {
+      const host = hosts[cursor++];
+      const detail = await readHost(host, { known: knownHosts.has(host) });
+      if (detail.state !== 'ignored') found.push({ ...detail, brand: detail.brandHint || brandFromHost(host) });
+    }
+  }));
 
+  const rank = item => [Number(item.isLogin && !!item.account), Number(openHosts.has(item.host)), item.account?.tokenIat || 0, Number(knownHosts.has(item.host))];
+  const better = (item, prev) => {
+    const a = rank(item), b = rank(prev);
+    for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) return a[i] > b[i];
+    return item.host.localeCompare(prev.host) < 0;
+  };
   const bestPerBrand = new Map();
   for (const item of found) {
     const prev = bestPerBrand.get(item.brand);
-    if (!prev || (item.account?.tokenIat || 0) > (prev.account?.tokenIat || 0)) {
+    if (!prev || better(item, prev)) {
       bestPerBrand.set(item.brand, item);
     }
   }
 
-  return { granted: true, found: [...bestPerBrand.values()] };
+  const selected = [...bestPerBrand.values()];
+  return { granted: true, found: selected, issues: selected.filter(i => i.error).map(i => ({ host: i.host, error: i.error })) };
+}
+
+export function accountReadSummary(records) {
+  const list = Object.values(records);
+  const errors = list.filter(s => s.accountError);
+  const ready = list.filter(s => s.isLogin && s.account && !s.accountStale).length;
+  return {
+    text: `Đọc được tài khoản: ${ready}/${list.length} site.` + (errors.length ? ' ' + errors.map(s => `${displayName(s)}: ${ACCOUNT_ERRORS[s.accountError] || 'Không đọc được tài khoản'}`).join(' · ') : ''),
+    tone: errors.length || ready !== list.length || !list.length ? 'warn' : 'good',
+  };
+}
+
+export function accountIssueText(issues = []) {
+  return issues.map(i => `${i.host}: ${ACCOUNT_ERRORS[i.error] || 'Không đọc được tài khoản'}`).join(' · ');
+}
+
+function applyAccountRead(site, detail) {
+  if (detail.account) site.account = detail.account;
+  site.isLogin = detail.isLogin;
+  site.accountStale = !detail.isLogin || !detail.account;
+  // Retain identity for display/manual login, but clear the outdated balance.
+  if (site.accountStale && site.account) site.account = { ...site.account, balance: null };
+  site.accountSource = detail.source;
+  site.accountError = detail.error;
+  site.accountCheckedAt = Date.now();
+  if (detail.state === 'error') site.status = 'account-error';
+  else if (!detail.isLogin) site.status = 'logged-out';
+  else if (['account-error', 'logged-out'].includes(site.status)) site.status = 'ok';
+  site.updatedAt = Date.now();
 }
 
 // ---------------------------------------------------------------- registry
@@ -269,9 +315,9 @@ function findExisting(sites, item) {
 
 /** Chạy dò và trộn kết quả vào registry. Không xoá site cũ — chỉ thêm và cập nhật. */
 export async function discoverAndMerge() {
-  const { granted, found } = await discover();
+  const { granted, found, issues } = await discover();
   if (!granted) return { granted: false, added: [], moved: [], updated: [] };
-  return serialized(() => mergeFound(found));
+  return serialized(async () => ({ ...await mergeFound(found), issues }));
 }
 
 async function mergeFound(found) {
@@ -285,6 +331,7 @@ async function mergeFound(found) {
 
     if (!existing) {
       sites[item.brand] = newSiteRecord(item.brand, item.host, item.account, item.isLogin);
+      applyAccountRead(sites[item.brand], item);
       added.push(item.brand);
       continue;
     }
@@ -301,27 +348,25 @@ async function mergeFound(found) {
       updated.push(existing.brand);
     }
 
-    existing.account = item.account || existing.account;
-    existing.isLogin = item.isLogin;
-    existing.updatedAt = Date.now();
+    applyAccountRead(existing, item);
   }
 
   await storage.set('sites', sites);
   return { granted: true, added, moved, updated };
 }
 
-/** Đọc lại tài khoản/phiên cho các site đã biết. Rẻ, không gọi mạng. */
+/** Đọc lại tài khoản/phiên; mỗi host dùng cookie opaque có tối đa một GET, không retry. */
 export function refreshAccounts() {
   return serialized(async () => {
     const sites = await storage.get('sites');
-    for (const site of Object.values(sites)) {
-      const detail = await readHost(site.domain);
-      if (detail.account) site.account = detail.account;
-      site.isLogin = detail.isLogin;
-      if (!detail.account && !detail.isLogin) site.status = 'logged-out';
-      else if (site.status === 'logged-out') site.status = 'ok';
-      site.updatedAt = Date.now();
-    }
+    const queue = Object.values(sites);
+    let cursor = 0;
+    await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => {
+      while (cursor < queue.length) {
+        const site = queue[cursor++];
+        applyAccountRead(site, await readHost(site.domain));
+      }
+    }));
     await storage.set('sites', sites);
     return sites;
   });

@@ -54,10 +54,13 @@ export function init({ serverNow, onChange } = {}) {
   $('#btn-refresh-sites').addEventListener('click', async (e) => {
     e.target.disabled = true;
     try {
-      await sites.refreshAccounts();
+      const accountResult = await sites.refreshAccounts();
       await render();
       onDataChanged();
-      toast('Đã đọc lại cookie của mọi site.', 'good');
+      const summary = sites.accountReadSummary(accountResult);
+      toast(summary.text, summary.tone, 9000);
+    } catch (error) {
+      toast(error.message || 'Không đọc được tài khoản.', 'bad', 9000);
     } finally {
       e.target.disabled = false;
     }

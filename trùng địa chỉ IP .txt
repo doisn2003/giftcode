@@ -1,0 +1,87 @@
+Request URL
+https://11bet.soy/api/v1/hotmatch/giftcode?config_id=87fb95aa-8d7d-4e94-a00f-a8bb9c23314d
+Request Method
+GET
+Status Code
+403 Forbidden
+Remote Address
+[2606:4700::6812:1f8d]:443
+Referrer Policy
+strict-origin-when-cross-origin
+access-control-allow-credentials
+true
+cf-cache-status
+DYNAMIC
+cf-ray
+a3585b01a89c85af-HKG
+content-encoding
+br
+content-type
+application/json; charset=utf-8
+date
+Thu, 03 Sep 2026 22:57:47 GMT
+etag
+W/"63-aYsZ0kVtwZ12djpxK13K8z9y+80"
+server
+cloudflare
+vary
+Origin
+vary
+accept-encoding
+x-frame-options
+SAMEORIGIN
+x-ratelimit-limit
+30
+x-ratelimit-remaining
+28
+x-ratelimit-reset
+1788476286
+:authority
+11bet.soy
+:method
+GET
+:path
+/api/v1/hotmatch/giftcode?config_id=87fb95aa-8d7d-4e94-a00f-a8bb9c23314d
+:scheme
+https
+accept
+*/*
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5
+cookie
+os=Windows%2010; device=pc; browser=Chrome; popup-promotion=1788482493803; _gid=GA1.2.1668188697.1788475296; _hjSession_2509819=eyJpZCI6IjVhMzAwNjU2LWNjYjktNDZlZS05OGI1LTk3ZDI0NDc4ODFkNiIsImMiOjE3ODg0NzUyOTYyMTcsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjoxLCJzcCI6MH0=; ikowqewqezzzz=241820fc8cd3247d6611017a4426abf8a24c45fedd334d16684d3c59aa2d9e10; amount=12283248381004; is_login=true; _ga=GA1.1.645675767.1788475296; _hjSessionUser_2509819=eyJpZCI6IjYwYzk4OWIwLTdhYzMtNTBkYy04YzUwLWUzYTFjZTBmNzk2MSIsImNyZWF0ZWQiOjE3ODg0NzUyOTYyMTYsImV4aXN0aW5nIjp0cnVlfQ==; _ga_6LBX946DKE=GS2.2.s1788475295$o1$g1$t1788476179$j60$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTViYzM0NmZkYjQxNmE5ZjE3MmQ5ZTAiLCJwaG9uZSI6IjAzNjU0MDg5MTAiLCJ0b2tlbiI6IjI2OTQ1NDE0MzE1MDg1MDE1Mi1lZDI5YmNmYmE5ZWZhMzhhYzRjNzY5NTBiMzcxMiIsImRvbWFpbiI6Imh0dHBzOi8vMTFiZXQuc295IiwiaWF0IjoxNzg4NDc2MjU2fQ.9GI_qotCw_6qh-Qv8FkZWrBRoxhS-WkR1Y1uuzX1wJs%22%2C%22id%22%3A150850152%2C%22fullname%22%3A%22minh00399%22%2C%22phone%22%3A%220365408910%22%2C%22phonemask%22%3A%22036****910%22%2C%22username%22%3A%22minh003%22%2C%22username_new%22%3A%22%22%2C%22boping_id%22%3A%22150850152%22%2C%22email%22%3A%22%22%2C%22emailmask%22%3A%22%22%2C%22plan_id%22%3A382300%2C%22created_time%22%3A%222026-07-18T18%3A17%3A42.102Z%22%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2226-da7a00fcd424b3d9351c8c7971f56b25%22%2C%22member_id%22%3A1431669687%2C%22lucky_number%22%3A%22%22%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Afalse%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-08-30T18%3A44%3A34.537Z%22%2C%22momo_code%22%3A%22CV150850152%22%2C%22viettel_code%22%3A%22CV150850152%22%2C%22avatar%22%3A%22avatar-1%22%2C%22ref_id%22%3A%22%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22group_user%22%3A0%2C%22utm_source%22%3A%22%22%2C%22source%22%3A%22google.com%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-26T14%3A29%3A15.937Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3Anull%2C%22event_methods%22%3A%5B%5D%2C%22update_fullname_time%22%3Anull%2C%22balance%22%3A222%2C%22uuid%22%3A%2280400490150850152976%22%7D; _ga_PP7TYH0EC5=GS2.1.s1788475295$o1$g1$t1788476266$j48$l0$h349320282
+priority
+u=1, i
+referer
+https://11bet.soy/khuyen-mai/free-code-tran-dau-hot
+sec-ch-ua
+"Chromium";v="152", "Not?A_Brand";v="24", "Google Chrome";v="152"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"Windows"
+sec-fetch-dest
+empty
+sec-fetch-mode
+cors
+sec-fetch-site
+same-origin
+user-agent
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
+
+
+{status: "ERROR", code: 403, message: "IP này đã nhận thưởng", error_code: "DUPLICATE_IP"}
+code
+: 
+403
+error_code
+: 
+"DUPLICATE_IP"
+message
+: 
+"IP này đã nhận thưởng"
+status
+: 
+"ERROR"

@@ -19,6 +19,39 @@ Kế hoạch đầy đủ: `C:\Users\HUST\.claude\plans\l-n-k-ho-ch-deep-lovelac
 
 Sau khi sửa code thì bấm Reload (⟳) trên thẻ extension. Không có bước build.
 
+### Dò domain và đọc tài khoản — v0.1.2, 02/10/2026
+
+Bản v0.1.2 chỉ áp dụng cho thư mục `extension`; không cập nhật `extension_share`.
+
+- **Discover** chỉ dò domain từ URL các tab Chrome đang mở và cookie cục bộ,
+  không gửi request tới site, không đọc lại tài khoản. Domain trên tab được ưu tiên
+  hơn cookie cũ, kể cả khi domain mới chưa có cookie. Ví dụ: đang lưu `tx88.band`,
+  mở `tx88.kiwi` rồi bấm Discover là cập nhật được, không cần vào lại domain cũ.
+- **Refresh** thực hiện bước dò domain trên trước, lưu domain mới rồi đọc lại
+  phiên đăng nhập, tên tài khoản, UID và số dư trên domain đó.
+
+Nếu mở nhiều domain của cùng thương hiệu, ưu tiên tab đang active, tiếp theo là
+tab truy cập gần nhất; nếu bằng nhau thì giữ domain đang lưu. Chỉ nhận các thương
+hiệu hỗ trợ hoặc đã lưu thủ công, không lấy mọi website đang mở làm site nhà cái.
+Khi đổi domain, giữ cấu hình và tên/UID cũ để tham chiếu, bỏ số dư cũ và đánh dấu
+**cần Refresh**. Nhận ra URL mới chưa xác nhận được phiên đăng nhập trên URL đó.
+
+TX88 và 11BET hiện có cookie `user` không parse được bằng bộ đọc JSON cũ.
+Luồng đọc tài khoản được khôi phục từ v0.1.1: khi cần, Refresh gọi một
+`GET /api/v1/refresh` bằng phiên trình duyệt để đọc trường `user` trong phản hồi.
+Đường dẫn và cách lấy dữ liệu đã đối chiếu với bundle hiện tại của cả hai site.
+Cookie JSON cũ vẫn được hỗ trợ. Không lưu token/cookie phiên từ phản hồi API.
+
+Refresh có tối đa 3 host được đọc đồng thời, timeout 10 giây mỗi request,
+không tự thử lại khi bị từ chối hay giới hạn. Khi đọc lỗi, bảng hiện nguyên nhân,
+đánh dấu thông tin tài khoản cũ và bỏ số dư cũ; không báo làm mới thành công.
+
+Để áp dụng: Reload extension trong `chrome://extensions`, mở lại dashboard rồi
+bấm **Discover** để cập nhật domain, rồi **Refresh** để đọc tài khoản trong cùng
+Chrome/profile. Người dùng đã xác nhận bản sửa đọc tài khoản v0.1.1 hoạt động.
+Bản sửa domain v0.1.2 có kiểm thử tự động mô phỏng Chrome; cần đối chiếu thêm trên
+Chrome thật sau khi Reload.
+
 ## API sự kiện — đã xác minh trên site thật
 
 Quan sát trực tiếp trên `vk88.srl` ngày 09/08/2026. Đây là nguồn sự thật của toàn bộ tool.
@@ -74,7 +107,7 @@ biệt được.
 **Chuẩn bị một lần**
 
 1. Đăng nhập sẵn các nhà cái trong đúng Chrome này
-2. Dashboard → **Cấp quyền đọc cookie** → **Dò site từ cookie**
+2. Dashboard → **Cấp quyền đọc cookie** → **Discover** → **Refresh**
 3. **Kiểm tra endpoint** — thu chữ ký phản hồi khi tên trận sai, làm mốc đối chiếu
 
 **Trước mỗi trận**
@@ -145,8 +178,8 @@ băng trạng thái cho biết đang chờ gì, sẽ bắn lúc nào.
 
 | Nút | Số request | Làm gì |
 |---|---|---|
-| Dò site từ cookie | 0 | Quét cookie tìm site đã đăng nhập |
-| Làm mới tài khoản | 0 | Đọc lại số dư và phiên từ cookie |
+| Dò site từ cookie | Tối đa 1 GET/domain có cookie phiên mới | Dò domain và đọc tài khoản qua API khi cookie không còn là JSON |
+| Làm mới tài khoản | Tối đa 1 GET/domain có cookie phiên mới | Cập nhật hồ sơ, số dư và trạng thái; cookie JSON cũ không cần gọi mạng |
 | Đồng bộ đồng hồ | 12 × số site | Đo lệch giờ bằng header `Date` |
 | Kiểm tra endpoint | 1 × số site | Tên trận vô nghĩa, để lấy mốc đối chiếu |
 | Thử nghiệm | 1 × số site | Tên trận thật, kiểm chính tả |

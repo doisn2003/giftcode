@@ -1,0 +1,92 @@
+Request URL
+https://tx88.army/api/v1/hotmatch/giftcode?config_id=33c615d9-eb12-4fbd-857d-c3ee52cc9ce0
+Request Method
+GET
+Status Code
+200 OK
+Remote Address
+[2a06:98c1:310d::ac40:9643]:443
+Referrer Policy
+strict-origin-when-cross-origin
+access-control-allow-credentials
+true
+cf-cache-status
+DYNAMIC
+cf-ray
+a36e0722cfb4dd3d-HKG
+content-encoding
+br
+content-type
+application/json; charset=utf-8
+date
+Sun, 06 Sep 2026 14:05:21 GMT
+etag
+W/"10e-IJMDQxZH1RWWlTJAU7I37ePj+ss"
+server
+cloudflare
+vary
+Origin
+vary
+accept-encoding
+x-frame-options
+SAMEORIGIN
+x-ratelimit-limit
+150
+x-ratelimit-remaining
+149
+x-ratelimit-reset
+1788703544
+:authority
+tx88.army
+:method
+GET
+:path
+/api/v1/hotmatch/giftcode?config_id=33c615d9-eb12-4fbd-857d-c3ee52cc9ce0
+:scheme
+https
+accept
+*/*
+accept-encoding
+gzip, deflate, br, zstd
+accept-language
+vi-VN,vi;q=0.9,fr-FR;q=0.8,fr;q=0.7,en-US;q=0.6,en;q=0.5
+cookie
+_ga=GA1.1.1207939277.1788694358; _fbp=fb.1.1788694357912.145853414922441021; _hjSessionUser_6366151=eyJpZCI6IjFmYzVhNTlkLWYxMTctNWRlOS05OGE3LWZjZTY2ZDk4ZDlkNiIsImNyZWF0ZWQiOjE3ODg2OTQzNTgyODUsImV4aXN0aW5nIjp0cnVlfQ==; recently_10499246_tx88=j%3A%5B%22vgcg_5__b52__%22%5D; os=Windows%2010; device=pc; browser=Chrome; _hjSession_6366151=eyJpZCI6IjJlNzM0YTBlLWVlNmItNGE3Mi1iM2RiLWUyMjFjMGIyYTUzNCIsImMiOjE3ODg3MDI4NTEwNDIsInMiOjAsInIiOjAsInNiIjowLCJzciI6MCwic2UiOjAsImZzIjowLCJzcCI6MH0=; warp_banner_notification_home=1788702858264; is_login=true; chat_token_BC376174=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJicmFuZENvZGUiOiJCQzM3NjE3NCIsImlkIjoiNjgyMTY4OTMtYjQxMy00NjljLTgwMzAtNDRkMGJiYzdkODliIiwibmFtZSI6Im1pbmgwMDM4OCIsInJvb21JZCI6IiIsImxldmVsIjoxLCJ0eXBlIjoicmlkZXIiLCJhdmF0YXIiOiI5ODVhODJjMS0xNGY2LTQxOTAtOTEzMi03NTlmNmEzOWQ3MzciLCJjdXBzIjpbXSwibGlzdERvbWFpbiI6WyJodHRwczovL3R4ODguZmFucyJdLCJzaWQiOiIzOWYyZTU5MS0yM2RmLTQyNjEtYTgxZC1kY2U4NzUwOWQyYTYiLCJ2aXAiOjEsIm1ldGFMZXZlbCI6MSwiaWF0IjoxNzg4NzAzMjMwLCJleHAiOjE3ODg3MTA0MzB9.6dZgpE1UIB8HzqTScSlIxbDSPj9uDkuJpECSbujyC6w; _ga_FQXE33X4X8=GS2.1.s1788702850$o3$g1$t1788703454$j59$l0$h762389910; _ga_YKVTETTJ2Q=GS2.1.s1788702850$o3$g1$t1788703454$j59$l0$h0; user=%7B%22token%22%3A%22eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJrZXkiOiI2YTViYzE3YjQ5ZmZjODMzNjRkMTNkNTgiLCJwaG9uZSI6Ijc2MTc0XzAzNjU0MDg5MTAiLCJ0b2tlbiI6IjI2OTYyMTAzMDEwNDk5MjQ2LTllMjU3NDI5ZmRmMDFiOGRiODg5NjQ0YzNkMWM2YyIsImRvbWFpbiI6Imh0dHBzOi8vdHg4OC5hcm15IiwiaWF0IjoxNzg4NzAzNTE2fQ.5g4QKyJ5IRHlntpnmUMw7YRijRTNxBEpFv5c-ghaMYY%22%2C%22username%22%3A%22minh003%22%2C%22fullname%22%3A%22minh00388%22%2C%22phone%22%3A%220365408910%22%2C%22email%22%3A%22%22%2C%22id%22%3A10499246%2C%22boping_id%22%3A%2276170_10499246%22%2C%22phonemask%22%3A%22036****910%22%2C%22emailmask%22%3A%22****%22%2C%22plan_id%22%3A1038558%2C%22package_id%22%3A1%2C%22tp_token%22%3A%2270-fe219f43ad3d4d71a8b75a5b420902c5%22%2C%22member_id%22%3A1431664488%2C%22is_verify_phone%22%3Atrue%2C%22is_verify_email%22%3Afalse%2C%22is_change_password%22%3Afalse%2C%22is_set_passcode%22%3Atrue%2C%22passcode_verified_at%22%3A%222026-09-04T02%3A01%3A13.095Z%22%2C%22momo_code%22%3A%22NS10499246%22%2C%22viettel_code%22%3A%22NS10499246%22%2C%22avatar%22%3A%22avatar-10%22%2C%22level%22%3A%221%22%2C%22vip_info%22%3A%22G1%22%2C%22utm_source%22%3A%22tx88decom%22%2C%22source%22%3A%22%22%2C%22history_show_limit_time%22%3A3600%2C%22history_show_from%22%3A%222026-07-18T18%3A22%3A54.293Z%22%2C%22history_bet_show_limit_time%22%3A120%2C%22history_bet_show_from%22%3Anull%2C%22event_methods%22%3A%5B%5D%2C%22created_time%22%3A%222026-07-18T18%3A10%3A03.455Z%22%2C%22balance%22%3A100%2C%22uuid%22%3A%22191761700010499246892%22%7D
+priority
+u=1, i
+referer
+https://tx88.army/khuyen-mai/free-code-tran-dau-hot
+sec-ch-ua
+"Chromium";v="152", "Not?A_Brand";v="24", "Google Chrome";v="152"
+sec-ch-ua-mobile
+?0
+sec-ch-ua-platform
+"Windows"
+sec-fetch-dest
+empty
+sec-fetch-mode
+cors
+sec-fetch-site
+same-origin
+user-agent
+Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/152.0.0.0 Safari/537.36
+
+{status: "OK", code: 200, message: "Bạn đã nhận code của trận đấu này", received: true,…}
+branch
+: 
+"BC376174"
+code
+: 
+200
+data
+: 
+{user_id: 10499246, match_name: "Trận 6/9 - 2", gift_code: "HOTMATCHN5YD", date: "2026-09-06",…}
+message
+: 
+"Bạn đã nhận code của trận đấu này"
+received
+: 
+true
+status
+: 
+"OK"

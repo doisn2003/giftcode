@@ -1,17 +1,11 @@
-/**
- * Registry các nhà cái.
- *
- * Không bắt bạn gõ tay 15 thương hiệu: quét cookie `user` trên mọi domain đã
- * đăng nhập, parse ra JSON tài khoản, suy thương hiệu từ cookie
- * `recently_<uid>_<brand>` (cookie này nói thẳng tên thương hiệu). Đọc cookie
- * không tốn một request nào tới site — vừa nhanh vừa không để lại dấu vết.
- *
- * Cũng chính cơ chế này lo luôn việc site đổi đuôi tên miền: brand giữ nguyên,
- * chỉ trường `domain` được cập nhật và domain cũ đẩy vào lịch sử.
+/** Site registry: legacy JSON cookies or authenticated profile API.
+ * Raw session cookies and API response bodies are never persisted.
  */
 
 import * as storage from './storage.js';
 import { DEFAULT_SITE_CONFIG } from './storage.js';
+import { fetchProfile, ACCOUNT_ERRORS } from './account-reader.js';
+import { selectTabDomains, tabBrand } from './tab-domains.js';
 
 /** Path mặc định, giả định 15 site dùng chung một nền tảng sự kiện. Sửa được từng site. */
 export const DEFAULT_PATHS = {
@@ -126,19 +120,33 @@ export async function hasBroadPermission() {
 // ---------------------------------------------------------------- đọc cookie
 
 /**
- * Đọc trạng thái tài khoản của một host, hoàn toàn từ cookie.
+ * Đọc tài khoản từ cookie JSON cũ hoặc API với phiên opaque hiện tại.
  * @returns {Promise<{host:string, account:object|null, isLogin:boolean, brandHint:string|null}>}
  */
-export async function readHost(host) {
+const pendingReads = new Map();
+export function readHost(host, options = {}) {
+  if (pendingReads.has(host)) return pendingReads.get(host);
+  const work = readHostOnce(host, options).finally(() => pendingReads.delete(host));
+  pendingReads.set(host, work);
+  return work;
+}
+
+async function readHostOnce(host, { known = true } = {}) {
   const url = `https://${host}/`;
+  const base = { host, account: null, isLogin: false, brandHint: null, source: null, error: null, state: 'logged-out' };
   let cookies = [];
   try {
+    if (!(await chrome.permissions.contains({ origins: [`https://${host}/*`] }))) {
+      return { ...base, state: 'error', error: 'permission' };
+    }
     cookies = await chrome.cookies.getAll({ url });
   } catch {
-    return { host, account: null, isLogin: false, brandHint: null };
+    return { ...base, state: 'error', error: 'cookies' };
   }
 
-  const byName = new Map(cookies.map((c) => [c.name, c.value]));
+  const byName = new Map();
+  // Chrome orders cookies by path/creation time; keep the first duplicate.
+  for (const c of cookies) if (!byName.has(c.name)) byName.set(c.name, c.value);
   const user = byName.has('user') ? parseUserCookie(byName.get('user')) : null;
 
   // Cookie `recently_<uid>_<x>` không phải lúc nào cũng chứa tên nhà cái: trên
@@ -154,64 +162,96 @@ export async function readHost(host) {
     }
   }
 
+  base.brandHint = brandHint;
+  const loginFlag = tryDecode(byName.get('is_login') || '') === 'true';
+  if (user) return { ...base, account: accountFromUser(user), isLogin: loginFlag, source: 'cookie', state: loginFlag ? 'ok' : 'logged-out' };
+  const platformMarker = cookies.some(c => /^chat_token_(?:AC|BC)\d+$/i.test(c.name));
+  const supported = known || BRAND_ORDER.includes(brandFromHost(host)) || brandFromHost(host) === 'vu88' || platformMarker;
+  // A generic cookie named user on an unrelated website is not a discovery signal.
+  if (!supported) return { ...base, state: 'ignored' };
+  if (!byName.has('user') && !loginFlag) return base;
+  const result = await fetchProfile(host);
+  if (result.state !== 'ok') return { ...base, state: result.state, error: result.error || null, source: 'api' };
+  return { ...base, account: accountFromUser(result.user), isLogin: true, source: 'api', state: 'ok' };
+}
+
+/** Offline discovery: committed tab URLs win; local cookies are a fallback. */
+export async function discover() {
+  const registry = await storage.get('sites');
+  const tabs = await readTabDomains(registry);
+  const found = new Map([...tabs].map(([brand, item]) => [brand, { ...item, source: 'tab' }]));
+  const issues = [];
+  const granted = await hasBroadPermission();
+  if (!granted) return { granted: found.size > 0, found: [...found.values()], issues };
+  let cookies;
+  try {
+    const [users, flags] = await Promise.all([
+      chrome.cookies.getAll({ name: 'user' }), chrome.cookies.getAll({ name: 'is_login' }),
+    ]);
+    cookies = [...users, ...flags];
+  } catch {
+    if (!found.size) throw new Error(ACCOUNT_ERRORS.cookies);
+    return { granted: true, found: [...found.values()], issues: [{ host: 'Cookie', error: 'cookies' }] };
+  }
+  const brands = recognizedBrands(registry);
+  const currentHosts = new Set(Object.values(registry).map(site => site.domain));
+  const byHost = new Map();
+  for (const cookie of cookies) {
+    const host = cookie.domain.replace(/^\./, '');
+    const user = cookie.name === 'user' ? parseUserCookie(cookie.value) : null;
+    const previous = byHost.get(host);
+    if (!previous || user) byHost.set(host, { host, user });
+  }
+  for (const { host, user } of byHost.values()) {
+    const brand = tabBrand(host, brands) || brandFromHost(host);
+    // Open-tab URLs already determined this brand; stale cookies cannot undo it.
+    if (tabs.has(brand)) continue;
+    const saved = registry[brand] || Object.values(registry).find(site => tabBrand(site.domain, brands) === brand);
+    if (saved && saved.domain !== host && saved.domainHistory?.includes(host)) continue;
+    let supported = brands.has(brand) || currentHosts.has(host) || !!user;
+    if (!supported) {
+      try {
+        const metadata = await chrome.cookies.getAll({ url: `https://${host}/` });
+        supported = metadata.some(c => /^chat_token_(?:AC|BC)\d+$/i.test(c.name));
+      } catch { /* Unrelated/unknown host: no account request is ever made. */ }
+    }
+    if (!supported) continue;
+    const item = { host, brand, source: 'cookie', identityUid: user?.id ?? null, tokenIat: decodeJwtPayload(user?.token)?.iat || 0 };
+    const previous = found.get(brand);
+    // Without a tab, keep a saved domain instead of oscillating between aliases.
+    if (!previous || (currentHosts.has(host) && !currentHosts.has(previous.host)) ||
+        (currentHosts.has(host) === currentHosts.has(previous.host) && item.tokenIat > previous.tokenIat)) found.set(brand, item);
+  }
+  return { granted: true, found: [...found.values()], issues };
+}
+
+export function accountReadSummary(records) {
+  const list = Object.values(records);
+  const errors = list.filter(s => s.accountError);
+  const ready = list.filter(s => s.isLogin && s.account && !s.accountStale).length;
   return {
-    host,
-    account: user ? accountFromUser(user) : null,
-    isLogin: tryDecode(byName.get('is_login') || '') === 'true',
-    brandHint,
+    text: `Đọc được tài khoản: ${ready}/${list.length} site.` + (errors.length ? ' ' + errors.map(s => `${displayName(s)}: ${ACCOUNT_ERRORS[s.accountError] || 'Không đọc được tài khoản'}`).join(' · ') : ''),
+    tone: errors.length || ready !== list.length || !list.length ? 'warn' : 'good',
   };
 }
 
-/**
- * Quét toàn bộ cookie jar tìm các site thuộc nền tảng này.
- * Cần quyền host rộng; chưa cấp thì trả về mảng rỗng.
- */
-export async function discover() {
-  if (!(await hasBroadPermission())) {
-    return { granted: false, found: [] };
-  }
+export function accountIssueText(issues = []) {
+  return issues.map(i => `${i.host}: ${ACCOUNT_ERRORS[i.error] || 'Không đọc được tài khoản'}`).join(' · ');
+}
 
-  let userCookies = [];
-  try {
-    userCookies = await chrome.cookies.getAll({ name: 'user' });
-  } catch {
-    return { granted: true, found: [] };
-  }
-
-  // Một thương hiệu có thể còn cookie trên cả domain cũ lẫn domain mới.
-  // Chọn domain có JWT `iat` mới nhất — đó là nơi bạn đăng nhập gần đây nhất.
-  const byHost = new Map();
-  for (const c of userCookies) {
-    const host = c.domain.replace(/^\./, '');
-    const user = parseUserCookie(c.value);
-    if (!user) continue;
-    const account = accountFromUser(user);
-    const prev = byHost.get(host);
-    if (!prev || (account.tokenIat || 0) > (prev.account.tokenIat || 0)) {
-      byHost.set(host, { host, account });
-    }
-  }
-
-  const found = [];
-  for (const { host, account } of byHost.values()) {
-    const detail = await readHost(host);
-    found.push({
-      host,
-      account: detail.account || account,
-      isLogin: detail.isLogin,
-      brand: detail.brandHint || brandFromHost(host),
-    });
-  }
-
-  const bestPerBrand = new Map();
-  for (const item of found) {
-    const prev = bestPerBrand.get(item.brand);
-    if (!prev || (item.account?.tokenIat || 0) > (prev.account?.tokenIat || 0)) {
-      bestPerBrand.set(item.brand, item);
-    }
-  }
-
-  return { granted: true, found: [...bestPerBrand.values()] };
+function applyAccountRead(site, detail) {
+  if (detail.account) site.account = detail.account;
+  site.isLogin = detail.isLogin;
+  site.accountStale = !detail.isLogin || !detail.account;
+  // Retain identity for display/manual login, but clear the outdated balance.
+  if (site.accountStale && site.account) site.account = { ...site.account, balance: null };
+  site.accountSource = detail.source;
+  site.accountError = detail.error;
+  site.accountCheckedAt = Date.now();
+  if (detail.state === 'error') site.status = 'account-error';
+  else if (!detail.isLogin) site.status = 'logged-out';
+  else if (['account-error', 'logged-out', 'account-unverified'].includes(site.status)) site.status = 'ok';
+  site.updatedAt = Date.now();
 }
 
 // ---------------------------------------------------------------- registry
@@ -249,78 +289,96 @@ export function displayName(site) {
   return site.label || site.brand.toUpperCase();
 }
 
-/**
- * Định danh site theo UID tài khoản, không theo domain.
- *
- * Lý do: nhiều nhà cái dùng domain dạng số (bc117116.com). Khi họ đổi sang dãy
- * số khác, khớp theo tên domain sẽ đẻ ra một site mới và bỏ lại site cũ cùng
- * toàn bộ cấu hình, đồng hồ, thống kê. UID thì không đổi khi domain đổi.
- */
-function findExisting(sites, item) {
-  const uid = item.account?.uid;
-  if (uid != null) {
-    const byUid = Object.values(sites).find((s) => s.account?.uid === uid);
-    if (byUid) return byUid;
+/** Domain metadata only; never refresh account data during Discover. */
+export function discoverAndMerge() {
+  return serialized(async () => {
+    const { granted, found, issues } = await discover();
+    if (!granted) return { granted: false, added: [], moved: [], updated: [], issues };
+    const registry = await storage.get('sites');
+    const result = mergeDomainRecords(registry, found);
+    await storage.set('sites', registry);
+    return { granted: true, ...result, issues };
+  });
+}
+
+function recognizedBrands(registry) {
+  const brands = new Set([...BRAND_ORDER, 'vu88']);
+  for (const site of Object.values(registry)) {
+    // Existing, explicitly added branded domains may also rotate suffixes.
+    const brand = brandFromHost(site.domain);
+    if (looksLikeBrand(brand)) brands.add(brand);
   }
-  if (sites[item.brand]) return sites[item.brand];
-  return Object.values(sites).find((s) => s.domain === item.host) || null;
+  return brands;
 }
 
-/** Chạy dò và trộn kết quả vào registry. Không xoá site cũ — chỉ thêm và cập nhật. */
-export async function discoverAndMerge() {
-  const { granted, found } = await discover();
-  if (!granted) return { granted: false, added: [], moved: [], updated: [] };
-  return serialized(() => mergeFound(found));
+async function readTabDomains(registry) {
+  if (!chrome.tabs?.query) return new Map();
+  const tabs = await chrome.tabs.query({});
+  return selectTabDomains(tabs, recognizedBrands(registry), new Set(Object.values(registry).map(site => site.domain)), {
+    incognito: !!chrome.extension?.inIncognitoContext,
+  });
 }
 
-async function mergeFound(found) {
-  const sites = await storage.get('sites');
-  const added = [];
-  const moved = [];
-  const updated = [];
+function moveDomain(site, host, source) {
+  const from = site.domain;
+  site.domainHistory = [host, from, ...(site.domainHistory || [])].filter((value, index, all) => value && all.indexOf(value) === index).slice(0, 10);
+  site.domain = host;
+  site.clock = null;
+  site.probe = null;
+  site.badMatchSig = null;
+  site.domainSource = source;
+  site.domainUpdatedAt = Date.now();
+  // A visible tab proves its URL, not the account or session on that new host.
+  site.isLogin = false;
+  site.accountStale = true;
+  site.accountSource = null;
+  site.accountError = null;
+  site.accountCheckedAt = null;
+  if (site.account) site.account = { ...site.account, balance: null };
+  site.status = 'account-unverified';
+  site.updatedAt = Date.now();
+  return { brand: site.brand, from, to: host };
+}
 
+function mergeDomainRecords(registry, found) {
+  const added = [], moved = [], updated = [];
+  const brands = recognizedBrands(registry);
   for (const item of found) {
-    const existing = findExisting(sites, item);
-
+    const existing = registry[item.brand] || Object.values(registry).find(site =>
+      site.domain === item.host || tabBrand(site.domain, brands) === item.brand ||
+      site.domainHistory?.some(host => tabBrand(host, brands) === item.brand)) ||
+      (!looksLikeBrand(item.brand) && item.identityUid != null ? Object.values(registry).find(site =>
+        site.account?.uid === item.identityUid || site.domainIdentityUid === item.identityUid) : null);
     if (!existing) {
-      sites[item.brand] = newSiteRecord(item.brand, item.host, item.account, item.isLogin);
+      const site = newSiteRecord(item.brand, item.host, null, false);
+      site.domainSource = item.source;
+      site.domainIdentityUid = item.identityUid ?? null;
+      site.accountStale = true;
+      site.status = 'account-unverified';
+      registry[item.brand] = site;
       added.push(item.brand);
-      continue;
-    }
-
-    if (existing.domain !== item.host) {
-      // Đổi đuôi tên miền: giữ nguyên khoá brand + cấu hình + lịch sử, chỉ dời
-      // domain. Đồng hồ bỏ đi vì edge mới có thể lệch khác.
-      existing.domainHistory = [item.host, ...(existing.domainHistory || []).filter((d) => d !== item.host)].slice(0, 10);
-      existing.domain = item.host;
-      existing.clock = null;
-      existing.status = 'ok';
-      moved.push({ brand: existing.brand, from: existing.domainHistory[1] || '?', to: item.host });
     } else {
-      updated.push(existing.brand);
+      if (existing.domain !== item.host) moved.push(moveDomain(existing, item.host, item.source));
+      else updated.push(existing.brand);
+      if (item.identityUid != null) existing.domainIdentityUid = item.identityUid;
     }
-
-    existing.account = item.account || existing.account;
-    existing.isLogin = item.isLogin;
-    existing.updatedAt = Date.now();
   }
-
-  await storage.set('sites', sites);
-  return { granted: true, added, moved, updated };
+  return { added, moved, updated };
 }
 
-/** Đọc lại tài khoản/phiên cho các site đã biết. Rẻ, không gọi mạng. */
-export function refreshAccounts() {
+/** Đọc lại tài khoản/phiên; mỗi host dùng cookie opaque có tối đa một GET, không retry. */
+export async function refreshAccounts() {
+  await discoverAndMerge();
   return serialized(async () => {
     const sites = await storage.get('sites');
-    for (const site of Object.values(sites)) {
-      const detail = await readHost(site.domain);
-      if (detail.account) site.account = detail.account;
-      site.isLogin = detail.isLogin;
-      if (!detail.account && !detail.isLogin) site.status = 'logged-out';
-      else if (site.status === 'logged-out') site.status = 'ok';
-      site.updatedAt = Date.now();
-    }
+    const queue = Object.values(sites);
+    let cursor = 0;
+    await Promise.all(Array.from({ length: Math.min(3, queue.length) }, async () => {
+      while (cursor < queue.length) {
+        const site = queue[cursor++];
+        applyAccountRead(site, await readHost(site.domain));
+      }
+    }));
     await storage.set('sites', sites);
     return sites;
   });

@@ -229,12 +229,15 @@ async function handleDiscover() {
     if (!res.granted) return toast('Cần cấp quyền đọc cookie trước.', 'warn');
 
     const parts = [];
+    if (res.issues?.length) parts.push(sites.accountIssueText(res.issues));
     if (res.added.length) parts.push(`thêm ${res.added.length} site mới`);
     if (res.moved.length) parts.push(`${res.moved.length} site đổi domain`);
     if (res.updated.length) parts.push(`${res.updated.length} site không đổi`);
-    toast(parts.length ? `Dò xong: ${parts.join(' · ')}.` : 'Không tìm thấy site nào đang đăng nhập.', parts.length ? 'good' : 'warn', 8000);
+    toast(parts.length ? `Dò xong: ${parts.join(' · ')}.` : 'Không tìm thấy site nào đang đăng nhập.', parts.length && !res.issues?.length ? 'good' : 'warn', 8000);
     await render();
     onDataChanged();
+  } catch (error) {
+    toast(error.message || 'Không đọc được tài khoản.', 'bad', 9000);
   } finally {
     btn.disabled = false;
     btn.textContent = 'Dò site từ cookie';
@@ -245,10 +248,13 @@ async function handleRefresh() {
   const btn = $('#btn-bet-refresh');
   btn.disabled = true;
   try {
-    await sites.refreshAccounts();
+    const accountResult = await sites.refreshAccounts();
     await render();
-    toast('Đã đọc lại tài khoản từ cookie.', 'good');
+    const summary = sites.accountReadSummary(accountResult);
+    toast(summary.text, summary.tone, 9000);
     onDataChanged();
+  } catch (error) {
+    toast(error.message || 'Không đọc được tài khoản.', 'bad', 9000);
   } finally {
     btn.disabled = false;
   }

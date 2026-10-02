@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "HotMatch Claimer",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "description": "Nhận gift code sự kiện Trận đấu nổi bật trên nhiều nhà cái cùng lúc, đúng thời điểm.",
   "permissions": [
     "cookies",

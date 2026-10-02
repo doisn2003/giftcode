@@ -1,13 +1,8 @@
-/**
- * Bảng nhà cái.
- *
- * Thông tin tài khoản đọc từ cookie, không gọi một request nào tới site. Chỉ
- * "Đồng bộ đồng hồ" và "Kiểm tra endpoint" mới chạm vào mạng, và cả hai đều do
- * bạn bấm.
- */
+/** Discover chỉ đồng bộ domain cục bộ. Refresh mới đọc tài khoản qua API. */
 
 import * as sites from '../../lib/sites.js';
 import * as storage from '../../lib/storage.js';
+import { ACCOUNT_ERRORS } from '../../lib/account-reader.js';
 import { measureOffset, quality, consensus } from '../../lib/clock.js';
 import { request, loadDictionary } from '../../lib/net.js';
 import { vnToday, formatOffset } from '../../lib/vn-time.js';
@@ -63,12 +58,12 @@ export async function render() {
     notice.hidden = false;
     notice.className = 'notice warn';
     notice.textContent =
-      'Chưa có quyền đọc cookie. Vì 15 site hay đổi đuôi tên miền nên không thể liệt kê sẵn từng domain — cần quyền rộng để tự dò. Bấm "Cấp quyền đọc cookie" ở góc trên.';
+      'Discover vẫn dò được domain từ tab đang mở. Cấp quyền đọc cookie để Refresh đọc phiên và tài khoản.';
   } else if (!list.length) {
     notice.hidden = false;
     notice.className = 'notice';
     notice.textContent =
-      'Chưa thấy site nào. Hãy đăng nhập vào các nhà cái trong Chrome này rồi bấm "Dò site từ cookie".';
+      'Chưa thấy site nào. Mở site trong Chrome này rồi bấm Discover; bấm Refresh để đọc tài khoản.';
   } else {
     notice.hidden = true;
   }
@@ -146,11 +141,13 @@ function renderRow(site, stt, cons, passwords = {}) {
   const acc = site.account;
 
   const sessionChip = (() => {
+    if (site.status === 'account-unverified') return el('span', { class: 'chip warn', text: 'Domain đã cập nhật · cần Refresh' });
+    if (site.accountError) return el('span', { class: 'chip warn', text: ACCOUNT_ERRORS[site.accountError] || 'Chưa đọc được tài khoản', title: 'Thông tin cũ chưa được xác minh; hãy làm mới sau khi kiểm tra site.' });
     if (site.isLogin && acc) {
       const age = acc.tokenIat ? ` · token ${fmtAgo(acc.tokenIat)}` : '';
       return el('span', { class: 'chip good', text: `Đăng nhập${age}` });
     }
-    if (acc) return el('span', { class: 'chip warn', text: 'Cookie cũ, chưa chắc còn phiên' });
+    if (acc) return el('span', { class: 'chip warn', text: 'Dữ liệu cũ, chưa xác nhận phiên' });
     return el('span', { class: 'chip bad', text: 'Chưa đăng nhập' });
   })();
 
@@ -278,7 +275,7 @@ function renderRow(site, stt, cons, passwords = {}) {
     el('td', {}, sessionChip),
     el('td', { class: 'num', text: acc?.uid ?? '—' }),
     accountCell,
-    el('td', { class: 'num', text: acc?.balance == null ? '—' : fmtInt(acc.balance) }),
+    el('td', { class: 'num', title: site.accountSource === 'api' ? 'Nguồn: API tài khoản' : 'Nguồn: cookie cũ', text: site.accountStale || acc?.balance == null ? '—' : fmtInt(acc.balance) }),
     el('td', { class: 'num' }, clockCell),
     el('td', {}, endpointCell),
     el('td', { class: 'col-action' },
@@ -379,7 +376,7 @@ function renderFoot(list) {
   const probed = list.filter((s) => s.probe).length;
 
   foot.append(el('tr', {},
-    el('td', { colspan: 7, class: 'tiny dim', text: 'Số dư đọc trực tiếp từ cookie phiên đăng nhập.' }),
+    el('td', { colspan: 7, class: 'tiny dim', text: 'Số dư từ cookie cũ hoặc API tài khoản; hiển thị — nếu chưa đọc được.' }),
     el('td', { class: 'num', text: fmtInt(total) }),
     el('td', { colspan: 5, class: 'tiny dim', text: `${loggedIn}/${list.length} còn phiên · ${probed}/${list.length} đã kiểm endpoint` }),
   ));
@@ -482,15 +479,18 @@ async function handleDiscover() {
     if (!res.granted) return toast('Cần cấp quyền đọc cookie trước.', 'warn');
 
     const parts = [];
+    if (res.issues?.length) parts.push(sites.accountIssueText(res.issues));
     if (res.added.length) parts.push(`thêm ${res.added.length} site mới`);
     if (res.moved.length) parts.push(`${res.moved.length} site đổi domain (${res.moved.map((m) => `${m.brand}→${m.to}`).join(', ')})`);
     if (res.updated.length) parts.push(`${res.updated.length} site không đổi`);
-    toast(parts.length ? `Dò xong: ${parts.join(' · ')}.` : 'Không tìm thấy site nào đang đăng nhập.', parts.length ? 'good' : 'warn', 8000);
+    toast(parts.length ? `Dò domain xong: ${parts.join(' · ')}. Bấm Refresh để cập nhật tài khoản.` : 'Chưa tìm thấy domain site trong tab đang mở hoặc cookie.', parts.length && !res.issues?.length ? 'good' : 'warn', 8000);
     await render();
     onDataChanged();
+  } catch (error) {
+    toast(error.message || 'Không đọc được tài khoản.', 'bad', 9000);
   } finally {
     btn.disabled = false;
-    btn.textContent = 'Dò site từ cookie';
+    btn.textContent = 'Discover';
   }
 }
 
@@ -498,10 +498,13 @@ async function handleRefresh() {
   const btn = $('#btn-refresh');
   btn.disabled = true;
   try {
-    await sites.refreshAccounts();
+    const accountResult = await sites.refreshAccounts();
     await render();
-    toast('Đã đọc lại tài khoản từ cookie.', 'good');
+    const summary = sites.accountReadSummary(accountResult);
+    toast(summary.text, summary.tone, 9000);
     onDataChanged();
+  } catch (error) {
+    toast(error.message || 'Không đọc được tài khoản.', 'bad', 9000);
   } finally {
     btn.disabled = false;
   }
