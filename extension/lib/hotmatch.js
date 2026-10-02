@@ -20,6 +20,7 @@ import * as sites from './sites.js';
 import { request } from './net.js';
 
 export const LEAGUES_PATH = '/api/hotmatch-proxy/v1/hotmatch/leagues-wc';
+export const DIRECT_LEAGUES_PATH = '/api/v1/hotmatch/leagues-wc';
 
 /**
  * Code được phát trước giờ bóng lăn 10 phút.
@@ -115,12 +116,26 @@ export async function fetchMatches(site, { dictionary = null } = {}) {
   if (!site.account?.uid) {
     return { ok: false, matches: [], upcoming: null, status: 0, error: 'Site chưa có UID' };
   }
-  const res = await request({
+  let res = await request({
     url: buildLeaguesUrl(site),
     brand: site.brand,
     phase: 'leagues',
     dictionary,
   });
+
+  if (res.status === 404) {
+    const altPath = (site.paths?.leaguesPath || LEAGUES_PATH) === LEAGUES_PATH ? DIRECT_LEAGUES_PATH : LEAGUES_PATH;
+    const altUrl = `${sites.origin(site)}${altPath}?uid=${encodeURIComponent(site.account?.uid ?? '')}`;
+    const altRes = await request({
+      url: altUrl,
+      brand: site.brand,
+      phase: 'leagues',
+      dictionary,
+    });
+    if (altRes.status >= 200 && altRes.status < 300) {
+      res = altRes;
+    }
+  }
 
   if (res.status < 200 || res.status >= 300) {
     return { ok: false, matches: [], upcoming: null, status: res.status, error: `HTTP ${res.status}` };

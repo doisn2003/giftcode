@@ -12,7 +12,7 @@ import {
   parseUserCookie, decodeJwtPayload, brandFromHost, buildClaimUrl, joinMatchName,
   looksLikeBrand, displayName, DEFAULT_PATHS, redeemCode,
 } from '../lib/sites.js';
-import { extractCode, heuristicLabel, classify } from '../lib/classify.js';
+import { extractCode, heuristicLabel, classify, rateLimitFrom } from '../lib/classify.js';
 import { signature, normalizeBody, LABELS } from '../lib/blackbox.js';
 import { consensus, effectiveClock } from '../lib/clock.js';
 import { validateMatch, splitPasted, releaseTime, countdown, offsetFromSiteCountdown } from '../lib/match.js';
@@ -74,14 +74,14 @@ const shift = 10 * 60 * 1000;
 check('dời 10 phút vẫn nhất quán — nên bằng chứng này không kết luận được',
   (now1 - shift) === (now2 - shift) && (now2 - shift) === (now3 - shift), 'true');
 
-console.log('\n3) Dựng lại URL nhận code, phải khớp từng ký tự với request thật');
+console.log('\n3) Dựng lại URL nhận code theo format mới (không dùng hotmatch-proxy)');
 const site = { domain: 'tip88.fyi', paths: DEFAULT_PATHS };
 const built = buildClaimUrl(site, {
   matchName: joinMatchName('Independiente Santa Fe', 'Boyaca Chico'),
   date: '2026-08-09',
   uid: 10500449,
 });
-check('URL dựng ra', built, collected.General['Request URL']);
+check('URL dựng ra theo format mới', built, 'https://tip88.fyi/api/v1/hotmatch/giftcode?match_name=Independiente%20Santa%20Fe%20%26%20Boyaca%20Chico');
 check('dấu cách mã hoá thành %20 (không phải +)', built.includes('%20'), 'true');
 check('dấu & của tên trận mã hoá thành %26', built.includes('%26'), 'true');
 
@@ -460,12 +460,12 @@ check('còn tới valid_from thì dài hơn 10 phút', formatDuration(m0.validFr
 check('URL nhận code dựng từ trận của server (không có config_id khi chưa cấp)', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911 },
-), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga&date=2026-08-10&uid=10153911');
+), 'https://vk88.srl/api/v1/hotmatch/giftcode?match_name=Alianza%20Petrolera%20%26%20Atletico%20Bucaramanga');
 
 check('URL nhận code dựng từ trận của server (kèm config_id)', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: m0.configId },
-), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=3943aa0d-5cc3-429d-bcd5-9e2117e18a64&date=2026-08-10&uid=10153911');
+), 'https://vk88.srl/api/v1/hotmatch/giftcode?config_id=3943aa0d-5cc3-429d-bcd5-9e2117e18a64');
 
 const mockMatchWithConfigBySite = {
   ...m0,
@@ -479,7 +479,7 @@ check('lấy đúng configId riêng của từng site từ configBySite', vkConf
 check('URL của vk88 mang đúng config_id của vk88', buildClaimUrl(
   { domain: 'vk88.srl', paths: DEFAULT_PATHS },
   { matchName: m0.matchName, date: m0.dateParam, uid: 10153911, configId: vkConfig },
-), 'https://vk88.srl/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=vk88-uuid-2222&date=2026-08-10&uid=10153911');
+), 'https://vk88.srl/api/v1/hotmatch/giftcode?config_id=vk88-uuid-2222');
 
 check('body rác thì không vỡ', parseLeagues('<html>').ok, 'false');
 check('JSON rỗng thì báo không có trận', parseLeagues('{"result":[]}').ok, 'false');
@@ -1046,7 +1046,7 @@ check('không có data.gift_code thì mới coi là hết code / đã nhận h�
 check('classify dừng site khi thực sự hết code',
   classify({ status: 200, body: realSoldOutResponse }, null, 'burst').action, 'stop-lose');
 
-console.log('\n40) Chuẩn hóa buildClaimUrl & Fallback');
+console.log('\n40) Chuẩn hóa buildClaimUrl theo API mới nhất (không dùng hotmatch-proxy)');
 const mockClaimSite = { domain: 'bk88.net', paths: DEFAULT_PATHS };
 const urlWithConfig = buildClaimUrl(mockClaimSite, {
   configId: 'cfg-uuid-9999',
@@ -1054,16 +1054,54 @@ const urlWithConfig = buildClaimUrl(mockClaimSite, {
   date: '2026-08-30',
   uid: '888888',
 });
-check('khi có config_id, URL chỉ gồm config_id, date, uid (không có match_name)',
-  urlWithConfig, 'https://bk88.net/api/hotmatch-proxy/v1/hotmatch/giftcode/?config_id=cfg-uuid-9999&date=2026-08-30&uid=888888');
+check('khi có config_id, URL chỉ gồm config_id (bỏ date, uid, hotmatch-proxy)',
+  urlWithConfig, 'https://bk88.net/api/v1/hotmatch/giftcode?config_id=cfg-uuid-9999');
 
 const urlWithoutConfig = buildClaimUrl(mockClaimSite, {
   matchName: 'Brazil vs Argentina',
   date: '2026-08-30',
   uid: '888888',
 });
-check('khi không có config_id, fallback dùng match_name, date, uid',
-  urlWithoutConfig, 'https://bk88.net/api/hotmatch-proxy/v1/hotmatch/giftcode/?match_name=Brazil%20vs%20Argentina&date=2026-08-30&uid=888888');
+check('khi không có config_id, fallback dùng match_name (không dùng hotmatch-proxy)',
+  urlWithoutConfig, 'https://bk88.net/api/v1/hotmatch/giftcode?match_name=Brazil%20vs%20Argentina');
+
+console.log('\n41) Khớp chuẩn request và response API mới nhất (giftcode_collected_API_newest.md)');
+const net88Site = { domain: 'net88.wang', paths: DEFAULT_PATHS };
+const net88ClaimUrl = buildClaimUrl(net88Site, {
+  configId: 'a2243212-7a74-4953-81e8-103896937400',
+  matchName: 'Trận 21/9 - 1',
+  date: '2026-09-20',
+  uid: 1078118,
+});
+check('URL bắn code khớp chính xác net88.wang trong giftcode_collected_API_newest.md',
+  net88ClaimUrl, 'https://net88.wang/api/v1/hotmatch/giftcode?config_id=a2243212-7a74-4953-81e8-103896937400');
+
+const newestResponseBody = JSON.stringify({
+  status: 'OK',
+  code: 200,
+  message: 'Receive gift code successfully',
+  received: true,
+  branch: 'AC183423',
+  data: {
+    gift_code: 'HOTMATCHWB5N',
+    match_name: 'Trận 21/9 - 1',
+    config_id: 'a2243212-7a74-4953-81e8-103896937400',
+    remain_code: 26,
+  },
+});
+check('bóc được mã quà tặng từ phản hồi API mới nhất', extractCode(newestResponseBody), 'HOTMATCHWB5N');
+const classification = classify({ status: 200, body: newestResponseBody }, null, 'burst');
+check('classify nhận diện thành công và dừng bắn (stop-win)', classification.action, 'stop-win');
+check('classify lưu đúng mã trúng thưởng', classification.code, 'HOTMATCHWB5N');
+
+const newestHeaders = {
+  'x-ratelimit-limit': '30',
+  'x-ratelimit-remaining': '29',
+  'x-ratelimit-reset': '1789930202',
+};
+const rateLimit = rateLimitFrom(newestHeaders);
+check('đọc được rate-limit 30 của API mới', rateLimit.limit, 30);
+check('đọc được remaining 29 của API mới', rateLimit.remaining, 29);
 
 console.log(`\n=== ${pass} đạt, ${fail} hỏng ===\n`);
 process.exit(fail ? 1 : 0);

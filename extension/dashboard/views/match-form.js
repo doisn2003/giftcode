@@ -145,8 +145,12 @@ let cachedFirstSite = null;
 function sampleUrlFor(match) {
   const site = cachedFirstSite;
   const siteConfigId = (site ? match.configBySite?.[site.brand] : null) || match.configId;
-  const cfgPart = siteConfigId ? `&config_id=${encodeURIComponent(siteConfigId)}` : '';
-  if (!site) return `…${sites.DEFAULT_PATHS.claimPath}?match_name=${encodeURIComponent(match.matchName)}&date=${match.dateParam}&uid=…${cfgPart}`;
+  if (!site) {
+    if (siteConfigId) {
+      return `…${sites.DEFAULT_PATHS.claimPath}?config_id=${encodeURIComponent(siteConfigId)}`;
+    }
+    return `…${sites.DEFAULT_PATHS.claimPath}?match_name=${encodeURIComponent(match.matchName)}`;
+  }
   return sites.buildClaimUrl(site, { matchName: match.matchName, date: match.dateParam, uid: site.account?.uid ?? '…', configId: siteConfigId });
 }
 

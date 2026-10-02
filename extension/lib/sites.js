@@ -7,13 +7,11 @@ import { DEFAULT_SITE_CONFIG } from './storage.js';
 import { fetchProfile, ACCOUNT_ERRORS } from './account-reader.js';
 import { selectTabDomains, tabBrand } from './tab-domains.js';
 
-/** Path mặc định, giả định 15 site dùng chung một nền tảng sự kiện. Sửa được từng site. */
+/** Path mặc định theo API mới nhất. Không dùng /hotmatch-proxy/ */
 export const DEFAULT_PATHS = {
   promoPath: '/khuyen-mai/free-code-tran-dau-hot',
-  claimPath: '/api/hotmatch-proxy/v1/hotmatch/giftcode/',
-  // Không có đường đổi thưởng: tool không gửi lệnh ghi nào. Endpoint đó là
-  // /api/v1/gift-code, nhưng nó đòi cookie ký bởi rào chống tự động hoá của
-  // chính nhà cái — xem docs/KNOWLEDGE.md, mục setCookiesBarrier.
+  claimPath: '/api/v1/hotmatch/giftcode',
+  // Endpoint đổi thưởng: /api/v1/gift-code
 };
 
 const GENERIC_LABELS = new Set(['www', 'm', 'mobile', 'app', 'web', 'wap', 'api', 'static']);
@@ -424,6 +422,17 @@ export async function list() {
     storage.get('sites'),
     storage.get('site_order').catch(() => null),
   ]);
+  // Tự động nâng cấp claimPath cho các site đã lưu từ phiên bản cũ (bỏ hoàn toàn /hotmatch-proxy/)
+  let changed = false;
+  for (const site of Object.values(sites)) {
+    if (site.paths?.claimPath && site.paths.claimPath.includes('hotmatch-proxy')) {
+      site.paths.claimPath = DEFAULT_PATHS.claimPath;
+      changed = true;
+    }
+  }
+  if (changed) {
+    await storage.set('sites', sites);
+  }
   return sortSites(Object.values(sites), customOrder || []);
 }
 
@@ -526,27 +535,21 @@ export function origin(site) {
 }
 
 /**
- * URL nhận code.
- *
- * Cố tình KHÔNG dùng URLSearchParams: nó mã hoá dấu cách thành `+`, trong khi
- * request thật dùng `%20`. `encodeURIComponent` cho ra đúng chuỗi đã bắt được:
- *   Independiente%20Santa%20Fe%20%26%20Boyaca%20Chico
+ * URL nhận code theo chuẩn API mới nhất (/api/v1/hotmatch/giftcode?config_id=...).
+ * Tuyệt đối không dùng và không fallback về /hotmatch-proxy/.
  */
 export function buildClaimUrl(site, { matchName, date, uid, configId }) {
-  const path = site.paths?.claimPath || DEFAULT_PATHS.claimPath;
+  let path = site?.paths?.claimPath || DEFAULT_PATHS.claimPath;
+  if (!path || path.includes('hotmatch-proxy')) {
+    path = DEFAULT_PATHS.claimPath;
+  }
+  path = path.replace(/\/+$/, '');
+
   let parts;
   if (configId) {
-    parts = [
-      `config_id=${encodeURIComponent(configId)}`,
-      `date=${encodeURIComponent(date)}`,
-      `uid=${encodeURIComponent(uid)}`,
-    ];
+    parts = [`config_id=${encodeURIComponent(configId)}`];
   } else {
-    parts = [
-      `match_name=${encodeURIComponent(matchName)}`,
-      `date=${encodeURIComponent(date)}`,
-      `uid=${encodeURIComponent(uid)}`,
-    ];
+    parts = [`match_name=${encodeURIComponent(matchName || '')}`];
   }
   return `${origin(site)}${path}?${parts.join('&')}`;
 }
